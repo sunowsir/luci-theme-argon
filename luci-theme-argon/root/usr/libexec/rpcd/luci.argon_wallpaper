@@ -1,267 +1,459 @@
-#!/bin/bash
-# author jjm2473
+#!/bin/sh
+# Wallpaper fetcher for the Argon theme.
+#
+# The theme downloads the wallpaper onto the router instead of letting every
+# browser talk to an external image provider. That keeps page loads fast, works
+# on networks that block image CDNs, and avoids handing out the visitor's
+# address to a third party.
+#
+# Flow:
+#   1. read the wallpaper settings from UCI (/etc/config/argon)
+#   2. resolve a picture URL from the configured source
+#   3. download it into /www/luci-static/argon/img/bg.jpg (atomically)
+#   4. publish the local path through the luci.argon_wallpaper ubus object
+#
+# A file lock serialises the work so that a burst of page loads starts only one
+# download. The picture is refreshed at most once per refresh interval.
+#
+# License: Apache-2.0 (same as luci-theme-argon)
 
-. /lib/functions.sh
 . /usr/share/libubox/jshn.sh
 
-# patch: modify by sun.wang begin
-# modify author sun.wang fork to https://github.com/sunowsir/luci-theme-argon
+# --- Settings ---------------------------------------------------------------
 
-G_WEB_PIC_SRC=$(uci -q get argon.@global[0].online_wallpaper || echo 'bing')
-G_API_KEY=$(uci -q get argon.@global[0].use_api_key)
-G_CURL_MAXTIME=$(uci -q get argon.@global[0].get_timeout || echo '30')
-G_RESOLUTION_X=$(uci -q get argon.@global[0].reso_x || echo '2560')
-G_RESOLUTION_Y=$(uci -q get argon.@global[0].reso_y || echo '1440')
+# Source of the wallpaper: none | bing | unsplash | pexels | picsum
+WALLPAPER_SOURCE="$(uci -q get argon.@global[0].online_wallpaper || echo none)"
 
-# 图片存储路径, web js 代码会从该路径获取bg
-G_BACKGROUND_IMG_FPATH='/www/luci-static/argon/img/bg.jpg'
+# API key for the sources that need one (pexels, unsplash).
+API_KEY="$(uci -q get argon.@global[0].use_api_key)"
 
-# 最新URL缓存
-G_CACHE="/var/run/argon_${G_WEB_PIC_SRC}.url"
+# Request timeout in seconds, applied to every network call.
+REQUEST_TIMEOUT="$(uci -q get argon.@global[0].get_timeout || echo 30)"
 
-# 运行时URL缓存
-G_RUNNING_CACHE='/var/run/argon_running_bg.url'
+# Minimum picture resolution. Providers that expose dimensions are filtered by
+# this value, and the remaining ones are requested at exactly this size.
+RESOLUTION_X="$(uci -q get argon.@global[0].reso_x || echo 2560)"
+RESOLUTION_Y="$(uci -q get argon.@global[0].reso_y || echo 1440)"
 
-# 锁文件
-G_CALL_LOCK='/var/run/luci.argon_wallpaper.call.lock'
-G_WORK_LOCK='/var/run/luci.argon_wallpaper.work.lock'
+# --- Paths ------------------------------------------------------------------
 
-# 日志文件
-G_WORK_LOGS='/var/log/luci.argon_wallpaper.log'
+# Where the downloaded wallpaper is published. The web UI reads this path.
+WALLPAPER_PATH='/www/luci-static/argon/img/bg.jpg'
 
-# 默认一小时刷新一次
-G_REFRESH_INTERVAL_SEC=$((1 * 60 * 60))
+# Cached source URL, kept between refreshes.
+URL_CACHE="/var/run/argon_${WALLPAPER_SOURCE}.url"
 
-# 全局图片URL存储
-G_IMG_URL=''
+# Lock guarding the download work.
+WORK_LOCK='/var/run/luci.argon_wallpaper.lock'
 
+# Download log, useful when a provider misbehaves.
+WORK_LOG='/var/log/luci.argon_wallpaper.log'
 
-function fetch_pic_url_bing() {
-    local picpath
-    picpath=$(curl -fks --max-time "${G_CURL_MAXTIME}" \
-        "https://www.bing.com/HPImageArchive.aspx?format=js&n=1&uhd=1" | \
-        jsonfilter -qe '@.images[0].url')
+# Refresh the wallpaper at most once per hour.
+REFRESH_INTERVAL=3600
 
-    if [[ ! -n "${picpath}" ]]; then
-        return 127
-    fi
+# Minimum accepted download size. Anything smaller is a placeholder or an
+# error page rather than a picture.
+MIN_IMAGE_SIZE=4096
 
-    G_IMG_URL="$(echo "//www.bing.com${picpath}" | sed "s/w=[0-9]*/${G_RESOLUTION_X}/g" | \
-        sed "s/h=[0-9]*/${G_RESOLUTION_Y}/g" | tr -d '\r' | tr -d '\n' | sed 's/^\/\///g' )"
+# The resolved picture URL of the current run.
+WALLPAPER_URL=''
 
-    return $?
+# --- Helpers ----------------------------------------------------------------
+
+# Write a line into the log of the script. The log helps to find out why a
+# provider did not deliver a picture.
+# Usage: log <message>
+log() {
+	printf '%s argon-wallpaper: %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1" \
+		>> "$WORK_LOG" 2>/dev/null
 }
 
-function fetch_pic_url_unsplash() {
-    if [[ -n "${G_API_KEY}" ]]; then
-        G_IMG_URL="$(curl -fks --max-time "${G_CURL_MAXTIME}" \
-            "https://api.unsplash.com/photos/random?client_id=${G_API_KEY}" | \
-            jsonfilter -qe '@["urls"]["regular"]' | tr -d '\r' | tr -d '\n')"
-    else
-        G_IMG_URL="$(curl -fks --max-time "${G_CURL_MAXTIME}" \
-            --header "Authorization: Client-ID kmFIroj2ELqXJPtC0XUoyww-Tr_lDU8Ho8uxjptIrCo" \
-            "https://api.unsplash.com/photos/random?count=1&orientation=landscape" | \
-            jsonfilter -e "@[0]['urls']['regular']" | tr -d '\r' | tr -d '\n')"
-    fi
+# The browser agent used for the picture download. Some providers answer a
+# request without one with a placeholder instead of the picture.
+USER_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 
-    if [[ -n "${G_IMG_URL}" ]]; then
-        return 127
-    fi
+# Run a network request and print the answer.
+# The clients are tried in the order curl, uclient-fetch, wget. The first two
+# understand a custom header, busybox wget does not.
+# Usage: http_get <url> [header]
+http_get() {
+	url="$1"
+	header="$2"
 
-    return $?
+	if command -v curl >/dev/null 2>&1; then
+		if [ -n "$header" ]; then
+			curl -fs --max-time "$REQUEST_TIMEOUT" --header "$header" --url "$url" 2>/dev/null
+		else
+			curl -fs --max-time "$REQUEST_TIMEOUT" --url "$url" 2>/dev/null
+		fi
+		return $?
+	fi
+
+	if command -v uclient-fetch >/dev/null 2>&1; then
+		if [ -n "$header" ]; then
+			uclient-fetch -q -T "$REQUEST_TIMEOUT" --header="$header" -O - "$url" 2>/dev/null
+		else
+			uclient-fetch -q -T "$REQUEST_TIMEOUT" -O - "$url" 2>/dev/null
+		fi
+		return $?
+	fi
+
+	if command -v wget >/dev/null 2>&1; then
+		# Only the GNU wget understands a custom header. Without one the
+		# busybox wget is good enough.
+		if [ -n "$header" ]; then
+			wget -q -T "$REQUEST_TIMEOUT" --header="$header" -O - "$url" 2>/dev/null
+		else
+			wget -q -T "$REQUEST_TIMEOUT" -O - "$url" 2>/dev/null
+		fi
+		return $?
+	fi
+
+	return 1
 }
 
-function fetch_pic_url_pexels() {
-    if [[ -z "${G_API_KEY}" ]]; then
-        return 
-    fi
+# Download a URL into a file, following redirects.
+# Usage: http_download <url> <destination>
+http_download() {
+	url="$1"
+	destination="$2"
 
-    local result
-    result=$(curl -s --max-time "${G_CURL_MAXTIME}" -H "Authorization: ${G_API_KEY}" \
-        "https://api.pexels.com/v1/curated?per_page=80&page=1")
+	if command -v curl >/dev/null 2>&1; then
+		curl -fsSL --max-time "$REQUEST_TIMEOUT" -A "$USER_AGENT" \
+			--url "$url" --output "$destination" 2>/dev/null
+		return $?
+	fi
 
-    if [[ "${result}" == "" ]]; then
-        return 127
-    fi
+	if command -v uclient-fetch >/dev/null 2>&1; then
+		uclient-fetch -q -T "$REQUEST_TIMEOUT" -U "$USER_AGENT" -O "$destination" "$url" 2>/dev/null
+		return $?
+	fi
 
-    local per_page
-    per_page=$(echo "${result}" | jsonfilter -qe '@["per_page"]')
+	if command -v wget >/dev/null 2>&1; then
+		wget -q -T "$REQUEST_TIMEOUT" -U "$USER_AGENT" -O "$destination" "$url" 2>/dev/null
+		return $?
+	fi
 
-    for ((idx = 0; idx < per_page; idx++));
-    do
-        local random_idx=$((RANDOM % RANDOM % per_page))
-
-        local node_filter
-        node_filter='@["photos"]['${random_idx}']'
-
-        local width 
-        width=$(echo "${result}" | jsonfilter -qe "${node_filter}"'.width')
-        if [[ ${width} -lt ${G_RESOLUTION_X} ]]; then
-            continue
-        fi
-
-        local height
-        height=$(echo "${result}" | jsonfilter -qe "${node_filter}"'.height')
-        if [[ ${height} -lt ${G_RESOLUTION_Y} ]]; then
-            continue
-        fi
-
-        if [[ ${width} -lt ${height} ]]; then
-            continue
-        fi
-
-        G_IMG_URL="$(echo "${result}" | jsonfilter -qe "${node_filter}"'.src.original' | tr -d '\r' | tr -d '\n')"
-
-        break;
-    done
-
-    return $?
+	return 1
 }
 
-function fetch_pic_url_picsum() {
-    G_IMG_URL="$(curl --max-time "${G_CURL_MAXTIME}" -s -D - -o /dev/null "https://picsum.photos/${G_RESOLUTION_X}/${G_RESOLUTION_Y}" | \
-        grep -i location: | tr -s ' ' | awk '{printf("%s", $2);}' | tr -d '\r' | tr -d '\n')"
-    return $?
+# Read a JSON document from stdin and print one node.
+# Usage: json_value <filter> [document]
+json_value() {
+	filter="$1"
+	document="${2:-}"
+
+	if [ -n "$document" ]; then
+		printf '%s' "$document" | jsonfilter -qe "$filter" 2>/dev/null
+	else
+		jsonfilter -qe "$filter" 2>/dev/null
+	fi
 }
 
-function fetch_pic_url() {
-    case ${G_WEB_PIC_SRC} in
-    bing)
-        fetch_pic_url_bing
-        ;;
-    unsplash)
-        fetch_pic_url_unsplash
-        ;;
-    pexels)
-        fetch_pic_url_pexels
-        ;;
-    picsum)
-        fetch_pic_url_picsum
-        ;;
-    esac
+# Pick a random index below a limit.
+# The value mixes the process id and the current time, so it differs between
+# the runs. Only shell arithmetic is used: a router should not need to carry
+# awk for a single random number.
+# Usage: random_index <limit>
+random_index() {
+	limit="$1"
+	[ "$limit" -gt 0 ] 2>/dev/null || return 1
 
-    return $?
+	seed=$(( $$ * 1103515245 + $(date '+%s' 2>/dev/null || echo 0) ))
+
+	echo $(( seed % limit ))
 }
 
-function try_update() {
-    fetch_pic_url
-    
-    # url 非空 优先用url
-    if [[ -n "${G_IMG_URL}" ]]; then
-        echo -n "${G_IMG_URL}" > "${G_CACHE}"
-    
-        return 127
-    fi
+# Replace a query parameter of a URL with a new value.
+# The parameter is only recognised at a query separator, so a name that also
+# appears inside another value is left alone. When the parameter is missing it
+# is appended.
+# Usage: set_query_value <url> <name> <value>
+set_query_value() {
+	url="$1"
+	name="$2"
+	value="$3"
 
-    return 0
+	case "$url" in
+		*"?$name="*)
+			prefix="${url%%?"$name"=*}"
+			rest="${url#*?"$name"=}"
+			separator="?"
+			;;
+		*"&$name="*)
+			prefix="${url%%&"$name"=*}"
+			rest="${url#*&"$name"=}"
+			separator="&"
+			;;
+		*)
+			echo "${url}&${name}=${value}"
+			return
+			;;
+	esac
+
+	case "$rest" in
+		*"&"*) echo "${prefix}${separator}${name}=${value}&${rest#*&}" ;;
+		*) echo "${prefix}${separator}${name}=${value}" ;;
+	esac
 }
 
-function get_url() {
-    if [[ -s "${G_CACHE}" ]] && [[ -s "${G_RUNNING_CACHE}" ]]; then
-        local idle_t=$(($(date '+%s') - $(date -r "${G_CACHE}" '+%s' 2>/dev/null || echo '0')))
+# --- Wallpaper sources ------------------------------------------------------
 
-        # 获取URL后，第一时间保存到该cache文件中
-        local cache_url
-        cache_url=$(cat "${G_CACHE}" | tr -d '\n' | tr -d '\r')
+# Bing publishes the picture of the day as a JSON document. The URL carries
+# width and height parameters, which are rewritten to the configured size.
+fetch_bing_url() {
+	response="$(http_get 'https://www.bing.com/HPImageArchive.aspx?format=js&n=1&uhd=1')"
+	path="$(printf '%s' "$response" | json_value '@.images[0].url')"
 
-        # 脚本执行到最后，将最终生效URL保存到 running cache 文件中
-        local running_cache_url
-        running_cache_url=$(cat "${G_RUNNING_CACHE}" | tr -d '\n' | tr -d '\r')
+	[ -n "$path" ] || return 1
 
-        # 未到刷新时间或缓存url与运行时url一致，则无需更新url
-        if [[ ${idle_t} -le ${G_REFRESH_INTERVAL_SEC} ]] && 
-           [[ "${cache_url}" == "${running_cache_url}" ]]; then
-            G_IMG_URL=''
-            return $?
-        fi
-    fi
+	case "$path" in
+		/th\?*) ;;
+		*) return 1 ;;
+	esac
 
-    try_update
-    return $?
+	# Replace an existing resolution or append it when the provider omitted it.
+	path="$(set_query_value "$path" w "$RESOLUTION_X")"
+	path="$(set_query_value "$path" h "$RESOLUTION_Y")"
+
+	WALLPAPER_URL="https://www.bing.com${path}"
 }
 
-function img_down() {
-    local img_url
-    img_url="${1}"
+# Unsplash serves a random picture for a client id.
+fetch_unsplash_url() {
+	if [ -n "$API_KEY" ]; then
+		response="$(http_get "https://api.unsplash.com/photos/random?client_id=${API_KEY}" \
+			"Authorization: Client-ID ${API_KEY}")"
+		WALLPAPER_URL="$(printf '%s' "$response" | json_value '@["urls"]["regular"]')"
+	else
+		# The community demo client is used when the user did not configure a
+		# key. It is rate limited, so failures are expected and harmless.
+		response="$(http_get 'https://api.unsplash.com/photos/random?count=1&orientation=landscape' \
+			'Authorization: Client-ID kmFIroj2ELqXJPtC0XUoyww-Tr_lDU8Ho8uxjptIrCo')"
+		WALLPAPER_URL="$(printf '%s' "$response" | json_value "@[0]['urls']['regular']")"
+	fi
 
-    rm -rf "${G_BACKGROUND_IMG_FPATH}"
-
-    curl --http1.1 -L -fks --max-time "${G_CURL_MAXTIME}" \
-        -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
-    --url "${img_url}" \
-    -o "${G_BACKGROUND_IMG_FPATH}"
-
-    return $?
+	[ -n "$WALLPAPER_URL" ] || return 1
 }
 
-function work() {
-    local lock="${G_WORK_LOCK}"
-    exec 201>> "${lock}"
+# Pexels returns a curated list of pictures. The candidates are tried from a
+# random start, because the list is ordered by the provider and would
+# otherwise always return the same picture. The first one that is large
+# enough and not portrait oriented is used.
+fetch_pexels_url() {
+	[ -n "$API_KEY" ] || return 1
 
-    if ! flock -n 201 >/dev/null 2>&1; then
-        return 127
-    fi
+	response="$(http_get 'https://api.pexels.com/v1/curated?per_page=80&page=1' \
+		"Authorization: ${API_KEY}")"
+	[ -n "$response" ] || return 1
 
-    get_url
+	per_page="$(printf '%s' "$response" | json_value '@["per_page"]')"
+	case "$per_page" in
+		'' | *[!0-9]*) return 1 ;;
+	esac
 
-    # 获取URL成功，写入URL到running cache 文件中, 并下载图片, 提高web响应速度
-    if [[ -n "${G_IMG_URL}" ]]; then
-        echo -n "${G_IMG_URL}" > "${G_RUNNING_CACHE}"
-        img_down "${G_IMG_URL}"
-    fi
+	# The number of candidates is limited, so a list of small pictures does
+	# not keep the router busy for a long time.
+	[ "$per_page" -gt 20 ] && per_page=20
 
-    # 下载的背景图不存在，则无论如何都尝试下载
-    if [[ ! -s "${G_BACKGROUND_IMG_FPATH}" ]]; then
-        img_down "$(cat ${G_RUNNING_CACHE} | tr -d '\r' | tr -d '\n')"
-    fi
+	index="$(random_index "$per_page")"
+	attempt=0
 
-    chmod 644 "${G_BACKGROUND_IMG_FPATH}"
+	while [ "$attempt" -lt "$per_page" ]; do
+		node="@[\"photos\"][${index}]"
 
-    flock -u 201 >/dev/null 2>&1
+		width="$(printf '%s' "$response" | json_value "${node}.width")"
+		height="$(printf '%s' "$response" | json_value "${node}.height")"
 
-    return $?
+		case "$width" in '' | *[!0-9]*) width=0 ;; esac
+		case "$height" in '' | *[!0-9]*) height=0 ;; esac
+
+		if [ "$width" -ge "$RESOLUTION_X" ] && [ "$height" -ge "$RESOLUTION_Y" ] &&
+			[ "$width" -ge "$height" ]; then
+			WALLPAPER_URL="$(printf '%s' "$response" | json_value "${node}.src.original")"
+			[ -n "$WALLPAPER_URL" ] && return 0
+		fi
+
+		index=$(( (index + 1) % per_page ))
+		attempt=$(( attempt + 1 ))
+	done
+
+	return 1
 }
 
-function main() {
-    local lock="${G_CALL_LOCK}"
-    exec 200>> "${lock}"
-
-    if ! flock -n 200 >/dev/null 2>&1; then
-        return 127
-    fi
-
-    case "$1" in
-    "list")
-        json_init
-        json_add_object "get_url"
-        json_close_object
-        json_dump
-        json_cleanup
-        ;;
-    "call")
-        case "$2" in
-        "get_url")
-            work < /dev/null > ${G_WORK_LOGS} 2>&1 &
-            json_init
-            if [[ -s ${G_RUNNING_CACHE} ]]; then
-                json_add_string "url" "$(cat "${G_RUNNING_CACHE}")"
-            else 
-                json_add_string "url" ""
-            fi
-            json_dump
-            json_cleanup
-        ;;
-        esac
-        ;;
-    esac
-
-    flock -u 200 >/dev/null 2>&1
-
-    return $?
+# Picsum redirects to a random picture of the requested size. The redirect is
+# followed while downloading, so the stable URL is enough here.
+fetch_picsum_url() {
+	WALLPAPER_URL="https://picsum.photos/${RESOLUTION_X}/${RESOLUTION_Y}"
 }
 
-main "${@}"
-exit $?
+# Resolve the picture URL for the configured source.
+resolve_wallpaper_url() {
+	case "$WALLPAPER_SOURCE" in
+		bing) fetch_bing_url ;;
+		unsplash) fetch_unsplash_url ;;
+		pexels) fetch_pexels_url ;;
+		picsum) fetch_picsum_url ;;
+		*) return 1 ;;
+	esac
+}
 
+# --- Download ---------------------------------------------------------------
 
-# patch: modify by sun.wang end
+# Store the URL so that the next request can reuse it without asking the
+# provider again.
+cache_url() {
+	printf '%s' "$1" > "${URL_CACHE}.tmp" 2>/dev/null || return 1
+	mv -f "${URL_CACHE}.tmp" "$URL_CACHE" 2>/dev/null
+}
+
+# Read the cached URL, printing an empty string when there is none.
+# The command substitution already drops the trailing newline, only the
+# carriage return of a provider that answers with Windows line endings is
+# removed here.
+cached_url() {
+	[ -s "$URL_CACHE" ] || return 1
+
+	value="$(cat "$URL_CACHE" 2>/dev/null)"
+	carriage_return="$(printf '\r')"
+
+	case "$value" in
+		*"$carriage_return") value="${value%"$carriage_return"}" ;;
+	esac
+
+	printf '%s' "$value"
+}
+
+# Modification time of a file in seconds.
+# busybox date and coreutils stat disagree about the flag, so both are tried.
+file_mtime() {
+	[ -f "$1" ] || return 1
+
+	value="$(date -r "$1" '+%s' 2>/dev/null)" || value=''
+	case "$value" in
+		'' | *[!0-9]*) value="$(stat -c '%Y' "$1" 2>/dev/null)" ;;
+	esac
+
+	case "$value" in
+		'' | *[!0-9]*) return 1 ;;
+	esac
+
+	echo "$value"
+}
+
+# Age of a file in seconds.
+file_age() {
+	modified="$(file_mtime "$1")" || return 1
+	echo $(( $(date '+%s') - modified ))
+}
+
+# Download the picture to a temporary file and move it into place. The move is
+# atomic, so a failed or interrupted download never replaces a working
+# wallpaper with a truncated file.
+download_wallpaper() {
+	url="$1"
+	temporary="${WALLPAPER_PATH}.tmp"
+
+	rm -f "$temporary" 2>/dev/null
+
+	http_download "$url" "$temporary"
+	status=$?
+	[ "$status" -eq 0 ] || {
+		rm -f "$temporary" 2>/dev/null
+		log "the download of the wallpaper failed (status ${status})"
+		return 1
+	}
+
+	# Reject error pages and empty responses.
+	size="$(wc -c < "$temporary" 2>/dev/null || echo 0)"
+	case "$size" in
+		'' | *[!0-9]*) size=0 ;;
+	esac
+	[ "$size" -ge "$MIN_IMAGE_SIZE" ] || {
+		rm -f "$temporary" 2>/dev/null
+		log "the answer of the provider is not a picture (${size} bytes)"
+		return 1
+	}
+
+	chmod 0644 "$temporary" 2>/dev/null
+	mv -f "$temporary" "$WALLPAPER_PATH" 2>/dev/null || {
+		rm -f "$temporary" 2>/dev/null
+		log "the wallpaper could not be moved into place"
+		return 1
+	}
+}
+
+# Refresh the wallpaper when it is missing or too old.
+# The caller holds the work lock, so the age is re-checked here: a burst of
+# page loads must not trigger a burst of downloads.
+refresh_wallpaper() {
+	age="$(file_age "$WALLPAPER_PATH" || echo 999999)"
+	[ "$age" -le "$REFRESH_INTERVAL" ] && return 0
+
+	# The cached URL is reused while it is fresh.
+	cached="$(cached_url || true)"
+	if [ -n "$cached" ]; then
+		cached_age="$(file_age "$URL_CACHE" || echo 999999)"
+		[ "$cached_age" -le "$REFRESH_INTERVAL" ] && WALLPAPER_URL="$cached"
+	fi
+
+	if [ -z "$WALLPAPER_URL" ]; then
+		resolve_wallpaper_url || {
+			log "the source ${WALLPAPER_SOURCE} did not deliver a picture url"
+			return 1
+		}
+		cache_url "$WALLPAPER_URL" || true
+	fi
+
+	download_wallpaper "$WALLPAPER_URL"
+}
+
+# Publish the local wallpaper path. An empty value means the theme should fall
+# back to its built-in background.
+published_path() {
+	[ -s "$WALLPAPER_PATH" ] || return 0
+	printf '/luci-static/argon/img/bg.jpg'
+}
+
+# --- Entry point ------------------------------------------------------------
+
+case "$1" in
+list)
+	json_init
+	json_add_object 'get_url'
+	json_close_object
+	json_dump
+	json_cleanup
+	;;
+call)
+	case "$2" in
+	get_url)
+		mkdir -p /var/run /var/log 2>/dev/null
+
+		# Only start a refresh when the wallpaper is missing or outdated. The
+		# check inside the lock stays authoritative.
+		age="$(file_age "$WALLPAPER_PATH" || echo 999999)"
+		if [ "$age" -gt "$REFRESH_INTERVAL" ]; then
+			(
+				exec 9>"$WORK_LOCK" 2>/dev/null || exit 0
+				# Wait for a running download instead of dropping the request.
+				# The check inside the lock skips the work when the worker
+				# that held the lock already finished it. Only the portable
+				# options of flock are used, because busybox and util-linux
+				# differ in what they understand.
+				flock 9 2>/dev/null || exit 0
+				refresh_wallpaper
+			) </dev/null >>"$WORK_LOG" 2>&1 &
+		fi
+
+		json_init
+		json_add_string 'url' "$(published_path)"
+		json_dump
+		json_cleanup
+		;;
+	esac
+	;;
+esac
+
+exit 0
