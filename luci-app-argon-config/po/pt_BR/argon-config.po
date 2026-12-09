@@ -1,0 +1,462 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-argon\n"
+"POT-Creation-Date: 2024-06-24 15:34-0300\n"
+"PO-Revision-Date: 2026-10-15 00:00+0800\n"
+"Last-Translator: Janderson Vieira Santos <jandersonvs79@gmail.com>\n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.0.1\n"
+
+msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
+msgstr "0 transparente - 1 opaco (sugestão: preto translúcido: 0.5)."
+
+msgid "0 transparent - 1 opaque (suggest: transparent: 0 or translucent preset: 0.5)."
+msgstr "0 transparente - 1 opaco (sugestão: transparente: 0 ou translúcido: 0.5)."
+
+#, fuzzy
+msgid "A HEX color (default: #483d8b)."
+msgstr "Uma cor HEX (padrão: #483d8b)."
+
+msgid "A HEX color (default: #5e72e4)."
+msgstr "Uma cor HEX (padrão: #5e72e4)."
+
+msgid "Action"
+msgstr "Ação"
+
+msgid "Admin page glass effect"
+msgstr "Efeito de vidro das páginas de administração"
+
+msgid "Admin page wallpaper"
+msgstr "Papel de parede das páginas de administração"
+
+msgid "Applies the next time you open the login page."
+msgstr "Aplicado na próxima vez que você abrir a página de login."
+
+msgid "Argon theme configuration"
+msgstr "Configuração do tema Argon"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "A instalação automática não está disponível. Baixe o pacote para atualizar manualmente."
+
+msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
+msgstr "Gere automaticamente as cores escuras a partir da cor principal ou escolha uma cor escura personalizada."
+
+msgid "Background file list"
+msgstr "Lista de arquivos de fundo"
+
+msgid "Bing"
+msgstr "Bing"
+
+msgid "Built-in"
+msgstr "Integrado"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Centered card"
+msgstr "Cartão centralizado"
+
+msgid "Check for updates"
+msgstr "Verificar atualizações"
+
+msgid "Checking for updates..."
+msgstr "Verificando atualizações..."
+
+msgid "Classic sidebar"
+msgstr "Barra lateral clássica"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Current version"
+msgstr "Versão atual"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Dark mode"
+msgstr "Modo escuro"
+
+msgid "Dark mode colors"
+msgstr "Cores do modo escuro"
+
+msgid "Dark mode login panel"
+msgstr "Painel de login no modo escuro"
+
+#, fuzzy
+msgid "Dark mode primary color"
+msgstr "[Modo escuro] Cor primária"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Delete key"
+msgstr "Apagar chave"
+
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "Falha no download. Verifique a conexão do roteador com o GitHub e tente novamente."
+
+msgid "Download package"
+msgstr "Baixar pacote"
+
+msgid "Downloading the update..."
+msgstr "Baixando a atualização..."
+
+msgid "Expecting: %s"
+msgstr "Esperado: %s"
+
+msgid "Failed to delete file: %s."
+msgstr "Failed to delete file: %s."
+
+msgid "Failed to list background files: %s."
+msgstr "Failed to list background files: %s."
+
+msgid "Failed to read available space: %s."
+msgstr "Failed to read available space: %s."
+
+msgid "Failed to upload file: %s."
+msgstr "Failed to upload file: %s."
+
+msgid "Filename"
+msgstr "Nome do arquivo"
+
+msgid "Files will be uploaded to <code>%s</code>."
+msgstr "Os arquivos serão enviados para <code>%s</code>."
+
+msgid "Follow light mode"
+msgstr "Seguir o modo claro"
+
+msgid "Follow system"
+msgstr "Seguir o sistema"
+
+msgid "Frost the administration pages over the wallpaper."
+msgstr "Frost the administration pages over the wallpaper."
+
+msgid "Go to password configuration..."
+msgstr "Ir para a configuração de senha..."
+
+msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
+msgstr "Aqui você pode configurar o desfoque e a transparência da página de login do tema Argon e gerenciar as imagens e os vídeos de fundo."
+
+msgid "Installation failed. See the installation log for details."
+msgstr "Falha na instalação. Consulte o registro de instalação para mais detalhes."
+
+msgid "Installation log"
+msgstr "Registro de instalação"
+
+msgid "Installing the update. Please wait..."
+msgstr "Instalando a atualização. Aguarde..."
+
+msgid "Invalid username and/or password! Please try again."
+msgstr "Nome de usuário e/ou senha inválidos! Por favor, tente novamente."
+
+msgid "JavaScript required!"
+msgstr "É necessário JavaScript!"
+
+msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
+msgstr "Um valor maior aumenta o desfoque (sugestão: nítido: 1 ou desfocado: 10)."
+
+msgid "Last checked: %s"
+msgstr "Última verificação: %s"
+
+msgid "Latest stable version"
+msgstr "Última versão estável"
+
+msgid "Light mode"
+msgstr "Modo claro"
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Login page style"
+msgstr "Estilo da página de login"
+
+msgid "Login panel blur"
+msgstr "Desfoque do painel de login"
+
+msgid "Login panel opacity"
+msgstr "Opacidade do painel de login"
+
+msgid "Minimum height of the downloaded picture, in pixels."
+msgstr "Minimum height of the downloaded picture, in pixels."
+
+msgid "Minimum width of the downloaded picture, in pixels."
+msgstr "Minimum width of the downloaded picture, in pixels."
+
+msgid "Modified date"
+msgstr "Data de modificação"
+
+msgid "Mute background video"
+msgstr "Silenciar o vídeo de fundo"
+
+msgid "Navigation"
+msgstr "Navegação"
+
+msgid "No files found."
+msgstr "Nenhum arquivo encontrado."
+
+msgid "No password set!"
+msgstr "Nenhuma senha definida!"
+
+msgid "No release notes were published."
+msgstr "Não foram publicadas notas para esta versão."
+
+msgid "Not checked yet."
+msgstr "Ainda não verificado."
+
+msgid "Not enough free space to install the update."
+msgstr "Não há espaço livre suficiente para instalar a atualização."
+
+msgid "Package verification failed. Check for updates and try again."
+msgstr "Falha na verificação do pacote. Verifique as atualizações e tente novamente."
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Pause background video"
+msgstr "Pausar vídeo de fundo"
+
+msgid "Pexels"
+msgstr "Pexels"
+
+msgid "Picsum"
+msgstr "Picsum"
+
+msgid "Play background video"
+msgstr "Reproduzir vídeo de fundo"
+
+msgid "Preparing the update..."
+msgstr "Preparando a atualização..."
+
+msgid "Primary color"
+msgstr "Cor principal"
+
+msgid "Public key"
+msgstr "Chave pública"
+
+msgid "Read-only"
+msgstr "Somente leitura"
+
+msgid "Received bytes"
+msgstr "Bytes recebidos"
+
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "As informações da versão mudaram ou expiraram. Verifique as atualizações novamente."
+
+msgid "Release notes"
+msgstr "Notas da versão"
+
+msgid "Reload page"
+msgstr "Recarregar página"
+
+msgid "Required by Unsplash and Pexels. The key is only used to download the picture."
+msgstr "Required by Unsplash and Pexels. The key is only used to download the picture."
+
+msgid "Save current settings"
+msgstr "Salvar configurações atuais"
+
+msgid "Save settings"
+msgstr "Salvar configurações"
+
+msgid "Saving theme mode…"
+msgstr "Salvando o modo do tema…"
+
+msgid "Show the wallpaper on the administration pages as well."
+msgstr "Show the wallpaper on the administration pages as well."
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Skip to content"
+msgstr "Ir para o conteúdo"
+
+msgid "The installed version has changed. Check for updates again."
+msgstr "A versão instalada mudou. Verifique as atualizações novamente."
+
+msgid "The installed version is newer than the latest stable release."
+msgstr "A versão instalada é mais recente que a última versão estável."
+
+msgid "The picture is downloaded by the router and shown to every visitor."
+msgstr "The picture is downloaded by the router and shown to every visitor."
+
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "O tema será atualizado com o gerenciador de pacotes do sistema. Suas configurações do Argon serão preservadas."
+
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "A atualização foi interrompida. Confira a versão instalada antes de tentar novamente."
+
+msgid "Theme configuration"
+msgstr "Configuração do tema"
+
+msgid "Theme mode"
+msgstr "Modo do tema"
+
+msgid "Theme mode saved."
+msgstr "Modo do tema salvo."
+
+msgid "Theme updates"
+msgstr "Atualizações do tema"
+
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr "Não há nenhuma senha definida neste roteador. Por favor, configure uma senha para o usuário root para proteger a interface web."
+
+msgid "Time in seconds a wallpaper request may take before it is aborted."
+msgstr "Time in seconds a wallpaper request may take before it is aborted."
+
+msgid "Toggle navigation"
+msgstr "Mostrar ou ocultar a navegação"
+
+msgid "Transmitted bytes"
+msgstr "Bytes transmitidos"
+
+msgid "Try again after %s."
+msgstr "Tente novamente após %s."
+
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "Não foi possível verificar atualizações. Verifique a conexão de rede do roteador e tente novamente."
+
+msgid "Unable to compare this version. View the release for details."
+msgstr "Não foi possível comparar esta versão. Consulte o lançamento para mais detalhes."
+
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "Não foi possível ler o progresso da atualização. Reconectando..."
+
+msgid "Unable to save theme mode. Please try again."
+msgstr "Não foi possível salvar o modo do tema. Tente novamente."
+
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "Não foi possível iniciar a atualização. Verifique as atualizações e tente novamente."
+
+msgid "Unknown version"
+msgstr "Versão desconhecida"
+
+msgid "Unsplash"
+msgstr "Unsplash"
+
+msgid "Update Argon to %s?"
+msgstr "Atualizar o Argon para %s?"
+
+msgid "Update available."
+msgstr "Há uma atualização disponível."
+
+msgid "Update installed. Reload the page to use the new version."
+msgstr "Atualização instalada. Recarregue a página para usar a nova versão."
+
+msgid "Update now"
+msgstr "Atualizar agora"
+
+msgid "Upload background"
+msgstr "Enviar fundo"
+
+msgid "Upload background (available space: %1024.2mB)"
+msgstr "Enviar fundo (espaço disponível: %1024.2mB)"
+
+msgid "Upload..."
+msgstr "Enviar..."
+
+msgid "Use the same opacity and blur in both modes, or customize the dark login panel."
+msgstr "Use a mesma opacidade e desfoque nos dois modos ou personalize o painel de login escuro."
+
+msgid "Username"
+msgstr "Nome de usuário"
+
+msgid "Verifying the package..."
+msgstr "Verificando o pacote..."
+
+msgid "View release"
+msgstr "Ver lançamento"
+
+msgid "Wallpaper API access key"
+msgstr "Wallpaper API access key"
+
+msgid "Wallpaper height"
+msgstr "Wallpaper height"
+
+msgid "Wallpaper request timeout"
+msgstr "Wallpaper request timeout"
+
+msgid "Wallpaper source"
+msgstr "Wallpaper source"
+
+msgid "Wallpaper width"
+msgstr "Wallpaper width"
+
+msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
+msgstr "Você pode enviar arquivos gif/jpg/mp4/png/webm/webp para alterar o fundo da página de login."
+
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr "Você precisa habilitar o JavaScript no seu navegador ou o LuCI não irá funcionar corretamente."
+
+msgid "Your theme is up to date."
+msgstr "Seu tema está atualizado."
+
+msgid "[Dark mode] Frosted Glass Radius"
+msgstr "[Modo escuro] Raio de vidro fosco"
+
+msgid "[Dark mode] Transparency"
+msgstr "[Modo escuro] Transparência"
+
+msgid "valid HEX color value"
+msgstr "um valor de cor HEX válido"
+
+#~ msgid "Another update is running. Please try again."
+#~ msgstr "Outra atualização está em andamento. Tente novamente mais tarde."
+
+#~ msgid "Argon Config"
+#~ msgstr "Configuração Argon"
+
+#~ msgid "Browser icon"
+#~ msgstr "Ícone do navegador"
+
+#~ msgid "Changes apply immediately. Reload open pages to update their icons."
+#~ msgstr "As alterações são aplicadas imediatamente. Recarregue as páginas abertas para atualizar seus ícones."
+
+#~ msgid "Custom branding"
+#~ msgstr "Ícones personalizados"
+
+#~ msgid "Grant UCI access for luci-app-argon-config"
+#~ msgstr "Conceder acesso UCI para luci-app-argon-config"
+
+#~ msgid "Grant UCI access for luci-theme-argon"
+#~ msgstr "Permitir acesso à UCI para luci-theme-argon"
+
+#~ msgid "Invalid PNG image or dimensions."
+#~ msgstr "Imagem PNG ou dimensões inválidas."
+
+#~ msgid "Login logo"
+#~ msgstr "Logotipo de login"
+
+#~ msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
+#~ msgstr "Imagens PNG, 16–1024 pixels por lado, até 1 MiB. Os ícones do navegador devem ser quadrados."
+
+#~ msgid "Required when using Unsplash wallpapers."
+#~ msgstr "Obrigatória ao usar papéis de parede do Unsplash."
+
+#~ msgid "Restore default"
+#~ msgstr "Restaurar padrão"
+
+#~ msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
+#~ msgstr "Desativar esta opção também oculta o plano de fundo das páginas de administração e restaura a aparência padrão da administração."
+
+#~ msgid "Unable to load custom branding. Reload this page or reinstall the theme."
+#~ msgstr "Não foi possível carregar os ícones personalizados. Recarregue esta página ou reinstale o tema."
+
+#~ msgid "Unable to save custom branding."
+#~ msgstr "Não foi possível salvar os ícones personalizados."
+
+#~ msgid "Upload PNG..."
+#~ msgstr "Enviar PNG…"
+
+#~ msgid "Upload for both..."
+#~ msgstr "Enviar para ambos…"
+
+#~ msgid "Wallhaven"
+#~ msgstr "Wallhaven"

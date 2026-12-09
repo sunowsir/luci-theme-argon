@@ -1,27 +1,39 @@
+#
+# Configuration page of the Argon theme.
+#
+# The theme itself lives in the luci-theme-argon package. This package holds
+# the page that configures it and the translations of its options.
+#
+
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-argon-config
-PKG_VERSION:=1.0
-PKG_RELEASE:=20230608
-
-PKG_MAINTAINER:=jerrykuku <jerrykuku@qq.com>
+PKG_VERSION:=3.2.1
+PKG_RELEASE:=20261210
+PKG_MAINTAINER:=sun.wang <sunowsir@outlook.com>
 
 LUCI_TITLE:=LuCI app for Argon theme configuration
 LUCI_PKGARCH:=all
 LUCI_DEPENDS:=+luci-theme-argon
+# The message domain stays argon-config, so the existing catalogues and the
+# language package names (luci-i18n-argon-config-*) keep working.
+LUCI_BASENAME:=argon-config
+
+# LuCI derives the translation version from this package. Keep release builds
+# deterministic even when the package directory has no Git history.
+ifneq ($(CONFIG_USE_APK),)
+PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
+else
+PKG_PO_VERSION:=v$(PKG_VERSION)
+endif
 
 define Package/$(PKG_NAME)/conffiles
 /etc/config/argon
 endef
 
-define Build/Compile
-	@mkdir -p $(PKG_BUILD_DIR)/po/ru
-	@if [ -f "Package/$(PKG_NAME)/po/ru/argon-config.po" ]; then \
-		$(STAGING_DIR_HOSTPKG)/bin/po2lmo \
-			"Package/$(PKG_NAME)/po/ru/argon-config.po" \
-			"$(PKG_BUILD_DIR)/po/ru/argon-config.lmo"; \
-	fi
-endef
+# The catalogues in po/ are compiled by luci.mk into the i18n directory of
+# LuCI. No own Build/Compile step is needed, and defining one would replace
+# the step of luci.mk and leave every language untranslated.
 
 include $(TOPDIR)/feeds/luci/luci.mk
 

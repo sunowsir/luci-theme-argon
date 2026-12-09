@@ -1,14 +1,64 @@
 #!/bin/sh
+# One time migration of the Argon configuration.
+#
+# The script runs after the package installation. It renames the options of
+# older releases and seeds the options that newer releases added. A value the
+# user has set is never overwritten.
 
-bing_background="$(uci -q get "argon.@global[0].bing_background")"
-[ -n "$bing_background" ] || exit 0
-
-if [ "$bing_background" = "1" ]; then
-	uci -q set "argon.@global[0].online_wallpaper"="bing"
-else
-	uci -q set "argon.@global[0].online_wallpaper"="none"
+# Older installations may not have a global section at all.
+if ! uci -q get 'argon.@global[0]' >/dev/null; then
+	uci -q add argon global >/dev/null || exit 1
 fi
-uci -q delete "argon.@global[0].bing_background"
-uci -q commit "argon"
+
+# The legacy Bing switch became the wallpaper source.
+legacy_bing="$(uci -q get 'argon.@global[0].bing_background')"
+if [ -n "$legacy_bing" ]; then
+	if [ "$legacy_bing" = "1" ]; then
+		uci -q set 'argon.@global[0].online_wallpaper'='bing'
+	else
+		uci -q set 'argon.@global[0].online_wallpaper'='none'
+	fi
+	uci -q delete 'argon.@global[0].bing_background'
+fi
+
+# The dark appearance used to have no explicit mode options. A custom dark
+# accent, or dark glass values that differ from the light ones, mean the user
+# chose them by hand; anything else follows the automatic behaviour.
+if ! uci -q get 'argon.@global[0].dark_primary_mode' >/dev/null; then
+	if [ -n "$(uci -q get 'argon.@global[0].dark_primary')" ]; then
+		uci -q set 'argon.@global[0].dark_primary_mode'='custom'
+	else
+		uci -q set 'argon.@global[0].dark_primary_mode'='auto'
+	fi
+fi
+
+if ! uci -q get 'argon.@global[0].dark_glass_mode' >/dev/null; then
+	light_blur="$(uci -q get 'argon.@global[0].blur')"
+	dark_blur="$(uci -q get 'argon.@global[0].blur_dark')"
+	light_alpha="$(uci -q get 'argon.@global[0].transparency')"
+	dark_alpha="$(uci -q get 'argon.@global[0].transparency_dark')"
+
+	if [ "${dark_blur:-${light_blur:-10}}" != "${light_blur:-10}" ] ||
+		[ "${dark_alpha:-${light_alpha:-0.5}}" != "${light_alpha:-0.5}" ]; then
+		uci -q set 'argon.@global[0].dark_glass_mode'='custom'
+	else
+		uci -q set 'argon.@global[0].dark_glass_mode'='inherit'
+	fi
+fi
+
+# Seed the options added by newer releases.
+seed_option() {
+	uci -q get "argon.@global[0].$1" >/dev/null && return 0
+	uci -q set "argon.@global[0].$1"="$2"
+}
+
+seed_option 'login_style' 'classic'
+seed_option 'main_background' '0'
+seed_option 'main_glass' '1'
+seed_option 'reso_x' '2560'
+seed_option 'reso_y' '1440'
+seed_option 'get_timeout' '30'
+
+uci -q commit argon
 
 exit 0

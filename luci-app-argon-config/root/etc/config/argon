@@ -1,10 +1,41 @@
+# Argon theme configuration.
+#
+# Appearance
+#   primary            accent colour of the light appearance
+#   dark_primary       accent colour of the dark appearance
+#   dark_primary_mode  auto derives the dark accent from `primary`
+#   dark_glass_mode    inherit reuses the light blur and transparency
+#   mode               normal follows the browser, light and dark are fixed
+#   login_style        layout of the login page
+#   main_background    show the wallpaper on the administration pages
+#   main_glass         frost the administration pages over the wallpaper
+#
+# Glass
+#   blur               blur radius of the light appearance, in pixels
+#   blur_dark          blur radius of the dark appearance, in pixels
+#   transparency       opacity of the light surfaces, 0 is see through
+#   transparency_dark  opacity of the dark surfaces, 0 is see through
+#
+# Wallpaper
+#   online_wallpaper   none, bing, unsplash, pexels or picsum
+#   use_api_key        API key for the providers that need one
+#   reso_x, reso_y     minimum resolution of the downloaded picture
+#   get_timeout        timeout of a wallpaper request, in seconds
+
 config global
 	option primary '#5e72e4'
 	option dark_primary '#483d8b'
+	option dark_primary_mode 'auto'
+	option dark_glass_mode 'inherit'
 	option blur '10'
 	option blur_dark '10'
 	option transparency '0.5'
 	option transparency_dark '0.5'
 	option mode 'normal'
+	option login_style 'classic'
+	option main_background '0'
+	option main_glass '1'
 	option online_wallpaper 'bing'
-
+	option reso_x '2560'
+	option reso_y '1440'
+	option get_timeout '30'

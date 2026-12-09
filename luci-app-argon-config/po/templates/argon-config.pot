@@ -1,179 +1,397 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8"
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:102
 msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:78
-msgid ""
-"0 transparent - 1 opaque (suggest: transparent: 0 or translucent preset: "
-"0.5)."
+msgid "0 transparent - 1 opaque (suggest: transparent: 0 or translucent preset: 0.5)."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:91
-msgid "A HEX Color (default: #483d8b)."
+msgid "A HEX color (default: #483d8b)."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:67
 msgid "A HEX color (default: #5e72e4)."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:155
 msgid "Action"
 msgstr ""
 
-#: applications/luci-app-argon-config/root/usr/share/luci/menu.d/luci-app-argon-config.json:3
-msgid "Argon Config"
+msgid "Admin page glass effect"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:45
+msgid "Admin page wallpaper"
+msgstr ""
+
+msgid "Applies the next time you open the login page."
+msgstr ""
+
 msgid "Argon theme configuration"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:175
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr ""
+
+msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
+msgstr ""
+
 msgid "Background file list"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:54
 msgid "Bing"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:53
 msgid "Built-in"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:63
+msgid "Cancel"
+msgstr ""
+
+msgid "Centered card"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Checking for updates..."
+msgstr ""
+
+msgid "Classic sidebar"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Current version"
+msgstr ""
+
+msgid "Custom"
+msgstr ""
+
 msgid "Dark mode"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:170
+msgid "Dark mode colors"
+msgstr ""
+
+msgid "Dark mode login panel"
+msgstr ""
+
+msgid "Dark mode primary color"
+msgstr ""
+
 msgid "Delete"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:73
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:97
+msgid "Delete key"
+msgstr ""
+
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr ""
+
+msgid "Download package"
+msgstr ""
+
+msgid "Downloading the update..."
+msgstr ""
+
 msgid "Expecting: %s"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:139
+msgid "Failed to delete file: %s."
+msgstr ""
+
+msgid "Failed to list background files: %s."
+msgstr ""
+
+msgid "Failed to read available space: %s."
+msgstr ""
+
 msgid "Failed to upload file: %s."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:152
 msgid "Filename"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:129
 msgid "Files will be uploaded to <code>%s</code>."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:61
+msgid "Follow light mode"
+msgstr ""
+
 msgid "Follow system"
 msgstr ""
 
-#: applications/luci-app-argon-config/root/usr/share/rpcd/acl.d/luci-app-argon-config.json:3
-msgid "Grant UCI access for luci-app-argon-config"
+msgid "Frost the administration pages over the wallpaper."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:46
-msgid ""
-"Here you can set the blur and transparency of the login page of argon theme, "
-"and manage the background pictures and videos. Chrome is recommended."
+msgid "Go to password configuration..."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:85
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:109
+msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
+msgstr ""
+
+msgid "Installation failed. See the installation log for details."
+msgstr ""
+
+msgid "Installation log"
+msgstr ""
+
+msgid "Installing the update. Please wait..."
+msgstr ""
+
+msgid "Invalid username and/or password! Please try again."
+msgstr ""
+
+msgid "JavaScript required!"
+msgstr ""
+
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:62
+msgid "Last checked: %s"
+msgstr ""
+
+msgid "Latest stable version"
+msgstr ""
+
 msgid "Light mode"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:153
+msgid "Log in"
+msgstr ""
+
+msgid "Login page style"
+msgstr ""
+
+msgid "Login panel blur"
+msgstr ""
+
+msgid "Login panel opacity"
+msgstr ""
+
+msgid "Minimum height of the downloaded picture, in pixels."
+msgstr ""
+
+msgid "Minimum width of the downloaded picture, in pixels."
+msgstr ""
+
 msgid "Modified date"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:172
+msgid "Mute background video"
+msgstr ""
+
+msgid "Navigation"
+msgstr ""
+
 msgid "No files found."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:116
+msgid "No password set!"
+msgstr ""
+
+msgid "No release notes were published."
+msgstr ""
+
+msgid "Not checked yet."
+msgstr ""
+
+msgid "Not enough free space to install the update."
+msgstr ""
+
+msgid "Package verification failed. Check for updates and try again."
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Pause background video"
+msgstr ""
+
+msgid "Pexels"
+msgstr ""
+
+msgid "Picsum"
+msgstr ""
+
+msgid "Play background video"
+msgstr ""
+
+msgid "Preparing the update..."
+msgstr ""
+
+msgid "Primary color"
+msgstr ""
+
+msgid "Public key"
+msgstr ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Received bytes"
+msgstr ""
+
+msgid "Release information has changed or expired. Check for updates again."
+msgstr ""
+
+msgid "Release notes"
+msgstr ""
+
+msgid "Reload page"
+msgstr ""
+
+msgid "Required by Unsplash and Pexels. The key is only used to download the picture."
+msgstr ""
+
 msgid "Save current settings"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Save settings"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:154
+msgid "Saving theme mode…"
+msgstr ""
+
+msgid "Show the wallpaper on the administration pages as well."
+msgstr ""
+
 msgid "Size"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:48
+msgid "Skip to content"
+msgstr ""
+
+msgid "The installed version has changed. Check for updates again."
+msgstr ""
+
+msgid "The installed version is newer than the latest stable release."
+msgstr ""
+
+msgid "The picture is downloaded by the router and shown to every visitor."
+msgstr ""
+
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr ""
+
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr ""
+
 msgid "Theme configuration"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:60
 msgid "Theme mode"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:55
+msgid "Theme mode saved."
+msgstr ""
+
+msgid "Theme updates"
+msgstr ""
+
+msgid "There is no password set on this router. Please configure a root password to protect the web interface."
+msgstr ""
+
+msgid "Time in seconds a wallpaper request may take before it is aborted."
+msgstr ""
+
+msgid "Toggle navigation"
+msgstr ""
+
+msgid "Transmitted bytes"
+msgstr ""
+
+msgid "Try again after %s."
+msgstr ""
+
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr ""
+
+msgid "Unable to compare this version. View the release for details."
+msgstr ""
+
+msgid "Unable to read update progress. Reconnecting..."
+msgstr ""
+
+msgid "Unable to save theme mode. Please try again."
+msgstr ""
+
+msgid "Unable to start the update. Check for updates and try again."
+msgstr ""
+
+msgid "Unknown version"
+msgstr ""
+
 msgid "Unsplash"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:128
+msgid "Update Argon to %s?"
+msgstr ""
+
+msgid "Update available."
+msgstr ""
+
+msgid "Update installed. Reload the page to use the new version."
+msgstr ""
+
+msgid "Update now"
+msgstr ""
+
 msgid "Upload background"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Upload background (available space: %1024.2mB)"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:131
 msgid "Upload..."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:56
-msgid "Wallhaven"
+msgid "Use the same opacity and blur in both modes, or customize the dark login panel."
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:52
+msgid "Username"
+msgstr ""
+
+msgid "Verifying the package..."
+msgstr ""
+
+msgid "View release"
+msgstr ""
+
+msgid "Wallpaper API access key"
+msgstr ""
+
+msgid "Wallpaper height"
+msgstr ""
+
+msgid "Wallpaper request timeout"
+msgstr ""
+
 msgid "Wallpaper source"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:124
-msgid ""
-"You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the "
-"login page background."
+msgid "Wallpaper width"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:108
+msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
+msgstr ""
+
+msgid "You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr ""
+
+msgid "Your theme is up to date."
+msgstr ""
+
 msgid "[Dark mode] Frosted Glass Radius"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:90
-msgid "[Dark mode] Primary Color"
-msgstr ""
-
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:101
 msgid "[Dark mode] Transparency"
 msgstr ""
 
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:84
-msgid "[Light mode] Frosted Glass Radius"
-msgstr ""
-
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:67
-msgid "[Light mode] Primary Color"
-msgstr ""
-
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:77
-msgid "[Light mode] Transparency"
-msgstr ""
-
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:73
-#: applications/luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js:97
 msgid "valid HEX color value"
 msgstr ""
+

@@ -6,13 +6,18 @@
 				"/www/luci-static/argon/background/*": [ "list" ]
 			},
 			"ubus": {
-				"luci.argon": [ "avail", "remove", "rename" ]
+				"luci.argon": [ "avail" ],
+				"luci.argon_appearance": [ "get" ]
 			},
 			"uci": [ "argon" ]
 		},
 		"write": {
 			"file": {
 				"/tmp/argon_background.tmp": [ "write" ]
+			},
+			"ubus": {
+				"luci.argon": [ "remove", "rename" ],
+				"luci.argon_appearance": [ "set" ]
 			},
 			"uci": [ "argon" ]
 		}
