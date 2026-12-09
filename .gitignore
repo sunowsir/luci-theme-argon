@@ -1,0 +1,7 @@
+# Python bytecode of the maintenance scripts.
+__pycache__/
+*.pyc
+
+# Editor and tooling leftovers.
+*.swp
+.DS_Store
