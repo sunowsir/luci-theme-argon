@@ -20,12 +20,11 @@ LUCI_DEPENDS:=+luci-theme-argon
 LUCI_BASENAME:=argon-config
 
 # LuCI derives the translation version from this package. Keep release builds
-# deterministic even when the package directory has no Git history.
-ifneq ($(CONFIG_USE_APK),)
-PKG_PO_VERSION:=$(PKG_VERSION)-r$(PKG_RELEASE)
-else
-PKG_PO_VERSION:=v$(PKG_VERSION)
-endif
+# deterministic even when the package directory has no Git history, and lead it
+# with the release date: the catalogues of earlier builds carried a
+# date-derived version such as "26.097.64555~a7d8c91", which sorts above a bare
+# "3.2.1" and would make a normal upgrade look like a downgrade.
+PKG_PO_VERSION:=$(PKG_RELEASE).$(PKG_VERSION)
 
 define Package/$(PKG_NAME)/conffiles
 /etc/config/argon
