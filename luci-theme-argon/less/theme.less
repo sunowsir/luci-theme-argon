@@ -146,19 +146,16 @@
   sidebar-scrollbar: @neutral-100, @neutral-850;
   login-panel-rgb: ~"244, 245, 247", ~"0, 0, 0";
   login-panel-border: rgba(255, 255, 255, .6), rgba(255, 255, 255, .14);
-  wallpaper-surface-rgb: ~"255, 255, 255", ~"37, 37, 38";
+  // Fills of the administration sheet. The sheet itself reuses the login panel
+  // colour, so the transparency of the interface is identical to the one of
+  // the login page; only the controls get their own tint.
   wallpaper-raised-rgb: ~"255, 255, 255", ~"51, 51, 51";
   wallpaper-input-rgb: ~"255, 255, 255", ~"30, 30, 30";
-  // Readability floor over the worst-case wallpaper (solid white in dark
-  // mode, solid black in light mode). In light mode the card surface stacks
-  // over the content pane, so the muted description text needs a thicker veil.
+  // Readability floor for dialogs. They float over the dark modal overlay,
+  // where a translucent fill would turn the text muddy.
   wallpaper-alpha-floor: .8, .75;
-  // The content pane is the frosted window the cards float in. It stays much
-  // more transparent than the cards, so the wallpaper keeps showing around
-  // them the way a macOS window keeps showing the desktop behind it.
-  wallpaper-pane-alpha: .35, .3;
-  // Hairline edge and inner highlight of a glass surface. They separate the
-  // pane from the wallpaper without drawing a hard outline.
+  // Hairline edge and inner highlight of the glass sheet. They separate it
+  // from the wallpaper without drawing a hard outline.
   wallpaper-pane-border: rgba(255, 255, 255, .55), rgba(255, 255, 255, .14);
   wallpaper-pane-highlight: ~"inset 0 1px 0 rgba(255, 255, 255, .45)", ~"inset 0 1px 0 rgba(255, 255, 255, .14)";
   // Scrim over the wallpaper picture. The light appearance needs a light

@@ -110,18 +110,18 @@
 }
 
 body.argon-wallpaper {
-    // The admin glass follows the login panel opacity, which the user may set
-    // to zero. Text over the wallpaper keeps its appearance-specific palette,
-    // so the surfaces need a per-appearance floor (--wallpaper-alpha-floor)
-    // that stays readable over bright and dark wallpapers. (~"" keeps CSS
-    // max() out of lessc.)
-    --wallpaper-surface-alpha: ~"max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8))";
+    // The administration interface is a single frosted sheet, at the same
+    // degree of transparency as the login panel: the wallpaper shows through
+    // by exactly the amount the user configured, and no surface stacks a
+    // second veil on top of it. Everything inside the sheet is therefore
+    // transparent and separated by borders and shadows instead of fills.
+    --wallpaper-surface-alpha: var(--blur-opacity);
 
-    // The pane carries the frosted window around the cards. It uses a lower
-    // floor than the cards, because no text sits directly on it. The result
-    // is the wallpaper staying visible around the content, the way a macOS
-    // window keeps showing the desktop behind it.
-    --wallpaper-pane-surface-alpha: ~"max(var(--blur-opacity), var(--wallpaper-pane-alpha, 0.35))";
+    // Dialogs float over the dark modal overlay, where a translucent fill
+    // would turn the text muddy. They keep a per-appearance floor so they stay
+    // readable whatever the configured transparency is. (~"" keeps CSS max()
+    // out of lessc.)
+    --wallpaper-dialog-alpha: ~"max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8))";
 
     .argon-background-controls {
         inset-block-start: auto;
@@ -142,38 +142,41 @@ body.argon-wallpaper {
         background-color: var(--header-bg);
     }
 
+    // The sheet: sidebar, content pane and footer share one surface, so the
+    // transparency is uniform across the whole page. The hairline edge and the
+    // inner highlight give it the layered look of a macOS window.
     .main-left,
-    .modal,
-    .alert-message {
-        background-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-surface-alpha));
-        -webkit-backdrop-filter: blur(var(--blur-radius));
-        backdrop-filter: blur(var(--blur-radius));
-    }
-
-    // The pane floats like the cards inside it: the title strip and the cards
-    // use --radius-card, so a square pane corner reads as a sharp edge over
-    // the frost behind it. The hairline edge and the inner highlight give the
-    // pane the layered look of a macOS window.
     .main-right > #maincontent > .container,
     #maincontent > footer {
-        background-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-pane-surface-alpha));
+        background-color: rgba(var(--login-panel-rgb), var(--wallpaper-surface-alpha));
         -webkit-backdrop-filter: blur(var(--blur-radius));
         backdrop-filter: blur(var(--blur-radius));
         border: 1px solid var(--wallpaper-pane-border);
         box-shadow: var(--wallpaper-pane-highlight), 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, .35);
     }
 
+    // The pane floats like the cards inside it: the title strip and the cards
+    // use --radius-card, so a square pane corner reads as a sharp edge over
+    // the frost behind it.
     .main-right > #maincontent > .container {
         border-radius: var(--radius-card);
     }
 
-    // Translucent surfaces keep their palette colors; stripes and muted fills expose the glass.
-    // The pane itself frosts the gutters and the corners of the rounded
-    // surfaces, so no sharp wallpaper shows between the header and the cards.
+    .modal,
+    .alert-message {
+        background-color: rgba(var(--login-panel-rgb), var(--wallpaper-dialog-alpha));
+        -webkit-backdrop-filter: blur(var(--blur-radius));
+        backdrop-filter: blur(var(--blur-radius));
+    }
+
+    // Cards, rows, tab strips and interface tables are transparent: the sheet
+    // behind them is the only frosted layer, so the page reads as one piece of
+    // glass. Controls keep a faint fill so they stay distinguishable from the
+    // sheet they sit on.
     #maincontent {
         -webkit-backdrop-filter: blur(var(--blur-radius));
         backdrop-filter: blur(var(--blur-radius));
-        --surface-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-surface-alpha));
+        --surface-color: transparent;
         --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-surface-alpha));
         --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-surface-alpha));
         --tab-item-bg: transparent;

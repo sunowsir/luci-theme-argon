@@ -138,11 +138,9 @@
   --sidebar-scrollbar: #f6f9fc;
   --login-panel-rgb: 244, 245, 247;
   --login-panel-border: rgba(255, 255, 255, 0.6);
-  --wallpaper-surface-rgb: 255, 255, 255;
   --wallpaper-raised-rgb: 255, 255, 255;
   --wallpaper-input-rgb: 255, 255, 255;
   --wallpaper-alpha-floor: 0.8;
-  --wallpaper-pane-alpha: 0.35;
   --wallpaper-pane-border: rgba(255, 255, 255, 0.55);
   --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .45);
   --wallpaper-scrim: linear-gradient(180deg, rgba(0, 0, 0, .12), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .1)), radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .16));
@@ -299,11 +297,9 @@
   --sidebar-scrollbar: #252526;
   --login-panel-rgb: 0, 0, 0;
   --login-panel-border: rgba(255, 255, 255, 0.14);
-  --wallpaper-surface-rgb: 37, 37, 38;
   --wallpaper-raised-rgb: 51, 51, 51;
   --wallpaper-input-rgb: 30, 30, 30;
   --wallpaper-alpha-floor: 0.75;
-  --wallpaper-pane-alpha: 0.3;
   --wallpaper-pane-border: rgba(255, 255, 255, 0.14);
   --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .14);
   --wallpaper-scrim: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .22)), radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .34));
@@ -443,11 +439,9 @@
     --sidebar-scrollbar: #252526;
     --login-panel-rgb: 0, 0, 0;
     --login-panel-border: rgba(255, 255, 255, 0.14);
-    --wallpaper-surface-rgb: 37, 37, 38;
     --wallpaper-raised-rgb: 51, 51, 51;
     --wallpaper-input-rgb: 30, 30, 30;
     --wallpaper-alpha-floor: 0.75;
-    --wallpaper-pane-alpha: 0.3;
     --wallpaper-pane-border: rgba(255, 255, 255, 0.14);
     --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .14);
     --wallpaper-scrim: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .22)), radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .34));
@@ -1223,8 +1217,8 @@ select[multiple] {
   --background-control-icon: url(../img/volume_off.svg);
 }
 body.argon-wallpaper {
-  --wallpaper-surface-alpha: max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8));
-  --wallpaper-pane-surface-alpha: max(var(--blur-opacity), var(--wallpaper-pane-alpha, 0.35));
+  --wallpaper-surface-alpha: var(--blur-opacity);
+  --wallpaper-dialog-alpha: max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8));
 }
 body.argon-wallpaper .argon-background-controls {
   inset-block-start: auto;
@@ -1238,15 +1232,9 @@ body.argon-wallpaper .main-right > header {
   background-color: var(--header-bg);
 }
 body.argon-wallpaper .main-left,
-body.argon-wallpaper .modal,
-body.argon-wallpaper .alert-message {
-  background-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-surface-alpha));
-  -webkit-backdrop-filter: blur(var(--blur-radius));
-  backdrop-filter: blur(var(--blur-radius));
-}
 body.argon-wallpaper .main-right > #maincontent > .container,
 body.argon-wallpaper #maincontent > footer {
-  background-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-pane-surface-alpha));
+  background-color: rgba(var(--login-panel-rgb), var(--wallpaper-surface-alpha));
   -webkit-backdrop-filter: blur(var(--blur-radius));
   backdrop-filter: blur(var(--blur-radius));
   border: 1px solid var(--wallpaper-pane-border);
@@ -1255,10 +1243,16 @@ body.argon-wallpaper #maincontent > footer {
 body.argon-wallpaper .main-right > #maincontent > .container {
   border-radius: var(--radius-card);
 }
+body.argon-wallpaper .modal,
+body.argon-wallpaper .alert-message {
+  background-color: rgba(var(--login-panel-rgb), var(--wallpaper-dialog-alpha));
+  -webkit-backdrop-filter: blur(var(--blur-radius));
+  backdrop-filter: blur(var(--blur-radius));
+}
 body.argon-wallpaper #maincontent {
   -webkit-backdrop-filter: blur(var(--blur-radius));
   backdrop-filter: blur(var(--blur-radius));
-  --surface-color: rgba(var(--wallpaper-surface-rgb), var(--wallpaper-surface-alpha));
+  --surface-color: transparent;
   --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-surface-alpha));
   --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-surface-alpha));
   --tab-item-bg: transparent;
