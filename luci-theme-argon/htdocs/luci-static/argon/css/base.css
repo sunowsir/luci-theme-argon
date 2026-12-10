@@ -106,13 +106,13 @@
   --select-bg: var(--surface-color);
   --dropdown-control-bg: transparent;
   --neutral-button-bg: #f0f0f0;
-  --neutral-action-bg: #8898aa;
+  --neutral-action-bg: #667385;
   --primary-button-bg: var(--accent-fill);
   --primary-button-text: var(--text-on-accent);
   --action-muted-solid: #8898aa;
   --status-neutral-bg: #32325d;
   --plain-button-bg: #f0f0f0;
-  --plain-button-text: #8898aa;
+  --plain-button-text: #5b5b5b;
   --tab-color: var(--primary);
   --tab-item-bg: #dce3e9;
   --tab-inactive-color: #404040;
@@ -150,10 +150,10 @@
   --danger-bg: var(--danger);
   --success-bg: var(--success);
   --feedback-text: inherit;
-  --negative-bg: var(--danger);
+  --negative-bg: #c73850;
   --reset-bg: #f0ad4e;
   --reset-border: #eea236;
-  --reset-action-bg: var(--danger);
+  --reset-action-bg: #c73850;
   --success-action-bg: #5cb85c;
   --success-action-border: #4cae4c;
   --warning-action-bg: var(--warning);

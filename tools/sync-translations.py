@@ -19,15 +19,26 @@ PKG = os.path.join(ROOT, "luci-app-argon-config")
 PO_DIR = os.path.join(PKG, "po")
 UPSTREAM_PO = "/tmp/argon-upstream/po"
 
-# Sources that hold translatable strings.
-JS_SOURCES = [
-    "luci-app-argon-config/htdocs/luci-static/resources/view/argon-config.js",
-    "luci-theme-argon/htdocs/luci-static/resources/argon-appearance.js",
-    "luci-theme-argon/htdocs/luci-static/resources/argon-compat.js",
-    "luci-theme-argon/htdocs/luci-static/resources/argon-overview.js",
-    "luci-theme-argon/htdocs/luci-static/resources/argon-sshkeys.js",
-    "luci-theme-argon/htdocs/luci-static/resources/argon/updates.js",
+# Sources that hold translatable strings. Both are discovered from the tree, so
+# adding or removing a resource cannot leave this list stale.
+RESOURCE_DIRS = [
+    "luci-app-argon-config/htdocs/luci-static/resources",
+    "luci-theme-argon/htdocs/luci-static/resources",
 ]
+
+def discovered_js_sources():
+    sources = []
+    for directory in RESOURCE_DIRS:
+        base = os.path.join(ROOT, directory)
+        for _root, _dirs, files in os.walk(base):
+            for name in sorted(files):
+                if name.endswith(".js"):
+                    sources.append(os.path.join(directory, _root[len(base) + 1:], name)
+                                   if _root != base else os.path.join(directory, name))
+    return sorted(sources)
+
+
+JS_SOURCES = discovered_js_sources()
 UT_SOURCES = [
     "luci-theme-argon/ucode/template/themes/argon/" + name
     for name in sorted(os.listdir(os.path.join(ROOT, "luci-theme-argon/ucode/template/themes/argon")))

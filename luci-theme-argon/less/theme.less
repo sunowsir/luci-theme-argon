@@ -35,6 +35,9 @@
 @blue-300: #85adff;
 @green-300: #64d9a3;
 @orange-300: #ffb789;
+// Muted slate for the neutral action fill. White text needs the darker tone:
+// on the previous @neutral-500 the pair only reaches 2.95:1.
+@slate-600: #667385;
 
 // Each role is declared once: light, dark. A single value applies to both.
 // Keep different roles separate even when they currently share a primitive.
@@ -114,13 +117,13 @@
   select-bg: var(--surface-color), var(--input-bg);
   dropdown-control-bg: transparent, var(--input-bg);
   neutral-button-bg: #f0f0f0, var(--primary);
-  neutral-action-bg: @neutral-500, var(--accent-fill);
+  neutral-action-bg: @slate-600, var(--accent-fill);
   primary-button-bg: var(--accent-fill);
   primary-button-text: var(--text-on-accent);
   action-muted-solid: @neutral-500, @neutral-650;
   status-neutral-bg: #32325d;
   plain-button-bg: #f0f0f0, #707070;
-  plain-button-text: @neutral-500, @neutral-0;
+  plain-button-text: @neutral-650, @neutral-0;
   tab-color: var(--primary), var(--link-color);
   tab-item-bg: #dce3e9, @neutral-825;
   tab-inactive-color: #404040, @neutral-350;
@@ -171,10 +174,13 @@
   danger-bg: var(--danger), @red-600;
   success-bg: var(--success), @green-700;
   feedback-text: inherit, var(--text-on-accent);
-  negative-bg: var(--danger), var(--danger-bg);
+  // Filled destructive buttons pair with white text, so they need the darker
+  // red: on the bright --danger the pair only reaches 3.76:1. The dark
+  // appearance already used it.
+  negative-bg: @red-600, var(--danger-bg);
   reset-bg: #f0ad4e, var(--warning-bg);
   reset-border: #eea236, var(--warning-bg);
-  reset-action-bg: var(--danger), var(--reset-bg);
+  reset-action-bg: @red-600, var(--reset-bg);
   success-action-bg: #5cb85c, var(--success-bg);
   success-action-border: #4cae4c, var(--success-bg);
   warning-action-bg: var(--warning), var(--warning-bg);

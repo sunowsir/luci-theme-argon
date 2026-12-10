@@ -399,14 +399,20 @@ header .showSide {
 footer {
   padding: 1rem;
   font-size: 0.875rem;
-  color: #aaa;
+  color: var(--text-color);
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
 }
 footer > a {
-  color: #aaa;
-  text-decoration: none;
+  color: var(--text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+footer > a:hover {
+  color: var(--text-strong);
+  text-decoration-color: currentColor;
 }
 #view {
   border-radius: var(--radius-card);

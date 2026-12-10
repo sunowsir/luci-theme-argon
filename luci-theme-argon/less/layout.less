@@ -504,14 +504,25 @@ header .showSide {
 footer {
     padding: 1rem;
     font-size: 0.875rem;
-    color: #aaa;
+    // The footer sits on the frosted sheet, whose visible colour follows the
+    // wallpaper. A mid grey like the previous #aaa disappears against it; the
+    // sheet is light enough in the default appearance for the body text
+    // colours to read comfortably, the same way the login panel does.
+    color: var(--text-color);
     text-align: right;
     white-space: nowrap;
     overflow: hidden;
 
     >a {
-        color: #aaa;
-        text-decoration: none;
+        color: var(--text-color);
+        text-decoration: underline;
+        text-decoration-color: var(--border-strong);
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: var(--text-strong);
+            text-decoration-color: currentColor;
+        }
     }
 }
 
