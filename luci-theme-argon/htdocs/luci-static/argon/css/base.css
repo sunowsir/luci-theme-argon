@@ -47,6 +47,9 @@
   --info: #11cdef;
   --warning: #fb6340;
   --danger: #f5365c;
+  --danger-text: #8c1d2a;
+  --warning-text: #8a5200;
+  --success-text: #0a6b4a;
   --error-text: #ffd600;
   --strength-weak-text: #b42318;
   --strength-medium-text: #805600;
@@ -65,17 +68,17 @@
   --placeholder-color: #626f80;
   --focus-ring: #3446ab;
   --control-focus: var(--primary);
-  --link-color: var(--primary);
-  --help-text: var(--primary);
+  --link-color: #4055c4;
+  --help-text: var(--link-color);
   --code-text: #212529;
   --data-token-text: #0069d6;
   --log-text: #242424;
   --overlay-text: #172b4d;
   --background-color: #f4f5f7;
   --main-bg: transparent;
-  --surface-color: #fff;
-  --surface-raised: #fff;
-  --surface-panel: #fff;
+  --surface-color: rgba(250, 251, 252, .92);
+  --surface-raised: rgba(247, 249, 251, .94);
+  --surface-panel: rgba(245, 247, 250, .95);
   --surface-muted: #f6f9fc;
   --surface-inset: #f4f5f7;
   --surface-active: #e4e9ee;
@@ -90,23 +93,23 @@
   --border-muted: #e9ecef;
   --border-strong: #cbd5e1;
   --border-emphasis: #8898aa;
-  --border-inverse: #fff;
   --separator-color: #f4f5f7;
   --table-border: thin solid var(--border-subtle);
-  --overlay-focus: #172b4d;
-  --header-color: var(--text-on-accent);
-  --header-bg: var(--accent-fill);
+  --header-color: var(--text-strong);
   --menu-color: #5f6368;
   --menu-highlight-text: var(--text-on-accent);
   --main-menu-color: #202124;
   --sidebar-brand-color: var(--primary);
   --invalid-bg: #fce6e6;
   --command-bg: #eee;
-  --input-bg: #fff;
+  --input-bg: rgba(252, 253, 253, .96);
   --select-bg: var(--surface-color);
   --dropdown-control-bg: transparent;
   --neutral-button-bg: #f0f0f0;
   --neutral-action-bg: #667385;
+  --disabled-button-bg: #dee3e8;
+  --disabled-button-text: #4a5462;
+  --disabled-button-border: #c9d0d8;
   --primary-button-bg: var(--accent-fill);
   --primary-button-text: var(--text-on-accent);
   --action-muted-solid: #8898aa;
@@ -124,13 +127,13 @@
   --chart-series-4: #ff6600;
   --chart-series-5: #ffaa00;
   --chart-area-opacity: 0.4;
-  --iface-bg: #f9f9f9;
+  --iface-bg: rgba(250, 251, 252, .92);
   --iface-head-bg: #eee;
   --iface-head-text: var(--text-strong);
   --iface-body-bg: transparent;
   --iface-border: 0;
   --badge-bg: #eee;
-  --label-bg: #bfbfbf;
+  --label-bg: #666;
   --dropdown-text: var(--text-strong);
   --dropdown-selected-text: var(--text-strong);
   --dropdown-selected-bg: #e8ecff;
@@ -138,8 +141,15 @@
   --sidebar-scrollbar: #f6f9fc;
   --login-panel-rgb: 244, 245, 247;
   --login-panel-border: rgba(255, 255, 255, 0.6);
-  --wallpaper-raised-rgb: 255, 255, 255;
-  --wallpaper-input-rgb: 255, 255, 255;
+  --wallpaper-raised-rgb: 247, 249, 251;
+  --wallpaper-input-rgb: 250, 252, 253;
+  --wallpaper-field-alpha: 0.7;
+  --wallpaper-raised-alpha: 0.85;
+  --wallpaper-sheet-alpha: 0.86;
+  --glass-text-strong: #16192b;
+  --glass-text: #2b3243;
+  --glass-text-muted: #454d5e;
+  --glass-menu-text: #22283a;
   --wallpaper-alpha-floor: 0.8;
   --wallpaper-pane-border: rgba(255, 255, 255, 0.55);
   --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .45);
@@ -147,7 +157,7 @@
   --login-text: #101828;
   --login-input-border: #fff;
   --positive-bg: var(--primary-button-bg);
-  --danger-bg: var(--danger);
+  --danger-bg: #c73850;
   --success-bg: var(--success);
   --feedback-text: inherit;
   --negative-bg: #c73850;
@@ -156,11 +166,11 @@
   --reset-action-bg: #c73850;
   --success-action-bg: #5cb85c;
   --success-action-border: #4cae4c;
-  --warning-action-bg: var(--warning);
+  --warning-action-bg: #c13d1a;
   --warning-badge-bg: #f0ad4e;
   --notice-bg: var(--info);
-  --warning-bg: var(--warning);
-  --error-bg: #fb6340;
+  --warning-bg: #c13d1a;
+  --error-bg: #8c1d2a;
   --warning-heading-bg: transparent;
   --warning-heading-color: #8c6900;
   --feedback-heading-bg: var(--warning-heading-bg);
@@ -185,9 +195,8 @@
   --zone-negative-rgb: 240, 144, 144;
   --zone-neutral-rgb: 238, 238, 238;
   --zone-label-color: #333;
-  --plugin-text-muted: #8898aa;
+  --plugin-text-muted: #5b6b80;
   --plugin-neutral: #8898aa;
-  --plugin-scrollbar: #f6f9fc;
   --command-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(0, 0, 0, .05);
   --section-shadow: 0 0 1rem rgba(136, 152, 170, 0.15);
   --sidebar-shadow: rgba(0, 0, 0, 0.75) 0 0 15px -5px;
@@ -221,7 +230,9 @@
   --accent-fill: var(--dark-accent-fill);
   --warning: #f6c177;
   --danger: #ffa9ae;
-  --error-text: var(--danger);
+  --danger-text: #ffa9ae;
+  --warning-text: #f6c177;
+  --success-text: #64d9a3;
   --strength-weak-text: #ffb4ab;
   --strength-medium-text: #f5c24b;
   --strength-strong-text: #86efac;
@@ -260,8 +271,6 @@
   --border-emphasis: #adb5bd;
   --separator-color: #1e1e1e;
   --table-border: 0;
-  --overlay-focus: #adb5bd;
-  --header-bg: #1e1e1e;
   --menu-color: #ccc;
   --main-menu-color: #ccc;
   --sidebar-brand-color: #ccc;
@@ -272,6 +281,9 @@
   --dropdown-control-bg: var(--input-bg);
   --neutral-button-bg: var(--primary);
   --neutral-action-bg: var(--accent-fill);
+  --disabled-button-bg: #515151;
+  --disabled-button-text: #eee;
+  --disabled-button-border: #666;
   --action-muted-solid: #5b5b5b;
   --plain-button-bg: #707070;
   --plain-button-text: #fff;
@@ -299,13 +311,19 @@
   --login-panel-border: rgba(255, 255, 255, 0.14);
   --wallpaper-raised-rgb: 51, 51, 51;
   --wallpaper-input-rgb: 30, 30, 30;
+  --wallpaper-field-alpha: 0.65;
+  --wallpaper-raised-alpha: 0.8;
+  --wallpaper-sheet-alpha: 0.82;
+  --glass-text-strong: #f2f4f8;
+  --glass-text: #e2e6ee;
+  --glass-text-muted: #b9c0cc;
+  --glass-menu-text: #e6eaf1;
   --wallpaper-alpha-floor: 0.75;
   --wallpaper-pane-border: rgba(255, 255, 255, 0.14);
   --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .14);
   --wallpaper-scrim: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .22)), radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .34));
   --login-text: #adb5bd;
   --login-input-border: #adb5bd;
-  --danger-bg: #c73850;
   --success-bg: #028453;
   --feedback-text: var(--text-on-accent);
   --negative-bg: var(--danger-bg);
@@ -314,7 +332,6 @@
   --reset-action-bg: var(--reset-bg);
   --success-action-bg: var(--success-bg);
   --success-action-border: var(--success-bg);
-  --warning-action-bg: var(--warning-bg);
   --warning-badge-bg: var(--warning-bg);
   --notice-bg: var(--accent-fill);
   --warning-bg: #906521;
@@ -344,7 +361,6 @@
   --zone-label-color: #fff;
   --plugin-text-muted: #a1a1aa;
   --plugin-neutral: #5b5b5b;
-  --plugin-scrollbar: #5b5b5b;
   --command-shadow: inset 0 1px 0 rgba(0, 0, 0, .2), 0 1px 2px rgba(255, 255, 255, .05);
   --section-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.35);
   --sidebar-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.15);
@@ -363,7 +379,9 @@
     --accent-fill: var(--dark-accent-fill);
     --warning: #f6c177;
     --danger: #ffa9ae;
-    --error-text: var(--danger);
+    --danger-text: #ffa9ae;
+    --warning-text: #f6c177;
+    --success-text: #64d9a3;
     --strength-weak-text: #ffb4ab;
     --strength-medium-text: #f5c24b;
     --strength-strong-text: #86efac;
@@ -402,8 +420,6 @@
     --border-emphasis: #adb5bd;
     --separator-color: #1e1e1e;
     --table-border: 0;
-    --overlay-focus: #adb5bd;
-    --header-bg: #1e1e1e;
     --menu-color: #ccc;
     --main-menu-color: #ccc;
     --sidebar-brand-color: #ccc;
@@ -414,6 +430,9 @@
     --dropdown-control-bg: var(--input-bg);
     --neutral-button-bg: var(--primary);
     --neutral-action-bg: var(--accent-fill);
+    --disabled-button-bg: #515151;
+    --disabled-button-text: #eee;
+    --disabled-button-border: #666;
     --action-muted-solid: #5b5b5b;
     --plain-button-bg: #707070;
     --plain-button-text: #fff;
@@ -441,13 +460,19 @@
     --login-panel-border: rgba(255, 255, 255, 0.14);
     --wallpaper-raised-rgb: 51, 51, 51;
     --wallpaper-input-rgb: 30, 30, 30;
+    --wallpaper-field-alpha: 0.65;
+    --wallpaper-raised-alpha: 0.8;
+    --wallpaper-sheet-alpha: 0.82;
+    --glass-text-strong: #f2f4f8;
+    --glass-text: #e2e6ee;
+    --glass-text-muted: #b9c0cc;
+    --glass-menu-text: #e6eaf1;
     --wallpaper-alpha-floor: 0.75;
     --wallpaper-pane-border: rgba(255, 255, 255, 0.14);
     --wallpaper-pane-highlight: inset 0 1px 0 rgba(255, 255, 255, .14);
     --wallpaper-scrim: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .22)), radial-gradient(130% 100% at 50% 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .34));
     --login-text: #adb5bd;
     --login-input-border: #adb5bd;
-    --danger-bg: #c73850;
     --success-bg: #028453;
     --feedback-text: var(--text-on-accent);
     --negative-bg: var(--danger-bg);
@@ -456,7 +481,6 @@
     --reset-action-bg: var(--reset-bg);
     --success-action-bg: var(--success-bg);
     --success-action-border: var(--success-bg);
-    --warning-action-bg: var(--warning-bg);
     --warning-badge-bg: var(--warning-bg);
     --notice-bg: var(--accent-fill);
     --warning-bg: #906521;
@@ -486,7 +510,6 @@
     --zone-label-color: #fff;
     --plugin-text-muted: #a1a1aa;
     --plugin-neutral: #5b5b5b;
-    --plugin-scrollbar: #5b5b5b;
     --command-shadow: inset 0 1px 0 rgba(0, 0, 0, .2), 0 1px 2px rgba(255, 255, 255, .05);
     --section-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.35);
     --sidebar-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.15);
@@ -534,11 +557,16 @@
   inset-block-start: var(--control-gap);
   inset-inline-start: var(--page-gutter);
   padding: 0.5rem 0.75rem;
-  color: var(--text-strong);
   background: var(--surface-panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-control);
   transform: translateY(calc(-100% - var(--control-gap)));
+}
+.skip-link,
+.skip-link:link,
+.skip-link:visited,
+.skip-link:active {
+  color: var(--text-strong);
 }
 .skip-link:focus {
   transform: none;
@@ -1217,8 +1245,24 @@ select[multiple] {
   --background-control-icon: url(../img/volume_off.svg);
 }
 body.argon-wallpaper {
-  --wallpaper-surface-alpha: var(--blur-opacity);
+  --wallpaper-surface-alpha: max(var(--blur-opacity), var(--wallpaper-sheet-alpha, 0.86));
   --wallpaper-dialog-alpha: max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8));
+  --wallpaper-field-surface-alpha: max(var(--blur-opacity), var(--wallpaper-field-alpha, 0.7));
+  --wallpaper-raised-surface-alpha: max(var(--blur-opacity), var(--wallpaper-raised-alpha, 0.85));
+  --text-strong: var(--glass-text-strong);
+  --text-color: var(--glass-text);
+  --muted-text: var(--glass-text-muted);
+  --soft-text: var(--glass-text-muted);
+  --menu-color: var(--glass-menu-text);
+  --main-menu-color: var(--glass-text-strong);
+  --sidebar-brand-color: var(--glass-text-strong);
+  --control-text: var(--text-color);
+  --header-color: var(--text-strong);
+  --dropdown-text: var(--text-strong);
+  --dropdown-selected-text: var(--text-strong);
+  --iface-head-text: var(--text-strong);
+  --gray: var(--muted-text);
+  --gray-dark: var(--text-strong);
 }
 body.argon-wallpaper .argon-background-controls {
   inset-block-start: auto;
@@ -1227,9 +1271,6 @@ body.argon-wallpaper .argon-background-controls {
 }
 body.argon-wallpaper .main-right {
   background-color: transparent;
-}
-body.argon-wallpaper .main-right > header {
-  background-color: var(--header-bg);
 }
 body.argon-wallpaper .main-left,
 body.argon-wallpaper .main-right > #maincontent > .container,
@@ -1243,8 +1284,7 @@ body.argon-wallpaper #maincontent > footer {
 body.argon-wallpaper .main-right > #maincontent > .container {
   border-radius: var(--radius-card);
 }
-body.argon-wallpaper .modal,
-body.argon-wallpaper .alert-message {
+body.argon-wallpaper .modal {
   background-color: rgba(var(--login-panel-rgb), var(--wallpaper-dialog-alpha));
   -webkit-backdrop-filter: blur(var(--blur-radius));
   backdrop-filter: blur(var(--blur-radius));
@@ -1253,8 +1293,8 @@ body.argon-wallpaper #maincontent {
   -webkit-backdrop-filter: blur(var(--blur-radius));
   backdrop-filter: blur(var(--blur-radius));
   --surface-color: transparent;
-  --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-surface-alpha));
-  --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-surface-alpha));
+  --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-raised-surface-alpha));
+  --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-field-surface-alpha));
   --tab-item-bg: transparent;
   --row-alt: transparent;
   --row-color: transparent;
@@ -1564,8 +1604,10 @@ input:where([type="button"], [type="submit"], [type="reset"]) {
 input:where([type="button"], [type="submit"], [type="reset"]):disabled {
   cursor: not-allowed;
   pointer-events: none;
-  opacity: 0.5;
   box-shadow: none;
+  border-color: var(--disabled-button-border) !important;
+  background-color: var(--disabled-button-bg) !important;
+  color: var(--disabled-button-text) !important;
 }
 .btn:focus-visible,
 .cbi-button:focus-visible,

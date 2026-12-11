@@ -115,13 +115,22 @@ body.argon-wallpaper {
     // by exactly the amount the user configured, and no surface stacks a
     // second veil on top of it. Everything inside the sheet is therefore
     // transparent and separated by borders and shadows instead of fills.
-    --wallpaper-surface-alpha: var(--blur-opacity);
+    // The sheet keeps the configured transparency, but never drops below the
+    // legibility floor: the picture behind it is uncontrolled, and a veil
+    // that is too thin turns the whole interface into grey on grey.
+    --wallpaper-surface-alpha: ~"max(var(--blur-opacity), var(--wallpaper-sheet-alpha, 0.86))";
 
     // Dialogs float over the dark modal overlay, where a translucent fill
     // would turn the text muddy. They keep a per-appearance floor so they stay
     // readable whatever the configured transparency is. (~"" keeps CSS max()
     // out of lessc.)
     --wallpaper-dialog-alpha: ~"max(var(--blur-opacity), var(--wallpaper-alpha-floor, 0.8))";
+
+    // The two remaining levels of the ladder. A field must read as a field
+    // even on the light sheet, and a menu has to cover the text behind it,
+    // so both are lifted above the sheet while staying translucent.
+    --wallpaper-field-surface-alpha: ~"max(var(--blur-opacity), var(--wallpaper-field-alpha, 0.7))";
+    --wallpaper-raised-surface-alpha: ~"max(var(--blur-opacity), var(--wallpaper-raised-alpha, 0.85))";
 
     .argon-background-controls {
         inset-block-start: auto;
@@ -134,13 +143,9 @@ body.argon-wallpaper {
         background-color: transparent;
     }
 
-    // Keep the header opaque for its white text. Dropping the
-    // blur also keeps the header out of the stacking business: with a
-    // backdrop-filter (or a z-index) on the header, the container's glass
-    // context paints over header dropdowns such as the theme switcher.
-    .main-right > header {
-        background-color: var(--header-bg);
-    }
+    // The header is deliberately left out of the glass: it carries no fill,
+    // and a backdrop-filter here would create a stacking context that lets the
+    // sheet below paint over the header dropdowns, such as the theme switcher.
 
     // The sheet: sidebar, content pane and footer share one surface, so the
     // transparency is uniform across the whole page. The hairline edge and the
@@ -162,8 +167,11 @@ body.argon-wallpaper {
         border-radius: var(--radius-card);
     }
 
-    .modal,
-    .alert-message {
+    // Only the generic modal becomes a dialog of glass. The alert message is
+    // left alone: it carries the status colour of its own variant (error,
+    // warning, ...), and flattening it onto the sheet made the yellow text
+    // disappear against the light frost.
+    .modal {
         background-color: rgba(var(--login-panel-rgb), var(--wallpaper-dialog-alpha));
         -webkit-backdrop-filter: blur(var(--blur-radius));
         backdrop-filter: blur(var(--blur-radius));
@@ -177,8 +185,8 @@ body.argon-wallpaper {
         -webkit-backdrop-filter: blur(var(--blur-radius));
         backdrop-filter: blur(var(--blur-radius));
         --surface-color: transparent;
-        --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-surface-alpha));
-        --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-surface-alpha));
+        --surface-raised: rgba(var(--wallpaper-raised-rgb), var(--wallpaper-raised-surface-alpha));
+        --input-bg: rgba(var(--wallpaper-input-rgb), var(--wallpaper-field-surface-alpha));
         --tab-item-bg: transparent;
         --row-alt: transparent;
         --row-color: transparent;
@@ -187,4 +195,28 @@ body.argon-wallpaper {
         --iface-body-bg: transparent;
         --iface-head-bg: transparent;
     }
+
+    // Text on the sheet. The wallpaper behind the interface is an
+    // uncontrolled photograph, so the text roles switch to their darkest
+    // steps here, exactly like the login panel does: dark text on a pale
+    // veil stays readable over a light picture, and the dark appearance
+    // switches to its light steps for the same reason.
+    --text-strong: var(--glass-text-strong);
+    --text-color: var(--glass-text);
+    --muted-text: var(--glass-text-muted);
+    --soft-text: var(--glass-text-muted);
+    --menu-color: var(--glass-menu-text);
+    --main-menu-color: var(--glass-text-strong);
+    --sidebar-brand-color: var(--glass-text-strong);
+
+    // A custom property that names another one is substituted where it is
+    // declared, so the aliases that point at a text role keep the value of
+    // the root scope. They are repeated here to follow the glass palette.
+    --control-text: var(--text-color);
+    --header-color: var(--text-strong);
+    --dropdown-text: var(--text-strong);
+    --dropdown-selected-text: var(--text-strong);
+    --iface-head-text: var(--text-strong);
+    --gray: var(--muted-text);
+    --gray-dark: var(--text-strong);
 }

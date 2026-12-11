@@ -35,6 +35,10 @@
 @blue-300: #85adff;
 @green-300: #64d9a3;
 @orange-300: #ffb789;
+// Deep caution amber. The bright @orange-500 is a fine border or badge
+// colour but white text on it only reaches 3:1, so a filled caution button
+// uses this darker step instead.
+@orange-700: #c13d1a;
 // Muted slate for the neutral action fill. White text needs the darker tone:
 // on the previous @neutral-500 the pair only reaches 2.95:1.
 @slate-600: #667385;
@@ -50,7 +54,18 @@
   info: @cyan-500;
   warning: @orange-500, @amber-300;
   danger: @red-500, @red-300;
-  error-text: #ffd600, var(--danger);
+  // Status colour in its text role. The saturated step above is a fill and
+  // border colour; as small print on a frosted sheet it lands near 2.8:1, so
+  // a plugin showing a status word uses this instead.
+  danger-text: #8c1d2a, @red-300;
+  warning-text: #8a5200, @amber-300;
+  // The green of the interface is used as a fill in many places, so its text
+  // role needs a deeper step to stay legible on a light card.
+  success-text: #0a6b4a, @green-300;
+  // The error alert is a deep red panel in both appearances, so the bright
+  // yellow body text stays legible; the previous dark pairing only reached
+  // 3.5:1.
+  error-text: #ffd600;
   strength-weak-text: #b42318, #ffb4ab;
   strength-medium-text: #805600, #f5c24b;
   strength-strong-text: #166534, #86efac;
@@ -70,8 +85,11 @@
   placeholder-color: #626f80, @neutral-400;
   focus-ring: #3446ab, var(--dark-focus-ring);
   control-focus: var(--primary), var(--dark-control-focus);
-  link-color: var(--primary), var(--dark-link-color);
-  help-text: var(--primary), var(--dark-link-color);
+  // Links are the accent's text role. The plain accent reaches only 3.9:1
+  // against a light card, so the link uses a deeper step of the same hue;
+  // fills, borders and the active tab keep the brighter accent.
+  link-color: #4055c4, var(--dark-link-color);
+  help-text: var(--link-color), var(--dark-link-color);
   code-text: #212529, @neutral-350;
   data-token-text: #0069d6, var(--link-color);
   log-text: #242424, @neutral-350;
@@ -80,9 +98,14 @@
   // Surfaces
   background-color: @neutral-150, @neutral-950;
   main-bg: transparent, var(--background-color);
-  surface-color: @neutral-0, @neutral-850;
-  surface-raised: @neutral-0, @neutral-800;
-  surface-panel: @neutral-0, @neutral-825;
+  // Light appearance surfaces are a soft off-white rather than pure white,
+  // and they carry a slight transparency so the page behind them stays
+  // present. The stepped values are the same idea as the glass ladder of the
+  // wallpaper mode: a card, a raised menu and a dialog differ by how much
+  // they let through, not by being solid white.
+  surface-color: ~"rgba(250, 251, 252, .92)", @neutral-850;
+  surface-raised: ~"rgba(247, 249, 251, .94)", @neutral-800;
+  surface-panel: ~"rgba(245, 247, 250, .95)", @neutral-825;
   surface-muted: @neutral-100, @neutral-825;
   surface-inset: @neutral-150, @neutral-900;
   surface-active: #e4e9ee, @neutral-750;
@@ -99,25 +122,29 @@
   border-muted: @neutral-250, @neutral-750;
   border-strong: #cbd5e1, @neutral-700;
   border-emphasis: @neutral-500, @neutral-400;
-  border-inverse: @neutral-0;
   separator-color: @neutral-150, @neutral-900;
   table-border: thin solid var(--border-subtle), 0;
-  overlay-focus: #172b4d, @neutral-400;
 
   // Intentional component variants
-  header-color: var(--text-on-accent);
-  header-bg: var(--accent-fill), @neutral-900;
+  // The header carries no fill of its own: it floats over the page background
+  // or the wallpaper, so its text follows the interface colours.
+  header-color: var(--text-strong);
   menu-color: #5f6368, @neutral-350;
   menu-highlight-text: var(--text-on-accent);
   main-menu-color: #202124, @neutral-350;
   sidebar-brand-color: var(--primary), @neutral-350;
   invalid-bg: #fce6e6, @neutral-900;
   command-bg: @neutral-200, @neutral-850;
-  input-bg: @neutral-0, @neutral-900;
+  input-bg: ~"rgba(252, 253, 253, .96)", @neutral-900;
   select-bg: var(--surface-color), var(--input-bg);
   dropdown-control-bg: transparent, var(--input-bg);
   neutral-button-bg: #f0f0f0, var(--primary);
   neutral-action-bg: @slate-600, var(--accent-fill);
+  // Disabled controls. They keep their own fill and a label that stays
+  // readable instead of fading the whole button.
+  disabled-button-bg: #dee3e8, @neutral-700;
+  disabled-button-text: #4a5462, @neutral-200;
+  disabled-button-border: #c9d0d8, @neutral-600;
   primary-button-bg: var(--accent-fill);
   primary-button-text: var(--text-on-accent);
   action-muted-solid: @neutral-500, @neutral-650;
@@ -135,13 +162,16 @@
   chart-series-4: #ff6600, @orange-300;
   chart-series-5: #ffaa00, @amber-300;
   chart-area-opacity: .4, .18;
-  iface-bg: @neutral-50, transparent;
+  // The interface cards sit on the sheet, so they follow the same glass
+  // ladder: a soft off-white with a little transparency rather than a solid
+  // panel of white.
+  iface-bg: ~"rgba(250, 251, 252, .92)", transparent;
   iface-head-bg: @neutral-200, @neutral-600;
   iface-head-text: var(--text-strong), @neutral-0;
   iface-body-bg: transparent, @neutral-800;
   iface-border: 0, 1px solid var(--separator-color);
   badge-bg: @neutral-200, @neutral-800;
-  label-bg: #bfbfbf, @neutral-650;
+  label-bg: @neutral-600, @neutral-650;
   dropdown-text: var(--text-strong);
   dropdown-selected-text: var(--text-strong);
   dropdown-selected-bg: #e8ecff, var(--dark-selected-bg);
@@ -152,8 +182,28 @@
   // Fills of the administration sheet. The sheet itself reuses the login panel
   // colour, so the transparency of the interface is identical to the one of
   // the login page; only the controls get their own tint.
-  wallpaper-raised-rgb: ~"255, 255, 255", ~"51, 51, 51";
-  wallpaper-input-rgb: ~"255, 255, 255", ~"30, 30, 30";
+  wallpaper-raised-rgb: ~"247, 249, 251", ~"51, 51, 51";
+  wallpaper-input-rgb: ~"250, 252, 253", ~"30, 30, 30";
+  // Glass ladder of the wallpaper mode. Each level lets less of the picture
+  // through: the sheet follows the login panel, a field is lifted enough to
+  // read as a field, a menu covers what is behind it, a dialog is the most
+  // opaque of them all. None of them is a solid white panel.
+  wallpaper-field-alpha: .7, .65;
+  wallpaper-raised-alpha: .85, .8;
+  // Legibility floor of the sheet itself. The picture behind the interface is
+  // uncontrolled: a thin veil over a dark photograph turns the sheet into a
+  // mid grey, and no mid tone text can reach the readable contrast against
+  // every part of it. The floor keeps the sheet pale enough for the dark
+  // text of the light appearance, while the picture still shows through it
+  // blurred. The dark appearance uses its own step and keeps its light text.
+  wallpaper-sheet-alpha: .86, .82;
+  // Text roles on the sheet. The wallpaper is an uncontrolled background, so
+  // the interface uses its darkest text steps there, the way the login panel
+  // already does.
+  glass-text-strong: #16192b, #f2f4f8;
+  glass-text: #2b3243, #e2e6ee;
+  glass-text-muted: #454d5e, #b9c0cc;
+  glass-menu-text: #22283a, #e6eaf1;
   // Readability floor for dialogs. They float over the dark modal overlay,
   // where a translucent fill would turn the text muddy.
   wallpaper-alpha-floor: .8, .75;
@@ -171,7 +221,9 @@
 
   // Feedback and pending changes
   positive-bg: var(--primary-button-bg);
-  danger-bg: var(--danger), @red-600;
+  // Filled destructive surfaces. Every consumer pairs this with white text,
+  // so the bright --danger (3.8:1) is replaced by the darker red step.
+  danger-bg: @red-600;
   success-bg: var(--success), @green-700;
   feedback-text: inherit, var(--text-on-accent);
   // Filled destructive buttons pair with white text, so they need the darker
@@ -183,11 +235,11 @@
   reset-action-bg: @red-600, var(--reset-bg);
   success-action-bg: #5cb85c, var(--success-bg);
   success-action-border: #4cae4c, var(--success-bg);
-  warning-action-bg: var(--warning), var(--warning-bg);
+  warning-action-bg: @orange-700, @orange-700;
   warning-badge-bg: #f0ad4e, var(--warning-bg);
   notice-bg: var(--info), var(--accent-fill);
-  warning-bg: var(--warning), @amber-700;
-  error-bg: @orange-500, #49252d;
+  warning-bg: @orange-700, @amber-700;
+  error-bg: #8c1d2a, #49252d;
   warning-heading-bg: transparent, #784f00;
   warning-heading-color: #8c6900, var(--warning);
   feedback-heading-bg: var(--warning-heading-bg), transparent;
@@ -214,9 +266,11 @@
   zone-negative-rgb: ~"240, 144, 144", ~"156, 79, 79";
   zone-neutral-rgb: ~"238, 238, 238", ~"112, 112, 112";
   zone-label-color: @neutral-800, @neutral-0;
-  plugin-text-muted: @neutral-500, #a1a1aa;
+  // Plugin metadata shown as secondary text. On the previous @neutral-500 it
+  // reached only 2.8:1 against a light card, which is below what small print
+  // needs; the dark appearance keeps its own lighter step.
+  plugin-text-muted: #5b6b80, #a1a1aa;
   plugin-neutral: @neutral-500, @neutral-650;
-  plugin-scrollbar: @neutral-100, @neutral-650;
 
   // Appearance effects
   command-shadow: ~"inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(0, 0, 0, .05)", ~"inset 0 1px 0 rgba(0, 0, 0, .2), 0 1px 2px rgba(255, 255, 255, .05)";

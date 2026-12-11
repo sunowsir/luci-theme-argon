@@ -18,7 +18,15 @@
   inset-block-start: var(--control-gap);
   inset-inline-start: var(--page-gutter);
   padding: .5rem .75rem;
-  color: var(--text-strong);
+  // The anchor states are spelled out because the generic link colour in
+  // normalize.less is a pseudo-class selector, which would otherwise win and
+  // paint the accent over a control that is meant to look like plain text.
+  &,
+  &:link,
+  &:visited,
+  &:active {
+    color: var(--text-strong);
+  }
   background: var(--surface-panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-control);

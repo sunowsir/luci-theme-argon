@@ -47,7 +47,7 @@
   height: auto;
   border: 0;
   background: transparent;
-  color: var(--menu-color);
+  color: var(--main-menu-color);
   font: inherit;
   text-align: start;
 }
@@ -288,14 +288,7 @@ header {
   color: var(--header-color);
 }
 header.bg-primary {
-  background-color: var(--header-bg);
-}
-header::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 2rem;
-  background-color: var(--header-bg);
+  background-color: transparent;
 }
 header .fill {
   padding: 0.8rem 0;
@@ -323,6 +316,7 @@ header .fill .container .flex1 .showSide {
   flex: 0 0 auto;
   font-size: 1.4rem;
   color: var(--header-color);
+  text-shadow: 0 0 0.25rem rgba(255, 255, 255, 0.5);
   border: 0;
   background: none;
   cursor: pointer;
@@ -345,6 +339,7 @@ header .fill .container .flex1 .brand {
   font-size: 1.5rem;
   font-family: "TypoGraphica";
   color: var(--header-color);
+  text-shadow: 0 0 0.25rem rgba(255, 255, 255, 0.5);
   text-decoration: none;
   cursor: default;
   vertical-align: text-bottom;
@@ -382,6 +377,7 @@ header .fill .status span[data-indicator="poll-status"] {
 }
 header .fill .status span[data-style="active"] {
   background-color: var(--success-bg);
+  color: var(--text-strong);
 }
 header .fill .status span[data-style="inactive"] {
   color: var(--text-on-accent);
@@ -391,7 +387,7 @@ header .fill .status span[data-style="inactive"] {
   display: flex;
 }
 #xhr_poll_status * {
-  color: var(--text-on-accent);
+  color: var(--text-strong);
 }
 header .showSide {
   display: none;
@@ -404,13 +400,19 @@ footer {
   white-space: nowrap;
   overflow: hidden;
 }
-footer > a {
+footer a,
+footer a:link,
+footer a:visited,
+footer a:active {
   color: var(--text-color);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 2px;
 }
-footer > a:hover {
+footer a:hover,
+footer a:link:hover,
+footer a:visited:hover,
+footer a:active:hover {
   color: var(--text-strong);
   text-decoration-color: currentColor;
 }
@@ -501,11 +503,17 @@ span.spinning {
 }
 .danger {
   background-color: var(--danger-bg) !important;
-  color: var(--feedback-text);
+  color: var(--text-on-accent) !important;
+}
+.danger h4 {
+  color: inherit;
 }
 .warning {
   background-color: var(--warning-bg) !important;
-  color: var(--feedback-text);
+  color: var(--text-on-accent) !important;
+}
+.warning h4 {
+  color: inherit;
 }
 .success {
   background-color: var(--success-bg) !important;
@@ -539,12 +547,28 @@ span.spinning {
   background-color: var(--error-bg);
   color: var(--error-text);
 }
+.alert.error h4,
+.alert-message.error h4 {
+  color: inherit;
+}
 .alert h4,
 .alert-message h4 {
   background-color: var(--feedback-heading-bg);
   color: var(--feedback-heading-text);
   padding: 0.25rem 0rem;
   border-radius: var(--radius-small);
+}
+.alert.danger,
+.alert-message.danger,
+.alert.warning,
+.alert-message.warning {
+  color: var(--text-on-accent);
+}
+.alert.danger h4,
+.alert-message.danger h4,
+.alert.warning h4,
+.alert-message.warning h4 {
+  color: inherit;
 }
 .alert .btn,
 .alert-message .btn {
@@ -5959,7 +5983,7 @@ pre.command-output {
   white-space: normal;
 }
 [data-page^="admin-services-openclash"] {
-  --oc-accent: var(--primary);
+  --oc-accent: var(--accent-fill);
   --oc-accent-hover: var(--accent-fill);
   --oc-accent-strong: var(--accent-fill);
   --oc-accent-a5: transparent;
@@ -5969,14 +5993,14 @@ pre.command-output {
   --oc-accent-a40: transparent;
   --oc-accent-a50: transparent;
   --oc-accent-a60: transparent;
-  --oc-surface: var(--surface-color);
-  --oc-surface-muted: var(--surface-muted);
-  --oc-control-bg: var(--input-bg);
   --oc-border: var(--border-color);
   --oc-text: var(--text-color);
   --oc-text-muted: var(--plugin-text-muted);
   --oc-neutral: var(--plugin-neutral);
   --oc-scrollbar: var(--oc-accent);
+  --oc-success: var(--success-text);
+  --oc-danger: var(--danger-text);
+  --oc-accent-pill: color-mix(in srgb, var(--accent-fill) 82%, black);
 }
 [data-page^="admin-services-openclash"] img[src$="arrow-clockwise-light.svg"],
 [data-page^="admin-services-openclash"] img[src$="wrench-light.svg"],
@@ -5985,6 +6009,7 @@ pre.command-output {
 }
 @supports (color: color-mix(in srgb, red, blue)) {
   [data-page^="admin-services-openclash"] {
+    --oc-accent: color-mix(in srgb, var(--accent-fill) 82%, black);
     --oc-accent-hover: color-mix(in srgb, var(--accent-fill) 88%, black);
     --oc-accent-strong: color-mix(in srgb, var(--accent-fill) 78%, black);
     --oc-accent-a5: color-mix(in srgb, var(--oc-accent) 5%, transparent);
@@ -5997,6 +6022,9 @@ pre.command-output {
   }
 }
 [data-page^="admin-services-openclash"] .oc {
+  --oc-surface: var(--surface-raised);
+  --oc-surface-muted: var(--surface-active);
+  --oc-control-bg: var(--input-bg);
   --bg-white: var(--oc-surface) !important;
   --bg-light: var(--oc-surface) !important;
   --bg-gray: var(--oc-surface) !important;
@@ -6014,6 +6042,8 @@ pre.command-output {
   --text-title: var(--oc-text) !important;
   --primary-color: var(--oc-accent) !important;
   --primary-bright: var(--oc-accent) !important;
+  --success-color: var(--oc-success) !important;
+  --danger-color: var(--oc-danger) !important;
   --btn-primary-hover: var(--oc-accent-hover) !important;
   --announcement-end: var(--oc-accent-strong) !important;
   --card-btn-bg: var(--accent-fill) !important;
@@ -6041,6 +6071,15 @@ pre.command-output {
 }
 [data-page^="admin-services-openclash"] .oc .config-upload-content {
   background: var(--oc-surface) !important;
+}
+[data-page^="admin-services-openclash"] .oc input[type="radio"]:checked + .cbi-button-option {
+  color: var(--text-on-accent) !important;
+}
+[data-page^="admin-services-openclash"] .oc input[type="radio"]:checked + .cbi-button-option::after {
+  background: var(--oc-accent-pill) !important;
+}
+[data-page^="admin-services-openclash"] .oc .cbi-button-option {
+  color: var(--oc-text-muted) !important;
 }
 [data-page^="admin-services-openclash"] textarea::-webkit-scrollbar-thumb,
 [data-page^="admin-services-openclash"] .oc::-webkit-scrollbar-thumb,
@@ -6809,6 +6848,38 @@ pre.command-output {
 [data-page="admin-services-passwall"] #_passwall_status_fieldset .status .block,
 [data-page^="admin-services-passwall-"] #_passwall_status_fieldset .status .block {
   margin-block: var(--control-gap);
+}
+[data-page="admin-vpn-passwall"] #_passwall_status_fieldset h4,
+[data-page^="admin-vpn-passwall-"] #_passwall_status_fieldset h4,
+[data-page="admin-services-passwall"] #_passwall_status_fieldset h4,
+[data-page^="admin-services-passwall-"] #_passwall_status_fieldset h4 {
+  color: var(--text-strong) !important;
+}
+[data-page="admin-vpn-passwall"] #_passwall_status_fieldset .red,
+[data-page^="admin-vpn-passwall-"] #_passwall_status_fieldset .red,
+[data-page="admin-services-passwall"] #_passwall_status_fieldset .red,
+[data-page^="admin-services-passwall-"] #_passwall_status_fieldset .red {
+  color: var(--danger-text) !important;
+}
+[data-page="admin-vpn-passwall"] #_passwall_status_fieldset .yellow,
+[data-page^="admin-vpn-passwall-"] #_passwall_status_fieldset .yellow,
+[data-page="admin-services-passwall"] #_passwall_status_fieldset .yellow,
+[data-page^="admin-services-passwall-"] #_passwall_status_fieldset .yellow {
+  color: var(--warning-text) !important;
+}
+[data-page="admin-vpn-passwall"] a[style*="color: red"],
+[data-page^="admin-vpn-passwall-"] a[style*="color: red"],
+[data-page="admin-services-passwall"] a[style*="color: red"],
+[data-page^="admin-services-passwall-"] a[style*="color: red"],
+[data-page="admin-vpn-passwall"] a[style*="color:red"],
+[data-page^="admin-vpn-passwall-"] a[style*="color:red"],
+[data-page="admin-services-passwall"] a[style*="color:red"],
+[data-page^="admin-services-passwall-"] a[style*="color:red"],
+[data-page="admin-vpn-passwall"] a[color="red"],
+[data-page^="admin-vpn-passwall-"] a[color="red"],
+[data-page="admin-services-passwall"] a[color="red"],
+[data-page^="admin-services-passwall-"] a[color="red"] {
+  color: var(--danger-text) !important;
 }
 [data-page="admin-vpn-passwall"] #_log_fieldset,
 [data-page^="admin-vpn-passwall-"] #_log_fieldset,

@@ -56,8 +56,14 @@ input:where([type="button"], [type="submit"], [type="reset"]) {
 input:where([type="button"], [type="submit"], [type="reset"]):disabled {
   cursor: not-allowed;
   pointer-events: none;
-  opacity: .5;
   box-shadow: none;
+  // A blanket opacity fades the label into the button and leaves the
+  // control unreadable on a light sheet. The disabled state gets its own
+  // muted fill and a label that still reads. The weight matches the variant
+  // rules, which mark their label as important.
+  border-color: var(--disabled-button-border) !important;
+  background-color: var(--disabled-button-bg) !important;
+  color: var(--disabled-button-text) !important;
 }
 
 .btn:focus-visible,

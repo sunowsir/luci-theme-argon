@@ -66,7 +66,9 @@
         height: auto;
         border: 0;
         background: transparent;
-        color: var(--menu-color);
+        // The top level of the menu names the sections, the entries below
+        // them navigate inside a section.
+        color: var(--main-menu-color);
         font: inherit;
         text-align: start;
     }
@@ -362,18 +364,12 @@ header {
     padding: 0;
     color: var(--header-color);
 
-    // Primary background modifier
+    // The header has no fill of its own. It used to paint the accent colour
+    // across the top of the page, which fought with the wallpaper behind it
+    // and with the frosted sheet below. A halo keeps the hostname readable
+    // where the picture is dark.
     &.bg-primary {
-        background-color: var(--header-bg);
-    }
-
-    // Header extension background
-    &::after {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: 2rem;
-        background-color: var(--header-bg);
+        background-color: transparent;
     }
 
     // Header Content Container
@@ -405,6 +401,7 @@ header {
                     flex: 0 0 auto;
                     font-size: 1.4rem;
                     color: var(--header-color);
+                    text-shadow: 0 0 .25rem rgba(255, 255, 255, .5);
                     border: 0;
                     background: none;
                     cursor: pointer;
@@ -430,6 +427,7 @@ header {
                     font-size: 1.5rem;
                     font-family: "TypoGraphica";
                     color: var(--header-color);
+                    text-shadow: 0 0 .25rem rgba(255, 255, 255, .5);
                     text-decoration: none;
                     cursor: default;
                     vertical-align: text-bottom;
@@ -476,6 +474,11 @@ header {
 
             span[data-style="active"] {
                 background-color: var(--success-bg);
+                // The green fill is a light mid tone: white text on it only
+                // reached 2:1, so the indicator followed the header colour and
+                // became unreadable. The dark navy of the interface text pairs
+                // with it at 5.9:1.
+                color: var(--text-strong);
             }
 
             span[data-style="inactive"] {
@@ -490,7 +493,7 @@ header {
   display: flex;
 
   * {
-    color: var(--text-on-accent);
+    color: var(--text-strong);
   }
 }
 
@@ -513,7 +516,14 @@ footer {
     white-space: nowrap;
     overflow: hidden;
 
-    >a {
+    // The links are wrapped in the footer's content container, so the
+    // descendant selector is required: a child selector never matched them.
+    // The anchor states are spelled out because the generic link colour is a
+    // pseudo-class selector, which would otherwise outrank this rule.
+    a,
+    a:link,
+    a:visited,
+    a:active {
         color: var(--text-color);
         text-decoration: underline;
         text-decoration-color: var(--border-strong);

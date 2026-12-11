@@ -170,6 +170,33 @@
         .status .block {
             margin-block: var(--control-gap);
         }
+
+        // The status grid names each feature and marks whether it runs. The
+        // plugin paints those in faint greys and a bright orange, which sink
+        // into the frosted sheet behind them; the names follow the interface
+        // text and the marker a readable red instead.
+        // The plugin ships these rules in an inline style block with
+        // !important, so the override needs the same weight.
+        h4 {
+            color: var(--text-strong) !important;
+        }
+
+        .red {
+            color: var(--danger-text) !important;
+        }
+
+        .yellow {
+            color: var(--warning-text) !important;
+        }
+
+    }
+
+    // A few links of the plugin carry an inline red. Pure red on the frosted
+    // sheet reaches 3.9:1, so the text role of the danger colour takes over.
+    a[style*="color: red"],
+    a[style*="color:red"],
+    a[color="red"] {
+        color: var(--danger-text) !important;
     }
 
     #_log_fieldset {

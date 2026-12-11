@@ -4,16 +4,29 @@
 
 .danger {
   background-color: var(--danger-bg) !important;
-  color: var(--feedback-text);
+  // The light appearance used to inherit the page colour here, which put dark
+  // navy text on a red panel at 3.2:1. A filled status panel always carries
+  // the accent's own text colour.
+  color: var(--text-on-accent) !important;
+
+  h4 {
+    color: inherit;
+  }
 }
 
 .warning {
   background-color: var(--warning-bg) !important;
-  color: var(--feedback-text);
+  color: var(--text-on-accent) !important;
+
+  h4 {
+    color: inherit;
+  }
 }
 
 .success {
   background-color: var(--success-bg) !important;
+  // The green is a light mid tone: the dark inherited text reads well on it,
+  // white would not.
   color: var(--feedback-text);
 }
 
@@ -45,6 +58,12 @@
   &.error {
     background-color: var(--error-bg);
     color: var(--error-text);
+
+    // The heading follows the alert's own text colour. The brown used on the
+    // light panels would sink into the deep red background.
+    h4 {
+      color: inherit;
+    }
   }
 
   h4 {
@@ -52,6 +71,19 @@
     color: var(--feedback-heading-text);
     padding: 0.25rem 0rem;
     border-radius: var(--radius-small);
+  }
+
+  // A panel tinted by its status never keeps the brown heading designed for
+  // the plain one: the heading follows the panel's own text colour. These
+  // rules also have to outrank the plain `h4` above, which they do by naming
+  // the status class alongside .alert-message.
+  &.danger,
+  &.warning {
+    color: var(--text-on-accent);
+
+    h4 {
+      color: inherit;
+    }
   }
 
   .btn {

@@ -10,7 +10,10 @@
     // One adapter contract for OpenClash's current component set.
     // Semantic colours remain owned by OpenClash; primary interactions and
     // neutral surfaces follow Argon's runtime-configurable palette.
-    --oc-accent: var(--primary);
+    // OpenClash uses one accent variable as a fill and as a text colour.
+    // The plain accent reaches 4.2:1 with white text on it and 4:1 as text
+    // on a light card, so the plugin gets the deeper step of the same hue.
+    --oc-accent: var(--accent-fill);
     --oc-accent-hover: var(--accent-fill);
     --oc-accent-strong: var(--accent-fill);
     --oc-accent-a5: transparent;
@@ -20,16 +23,23 @@
     --oc-accent-a40: transparent;
     --oc-accent-a50: transparent;
     --oc-accent-a60: transparent;
-    --oc-surface: var(--surface-color);
-    --oc-surface-muted: var(--surface-muted);
-    --oc-control-bg: var(--input-bg);
     --oc-border: var(--border-color);
     --oc-text: var(--text-color);
     --oc-text-muted: var(--plugin-text-muted);
     --oc-neutral: var(--plugin-neutral);
     --oc-scrollbar: var(--oc-accent);
+    // Status words. OpenClash paints counters and latency marks with the
+    // saturated green, which reaches 3.6:1 on a light card; the text role of
+    // the status colour is a deeper step of the same hue.
+    --oc-success: var(--success-text);
+    --oc-danger: var(--danger-text);
+
+    // The mode pills put white text on the accent. The plain accent only
+    // reaches 4.2:1, so the pill uses the deeper step of the same hue.
+    --oc-accent-pill: color-mix(in srgb, var(--accent-fill) 82%, black);
 
     @supports (color: color-mix(in srgb, red, blue)) {
+        --oc-accent: color-mix(in srgb, var(--accent-fill) 82%, black);
         --oc-accent-hover: color-mix(in srgb, var(--accent-fill) 88%, black);
         --oc-accent-strong: color-mix(in srgb, var(--accent-fill) 78%, black);
         --oc-accent-a5: color-mix(in srgb, var(--oc-accent) 5%, transparent);
@@ -42,6 +52,15 @@
     }
 
     .oc {
+        // The surface roles are resolved on this element, not on the page
+        // body: a custom property captures the value of the element it is
+        // declared on, so declaring them on the body would freeze the opaque
+        // surfaces of :root and paint solid white cards over the frost. Here
+        // they follow the glass ladder of the content pane instead.
+        --oc-surface: var(--surface-raised);
+        --oc-surface-muted: var(--surface-active);
+        --oc-control-bg: var(--input-bg);
+
         --bg-white: var(--oc-surface) !important;
         --bg-light: var(--oc-surface) !important;
         --bg-gray: var(--oc-surface) !important;
@@ -59,6 +78,8 @@
         --text-title: var(--oc-text) !important;
         --primary-color: var(--oc-accent) !important;
         --primary-bright: var(--oc-accent) !important;
+        --success-color: var(--oc-success) !important;
+        --danger-color: var(--oc-danger) !important;
         --btn-primary-hover: var(--oc-accent-hover) !important;
         --announcement-end: var(--oc-accent-strong) !important;
         --card-btn-bg: var(--accent-fill) !important;
@@ -88,6 +109,22 @@
 
         .config-upload-content {
             background: var(--oc-surface) !important;
+        }
+
+        // The selected mode pill paints its label in white on the accent.
+        // Its own stylesheet sets the fill on a pseudo element, so the fill
+        // is what has to change.
+        input[type="radio"]:checked + .cbi-button-option {
+            color: var(--text-on-accent) !important;
+
+            &::after {
+                background: var(--oc-accent-pill) !important;
+            }
+        }
+
+        // The unchecked pills name their option in the muted grey.
+        .cbi-button-option {
+            color: var(--oc-text-muted) !important;
         }
     }
 
