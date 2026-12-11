@@ -17,7 +17,8 @@
 | 设备配置 | `mode light`、`online_wallpaper picsum`、`reso 2560x1440`、`get_timeout 30`、`transparency 0.5`、`blur 10` |
 | 设备运行态 | `/www/luci-static/argon/img/bg.jpg`（本地缓存图）、`/var/run/argon_running_bg.url` |
 
-**仓库结构**：与上游一致——主题在仓库根目录，`compat/luci-app-argon-config/` 为上游的空兼容包；
+**仓库结构**：包目录 `luci-theme-argon/` 内与上游一致——`Makefile` 在包目录根，`compat/luci-app-argon-config/` 为上游的空兼容包；
+仓库根目录只做 feed 入口（feed 扫描器要求 Makefile 位于子目录）；
 二次开发原有的 `luci-theme-argon/`、`luci-app-argon-config/`、`LICENSE.luci-*` 目录已删除，
 自带截图移入 `Screenshots/`，自带说明移入 `docs/FORK.md`。
 

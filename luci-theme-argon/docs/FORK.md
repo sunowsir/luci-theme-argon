@@ -2,9 +2,11 @@
 
 > 尊重开源，尊重原作，forked from jerrykuku/luci-theme-argon
 
-本仓库与上游保持**同一目录结构**（主题在仓库根目录，配置页已并入主题包，独立的
-`luci-app-argon-config` 插件已删除）。在上游最新代码之上只保留两件事：
-**管理页壁纸**与**半透明观感**。其余（配置页、更新、品牌、构建、测试）一律以上游为准。
+主题包目录 `luci-theme-argon/` 内与上游保持**同一目录结构**（`Makefile` 在包目录根，配置页已并入主题包，
+独立的 `luci-app-argon-config` 插件已删除）。仓库根目录只做 feed 入口：OpenWrt 的 feed 扫描器要求包的
+`Makefile` 位于子目录，根目录直接放 `Makefile` 会报 `target pattern contains no '%'`。
+在上游最新代码之上只保留两件事：**管理页壁纸**与**半透明观感**。
+其余（配置页、更新、品牌、构建、测试）一律以上游为准。
 
 ## 与上游的差异
 
