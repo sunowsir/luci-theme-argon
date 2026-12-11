@@ -1,0 +1,210 @@
+#!/bin/sh
+# author jjm2473
+
+. /lib/functions.sh
+. /usr/share/libubox/jshn.sh
+
+# Default to Bing for the legacy bing_background configuration.
+WEB_PIC_SRC="$(uci -q get argon.@global[0].online_wallpaper || echo 'bing')"
+
+# patch: modify by sun.wang begin
+# modify author sun.wang fork to https://github.com/sunowsir/luci-theme-argon
+#
+# The fork replaces Wallhaven with Pexels and Picsum, requests the pictures at
+# the configured resolution and pre-caches them on the router, so the browser
+# loads the wallpaper from the router instead of the remote source.
+API_KEY="$(uci -q get argon.@global[0].unsplash_api_key ||
+	uci -q get argon.@global[0].use_api_key ||
+	uci -q get argon.@global[0].legacy_wallpaper_api_key)"
+CURL_MAXTIME="$(uci -q get argon.@global[0].get_timeout || echo '30')"
+RESOLUTION_X="$(uci -q get argon.@global[0].reso_x || echo '2560')"
+RESOLUTION_Y="$(uci -q get argon.@global[0].reso_y || echo '1440')"
+
+# Pre-cached picture: storage path, public URL and the URL the copy holds.
+BACKGROUND_IMG_FPATH='/www/luci-static/argon/img/bg.jpg'
+BACKGROUND_IMG_URL='/luci-static/argon/img/bg.jpg'
+MIRROR_URL='/var/run/argon_running_bg.url'
+
+# The picture is refreshed once an hour.
+CACHE_TTL=3600
+# patch: modify by sun.wang end
+CACHE="/var/run/argon_${WEB_PIC_SRC}.url"
+WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"
+
+# patch: modify by sun.wang begin
+fetch_pic_url_bing() {
+	local picpath
+	picpath="$(curl -fks --max-time "$CURL_MAXTIME" \
+		"https://www.bing.com/HPImageArchive.aspx?format=js&n=1&uhd=1" |
+		jsonfilter -qe '@.images[0].url')"
+
+	[ -n "$picpath" ] || return 1
+
+	printf 'https://www.bing.com%s\n' "$picpath" |
+		sed "s/w=[0-9]*/w=${RESOLUTION_X}/g" |
+		sed "s/h=[0-9]*/h=${RESOLUTION_Y}/g" |
+		tr -d '\r\n'
+}
+
+fetch_pic_url_unsplash() {
+	if [ -n "$API_KEY" ]; then
+		curl -fks --max-time "$CURL_MAXTIME" \
+			"https://api.unsplash.com/photos/random?client_id=${API_KEY}" |
+			jsonfilter -qe '@["urls"]["regular"]' | tr -d '\r\n'
+	else
+		curl -fks --max-time "$CURL_MAXTIME" \
+			--header "Authorization: Client-ID kmFIroj2ELqXJPtC0XUoyww-Tr_lDU8Ho8uxjptIrCo" \
+			"https://api.unsplash.com/photos/random?count=1&orientation=landscape" |
+			jsonfilter -qe "@[0]['urls']['regular']" | tr -d '\r\n'
+	fi
+}
+
+fetch_pic_url_pexels() {
+	[ -n "$API_KEY" ] || return 1
+
+	local result per_page idx random_idx node width height
+	result="$(curl -s --max-time "$CURL_MAXTIME" -H "Authorization: ${API_KEY}" \
+		"https://api.pexels.com/v1/curated?per_page=80&page=1")"
+
+	[ -n "$result" ] || return 1
+
+	per_page="$(printf '%s' "$result" | jsonfilter -qe '@["per_page"]')"
+	[ -n "$per_page" ] || return 1
+
+	idx=0
+	while [ "$idx" -lt "$per_page" ]; do
+		random_idx="$(awk -v n="$per_page" 'BEGIN { srand(); print int(rand() * n) }')"
+		node='@["photos"]['"$random_idx"']'
+
+		width="$(printf '%s' "$result" | jsonfilter -qe "${node}"'.width')"
+		height="$(printf '%s' "$result" | jsonfilter -qe "${node}"'.height')"
+
+		if [ -n "$width" ] && [ -n "$height" ] &&
+			[ "$width" -ge "$RESOLUTION_X" ] && [ "$height" -ge "$RESOLUTION_Y" ] &&
+			[ "$width" -ge "$height" ]; then
+			printf '%s' "$result" | jsonfilter -qe "${node}"'.src.original' | tr -d '\r\n'
+			return 0
+		fi
+
+		idx=$((idx + 1))
+	done
+
+	return 1
+}
+
+fetch_pic_url_picsum() {
+	curl --max-time "$CURL_MAXTIME" -s -D - -o /dev/null \
+		"https://picsum.photos/${RESOLUTION_X}/${RESOLUTION_Y}" |
+		grep -i '^location:' | tr -s ' ' | awk '{ printf "%s", $2 }' | tr -d '\r\n'
+}
+
+fetch_pic_url() {
+	case "$WEB_PIC_SRC" in
+	bing) fetch_pic_url_bing ;;
+	unsplash) fetch_pic_url_unsplash ;;
+	pexels) fetch_pic_url_pexels ;;
+	picsum) fetch_pic_url_picsum ;;
+	esac
+}
+
+# Store the picture on the router, so the browser reads it from the router.
+download_pic() {
+	local tmp="${BACKGROUND_IMG_FPATH}.tmp"
+
+	curl --http1.1 -L -fks --max-time "$CURL_MAXTIME" \
+		-A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+		--url "$1" -o "$tmp" || return 1
+
+	chmod 644 "$tmp" || return 1
+	mv -f "$tmp" "$BACKGROUND_IMG_FPATH"
+}
+
+# The stored picture is usable while it exists and holds the cached URL.
+mirror_current() {
+	[ -s "$BACKGROUND_IMG_FPATH" ] || return 1
+	[ -s "$MIRROR_URL" ] || return 1
+	[ "$(cat "$MIRROR_URL")" = "$(cat "$CACHE" 2>/dev/null)" ]
+}
+# patch: modify by sun.wang end
+recent() {
+	[ -f "$1" ] || return 1
+	local modified
+	modified="$(date -r "$1" '+%s' 2>/dev/null)" || return 1
+	[ "$(($(date '+%s') - modified))" -le "$2" ]
+}
+
+cache_current() {
+	local ttl=120
+	# patch: modify by sun.wang begin
+	# An hour between refreshes, and the stored picture has to match the cache.
+	[ ! -s "$CACHE" ] || ttl="$CACHE_TTL"
+	recent "$CACHE" "$ttl" && mirror_current
+	# patch: modify by sun.wang end
+}
+
+refresh_cache() (
+	exec 9>"$WRLOCK" || exit 1
+	flock -n 9 || exit 0
+	# Another request may have populated the cache before we acquired the lock.
+	cache_current && exit 0
+
+	local picurl
+	picurl="$(fetch_pic_url)"
+	if [ -n "$picurl" ]; then
+		# patch: modify by sun.wang begin
+		# Pre-cache the picture before its URL is published.
+		download_pic "$picurl" && printf '%s\n' "$picurl" > "$MIRROR_URL"
+		# patch: modify by sun.wang end
+		printf '%s\n' "$picurl" > "$CACHE.tmp" || exit 1
+	else
+		# patch: modify by sun.wang begin
+		# Keep serving the stored picture when the refresh fails.
+		if [ -s "$CACHE" ]; then
+			cp -f "$CACHE" "$CACHE.tmp" || exit 1
+		else
+			: > "$CACHE.tmp" || exit 1
+		fi
+		# patch: modify by sun.wang end
+	fi
+	mv -f "$CACHE.tmp" "$CACHE"
+)
+
+case "$1" in
+"list")
+	json_init
+	json_add_object "get_url"
+	json_close_object
+	json_add_object "get_cached_url"
+	json_close_object
+	json_dump
+	json_cleanup
+	;;
+"call")
+	case "$2" in
+	"get_url"|"get_cached_url")
+		read -r input
+		if ! cache_current; then
+			if [ "$2" = get_cached_url ]; then
+				# rpcd must be able to collect this reply while the worker is downloading.
+				(trap '' HUP; refresh_cache) </dev/null >/dev/null 2>&1 &
+			else
+				refresh_cache
+			fi
+		fi
+
+		json_init
+		# patch: modify by sun.wang begin
+		# Serve the pre-cached picture from the router while it is stored.
+		if [ -s "$BACKGROUND_IMG_FPATH" ] && [ -s "$MIRROR_URL" ]; then
+			json_add_string "url" "$BACKGROUND_IMG_URL"
+		else
+			json_add_string "url" "$(cat "$CACHE" 2>/dev/null)"
+		fi
+		# patch: modify by sun.wang end
+		json_dump
+		json_cleanup
+		exit 0
+		;;
+	esac
+	;;
+esac
