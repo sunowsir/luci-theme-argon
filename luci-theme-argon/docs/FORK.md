@@ -25,6 +25,16 @@
 
 | | |
 | --- | --- |
-| ![](Screenshots/screenshot.png) | ![](Screenshots/screenshot1.png) |
-| ![](Screenshots/screenshot2.png) | ![](Screenshots/screenshot3.png) |
-| ![](Screenshots/screenshot4.png) | |
+| ![](../Screenshots/screenshot.png) | ![](../Screenshots/screenshot1.png) |
+| ![](../Screenshots/screenshot2.png) | ![](../Screenshots/screenshot3.png) |
+| ![](../Screenshots/screenshot4.png) | |
+
+## 仓库级文档
+
+仓库根目录另有：
+
+- `README.md`：feed 用法、仓库结构、与上游的差异摘要
+- `NOTICE`：上游署名与修改说明
+- `CHANGELOG.md`：相对上游基线的变更记录
+- `CONTRIBUTING.md`：范围、patch 标记、提交前自检
+- `docs/UPGRADE.md`：升级上游基线的流程

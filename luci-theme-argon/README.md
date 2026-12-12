@@ -1,3 +1,8 @@
+<!-- patch: add by sun.wang begin -->
+> **Fork notice:** this directory is a modified copy of [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) (baseline v3.2.1, `18aebbe`).
+> Differences are listed in [`docs/FORK.md`](docs/FORK.md) and [`docs/patch-index.md`](docs/patch-index.md); feed usage is in the [repository README](../README.md).
+<!-- patch: add by sun.wang end -->
+
 [license]: /LICENSE
 [license-badge]: https://img.shields.io/github/license/jerrykuku/luci-theme-argon?style=flat-square&a=1
 [prs]: https://github.com/jerrykuku/luci-theme-argon/pulls

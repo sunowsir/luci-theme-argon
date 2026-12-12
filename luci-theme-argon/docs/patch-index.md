@@ -16,6 +16,7 @@
 | --- | --- |
 | LESS / CSS / JS / ucode 模板 | `/* patch: … */` |
 | shell / Makefile / UCI 配置 / gettext 目录 | `# patch: …` |
+| Markdown（README 等） | `<!-- patch: … -->` |
 
 约定细则：
 
@@ -27,7 +28,7 @@
 一条命令列出全部标记位置：
 
 ```sh
-grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources tests Makefile
+grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources tests Makefile README.md README_ZH.md
 ```
 
 ## 二、标记位置一览
@@ -69,6 +70,7 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 | `tests/wallpaper-rpc.test.js` | modify | 按新脚本重写的用例 |
 | `tests/theme-behavior.test.js` | modify | 取图失败时继续提供已缓存图片 |
 | `tests/template-composition.test.js` | modify | 头部底色断言改为 patch 后的取值 |
+| `README.md`、`README_ZH.md` | add | 文件顶部加入二次开发声明，指向 `docs/FORK.md`、`docs/patch-index.md` 与仓库根 `README.md` |
 
 ## 三、下次升级的做法
 

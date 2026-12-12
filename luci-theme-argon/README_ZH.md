@@ -1,3 +1,8 @@
+<!-- patch: add by sun.wang begin -->
+> **二次开发声明：** 本目录是 [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon) 的修改副本（基线 v3.2.1，`18aebbe`）。
+> 与上游的差异见 [`docs/FORK.md`](docs/FORK.md) 与 [`docs/patch-index.md`](docs/patch-index.md)，feed 用法见[仓库根 README](../README.md)。
+<!-- patch: add by sun.wang end -->
+
 [license]: /LICENSE
 [license-badge]: https://img.shields.io/github/license/jerrykuku/luci-theme-argon?style=flat-square&a=1
 [prs]: https://github.com/jerrykuku/luci-theme-argon/pulls

@@ -1,0 +1,23 @@
+luci-theme-argon（sunowsir 二次开发版）
+
+本仓库包含并修改自上游项目：
+
+    luci-theme-argon
+    https://github.com/jerrykuku/luci-theme-argon
+    许可：Apache License 2.0（见 LICENSE）
+
+基线：v3.2.1，commit 18aebbe。
+
+修改说明：
+
+1. `luci-theme-argon/` 目录内是上游代码的修改副本。每一处改动都带
+   `patch: … by sun.wang` 标记，位置与内容见
+   `luci-theme-argon/docs/patch-index.md`，差异说明见 `luci-theme-argon/docs/FORK.md`。
+
+2. 仓库根目录（`README.md`、`NOTICE`、`CHANGELOG.md`、`CONTRIBUTING.md`、`docs/`、
+   `.github/workflows/`）是 fork 自己的入口与文档，不属于上游代码；工作流只在
+   `luci-theme-argon/` 内执行上游脚本。
+
+3. `LICENSE` 与上游逐字节相同，上游的版权声明与许可条款未作修改。
+
+本仓库的二次开发改动由 sunowsir 完成，同样以 Apache License 2.0 授权。
