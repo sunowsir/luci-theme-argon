@@ -454,6 +454,11 @@ footer > a {
 [dir="rtl"] .main-left .nav .menu:not(.active)::after {
   transform: rotate(90deg);
 }
+/* patch: add by sun.wang begin */
+.main-left .nav > li > :is(a, button):first-child.active {
+  background-color: var(--accent-fill) !important;
+}
+/* patch: add by sun.wang end */
 .spinning {
   --spinner-size: 1.125rem;
   --spinner-inset: 0px;
@@ -6579,6 +6584,49 @@ pre.command-output {
   --oc-surface: transparent;
   --oc-surface-muted: var(--patch-veil);
   --oc-control-bg: transparent;
+}
+[data-page^="admin-services-openclash"] .oc.guide-tour,
+[data-page^="admin-services-openclash"] .oc.oc-theme-panel {
+  --oc-surface: var(--surface-color);
+  --oc-surface-muted: var(--surface-muted);
+  --oc-control-bg: var(--input-bg);
+  --oc-text-muted: var(--text-color);
+  --bg-gray: var(--surface-muted) !important;
+  --bg-light: var(--surface-muted) !important;
+}
+[data-page^="admin-services-openclash"] .oc .config-editor-model,
+[data-page^="admin-services-openclash"] .oc .config-editor-loading,
+[data-page^="admin-services-openclash"] .oc .select-popup,
+[data-page^="admin-services-openclash"] .oc .myip-gear-panel,
+[data-page^="admin-services-openclash"] .oc .myip-sparkline-wrap .spark-tip,
+[data-page^="admin-services-openclash"] .oc .overwrite-config-dropdown-panel,
+[data-page^="admin-services-openclash"] .oix-login-box {
+  --bg-white: var(--surface-color) !important;
+  --bg-gray: var(--surface-muted) !important;
+  --bg-light: var(--surface-muted) !important;
+  --bg-dark: var(--surface-muted) !important;
+  --hover-bg: var(--surface-muted) !important;
+  --editor-bg: var(--input-bg) !important;
+}
+[data-page^="admin-services-openclash"] .oc .oc-usage-help-float {
+  background: var(--primary-color) !important;
+  color: var(--text-on-primary) !important;
+}
+[data-page^="admin-services-openclash"] .oc .announcement-banner {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+[data-page^="admin-services-openclash"] .oc .announcement-content {
+  text-shadow: none !important;
+}
+[data-page^="admin-services-openclash"] .oc .guide-pop-foot .upload-btn {
+  background-color: var(--primary-button-bg) !important;
+  color: var(--text-on-primary) !important;
+}
+[data-page^="admin-services-openclash"] .oc .guide-pop-foot .cancel-btn,
+[data-page^="admin-services-openclash"] .oc .guide-pop-foot .guide-skip {
+  background-color: var(--bg-white) !important;
+  color: var(--text-secondary) !important;
 }
 /* patch: add by sun.wang end */
 [data-page="admin-services-tailscale"] #service_status_display,

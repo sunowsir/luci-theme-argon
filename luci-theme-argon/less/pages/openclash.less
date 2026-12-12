@@ -741,5 +741,70 @@
         --oc-control-bg: transparent;
     }
 
+    // Floating layers sit on top of the wallpaper, so their panels cannot be
+    // transparent: the guide tour and the other popups would draw their text
+    // straight on the wallpaper. They get the theme's opaque surfaces back.
+    .oc.guide-tour,
+    .oc.oc-theme-panel {
+        --oc-surface: var(--surface-color);
+        --oc-surface-muted: var(--surface-muted);
+        --oc-control-bg: var(--input-bg);
+        // the guide is a text heavy panel, the muted tone is too light on an
+        // opaque surface, the regular text colour keeps the contrast
+        --oc-text-muted: var(--text-color);
+        --bg-gray: var(--surface-muted) !important;
+        --bg-light: var(--surface-muted) !important;
+    }
+
+    // These layers live inside .oc, so they inherit the already resolved
+    // transparent values and need their own tokens back. The .oc scope sets
+    // them with !important, so the override has to as well.
+    .oc .config-editor-model,
+    .oc .config-editor-loading,
+    .oc .select-popup,
+    .oc .myip-gear-panel,
+    .oc .myip-sparkline-wrap .spark-tip,
+    .oc .overwrite-config-dropdown-panel,
+    .oix-login-box {
+        --bg-white: var(--surface-color) !important;
+        --bg-gray: var(--surface-muted) !important;
+        --bg-light: var(--surface-muted) !important;
+        --bg-dark: var(--surface-muted) !important;
+        --hover-bg: var(--surface-muted) !important;
+        --editor-bg: var(--input-bg) !important;
+    }
+
+    // The theme clears the background of every plain control, and that also
+    // takes the colour away from the floating buttons: a white icon on the
+    // wallpaper cannot be seen.
+    .oc .oc-usage-help-float {
+        background: var(--primary-color) !important;
+        color: var(--text-on-primary) !important;
+    }
+
+    // The announcement scrolls white text across the coloured banner. The
+    // banner takes the full width so the text always has the colour behind
+    // it, instead of needing a shadow to stay readable.
+    .oc .announcement-banner {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .oc .announcement-content {
+        text-shadow: none !important;
+    }
+
+    // The guide buttons are plain buttons, and the theme clears the background
+    // of every plain control: the primary button keeps its white label, which
+    // then vanishes on the white card.
+    .oc .guide-pop-foot .upload-btn {
+        background-color: var(--primary-button-bg) !important;
+        color: var(--text-on-primary) !important;
+    }
+    .oc .guide-pop-foot .cancel-btn,
+    .oc .guide-pop-foot .guide-skip {
+        background-color: var(--bg-white) !important;
+        color: var(--text-secondary) !important;
+    }
+
 }
 /* patch: add by sun.wang end */

@@ -112,7 +112,12 @@
   /* patch: modify by sun.wang begin */
   header-bg: var(--header-bg-primary-bg), @neutral-900;
   /* patch: modify by sun.wang end */
-  menu-color: #5f6368, @neutral-350;
+  /* patch: modify by sun.wang begin */
+  // The sidebar text sits on a veiled wallpaper, so the muted tone can fall
+  // to 2:1 against a dark patch of the picture. A darker tone keeps the menu
+  // readable whatever the wallpaper does.
+  menu-color: #3c4043, @neutral-350;
+  /* patch: modify by sun.wang end */
   menu-highlight-text: var(--text-on-accent);
   main-menu-color: #202124, @neutral-350;
   sidebar-brand-color: var(--primary), @neutral-350;

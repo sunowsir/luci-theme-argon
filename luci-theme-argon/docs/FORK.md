@@ -20,6 +20,8 @@
    - `get_timeout`：curl 超时秒数，默认 30
    - `reso_x` / `reso_y`：图片分辨率，默认 2560x1440
    - Pexels / Unsplash 密钥沿用 `use_api_key`；上游升级会把它迁移为 `legacy_wallpaper_api_key`，脚本兼容读取
+6. **浮动层例外**：OpenClash 的新手引导气泡、配置编辑器面板、下拉列表等浮层保持不透明底色，
+   页面本身的半透明观感不变（详见 [`docs/patch-index.md`](docs/patch-index.md)）。
 
 ## 截图
 

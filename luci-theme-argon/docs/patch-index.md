@@ -35,8 +35,8 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 
 | 文件 | 动作 | 改动内容 |
 | --- | --- | --- |
-| `less/theme.less` | modify ×5 / add ×2 / delete ×1 | 页面底色与菜单底色改为半透明薄纱（深色保持不透明 `#1e1e1e`）；头部浅色透明（新增 `--header-bg-primary-bg`）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg` 令牌；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
-| `less/layout.less` | modify ×2 / delete | `.main-left` 用 `--menu-bg-color`、`.main-right` 用 `--patch-pane-bg`，并加 `backdrop-filter`；`#view > .spinning` 加载浮层去底色 |
+| `less/theme.less` | modify ×6 / add ×2 / delete ×1 | 页面底色与菜单底色改为半透明薄纱（深色保持不透明 `#1e1e1e`）；头部浅色透明（新增 `--header-bg-primary-bg`）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg` 令牌；侧栏文字 `menu-color` 由 `#5f6368` 加深到 `#3c4043`（半透明侧栏压壁纸时原色只有 2:1，改用加深的字色而不是文字阴影来提清晰度）；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
+| `less/layout.less` | modify ×2 / add ×1 / delete | `.main-left` 用 `--menu-bg-color`、`.main-right` 用 `--patch-pane-bg`，并加 `backdrop-filter`；`#view > .spinning` 加载浮层去底色；侧栏当前项恢复主色胶囊（`background-color: var(--accent-fill) !important`）——通用控件规则会清掉按钮底色，Argon 本来的主色块被冲掉后只剩白字压在壁纸上 |
 | `less/components/background.less` | modify ×4 | 去掉可读性下限；玻璃层改为「侧边栏 + 右栏用薄纱并模糊、内容面板与 `#maincontent` 透明不模糊」（与设备一致）；玻璃层收进 `.argon-admin-glass()`，仅浅色模式生效 |
 | `less/components/foundation.less` | modify / add | 控件文字色；控件底色 `transparent !important` |
 | `less/components/sections.less` | delete ×2 / add | 卡片（含 `.native-page-card()`）去底色；`.cbi-section p` 加圆角 |
@@ -51,7 +51,7 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 | `less/normalize.less` | modify ×2 / delete ×2 / add ×2 | `h2` / `h3` 去底色；`pre`、`textarea` 透明；复选框底色 `!important`；`div[style*="width:100%"]` 规则 |
 | `less/pages/crontab.less` | modify | 计划任务文本域透明 |
 | `less/pages/diagnostics.less` | delete ×2 | 诊断页区块与单元格去底色 |
-| `less/pages/openclash.less` | add | OpenClash `.oc` 一族透明；`--oc-surface` / `--oc-surface-muted` / `--oc-control-bg` 改为透明或薄纱（整页生效，覆盖 OpenClash 自带 CSS 的 `--bg-white` / `--bg-gray` / `--bg-light`） |
+| `less/pages/openclash.less` | add | OpenClash `.oc` 一族透明；`--oc-surface` / `--oc-surface-muted` / `--oc-control-bg` 改为透明或薄纱（整页生效，覆盖 OpenClash 自带 CSS 的 `--bg-white` / `--bg-gray` / `--bg-light`）；浮动层例外：新手引导 `.oc.guide-tour`、主题面板、配置编辑器、下拉列表与气泡等恢复不透明表面与常规文字色（变量覆盖必须带 `!important`，否则被 `.oc` 作用域的 `!important` 压掉）；悬浮按钮恢复 `--primary-color` 底色（主题的通用按钮规则会清掉底色，白图标压在壁纸上等于看不见）；引导窗口的主按钮恢复 `--primary-button-bg` 底色（白字配透明底＝看不见）；公告横幅拉满整行宽，滚动文字始终压在渐变上，不需要阴影 |
 | `less/admin.less` | add | 全局表格按钮紧凑化、CodeMirror 透明 |
 | `less/responsive.less` | delete | 移动端 `::before` 去底色 |
 | `root/etc/config/argon` | modify | `main_background` 默认开启 |

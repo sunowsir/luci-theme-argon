@@ -573,3 +573,12 @@ footer {
 [dir="rtl"] .main-left .nav .menu:not(.active)::after {
     transform: rotate(90deg);
 }
+
+/* patch: add by sun.wang begin */
+// The generic control rule clears the background of every button, and the
+// active menu item paints its accent pill that way: the white label would
+// then sit on the bare wallpaper.
+.main-left .nav > li > :is(a, button):first-child.active {
+    background-color: var(--accent-fill) !important;
+}
+/* patch: add by sun.wang end */
