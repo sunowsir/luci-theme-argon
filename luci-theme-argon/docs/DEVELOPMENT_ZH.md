@@ -141,7 +141,10 @@ python3 .github/scripts/generate_update_site.py sources \
 UCODE_BIN=/path/to/ucode sh .github/scripts/check_theme.sh
 ```
 
-脚本检查 JavaScript、Shell、Ucode 语法，核对 LESS 与 CSS 产物，并运行 Node / Python 测试。CI 的 Ucode 构建步骤见 [check.yml](../.github/workflows/check.yml)。
+<!-- patch: modify by sun.wang begin -->
+<!-- 本 fork 的 CI 工作流放在仓库根目录，链接多一层。 -->
+脚本检查 JavaScript、Shell、Ucode 语法，核对 LESS 与 CSS 产物，并运行 Node / Python 测试。CI 的 Ucode 构建步骤见 [check.yml](../../.github/workflows/check.yml)。
+<!-- patch: modify by sun.wang end -->
 
 UI 改动应检查实际受影响页面的亮暗色、桌面与窄屏，以及相关的键盘焦点、长文本和减少动画场景。网络和硬件行为仍需相应 OpenWrt 环境验证。
 

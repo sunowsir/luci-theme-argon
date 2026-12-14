@@ -13,6 +13,16 @@
   根目录只保留 feed 入口与仓库级文档；四个工作流改为在包目录内执行。
   修复 `feeds update` 时 `feeds/argon.tmp/info/.files-packageinfo.mk:1: *** target pattern contains no '%'`。
 
+### 文档
+
+- 重写仓库根 `README.md`：从运维手册改成项目说明书——先讲这是什么、界面长什么样、
+  特性、兼容性，再给安装、结构、文档索引；补上徽章与目录，原来那张大差异表和升级流程改为指向专门文档。
+- 新增 `docs/screenshots/`：本 fork 的实机界面截图（浅色 / 深色 / OpenClash / 新手引导）。
+  上游 `Screenshots/` 里是上游的样子，不能代表本 fork 的观感。
+- `luci-theme-argon/docs/FORK.md`：截图换成实机截图，仓库级文档索引收敛为指向根 README。
+- 修掉三处失效的相对链接（`FORK.md` 的 patch-index、`DEVELOPMENT.md` 与 `DEVELOPMENT_ZH.md` 的 CI 工作流链接，
+  后两处在上游文件内，带 patch 标记修改）。94 条相对链接全部可解析，patch 标记成对。
+
 ### 修复
 
 - `61f047b` `root/etc/uci-defaults/30_luci-theme-argon`：默认值列表里的 patch 标记注释被当成选项名

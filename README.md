@@ -1,115 +1,160 @@
-# luci-theme-argon（sunowsir 二次开发版）
+<div align="center">
 
-> fork 自 [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon)，基线 **v3.2.1（`18aebbe`）**。
-> 许可与署名见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+# luci-theme-argon
 
-在上游最新代码之上只保留两件事：**管理页壁纸**与**半透明观感**。
-配置页、更新、品牌、构建与测试一律以上游为准；逐条改动见
-[`luci-theme-argon/docs/patch-index.md`](luci-theme-argon/docs/patch-index.md)。
+**把管理页铺上壁纸的 OpenWrt LuCI 主题**
 
-## 快速使用（OpenWrt feed）
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+[![upstream](https://img.shields.io/badge/upstream-v3.2.1-lightgrey?style=flat-square)](https://github.com/jerrykuku/luci-theme-argon)
+[![target](https://img.shields.io/badge/target-OpenWrt%2025.12%20%2F%20LuCI-orange?style=flat-square)](https://openwrt.org)
+[![fork](https://img.shields.io/badge/fork-of-luci--theme--argon-blue?style=flat-square)](https://github.com/jerrykuku/luci-theme-argon)
 
-写进 `feeds.conf.default`：
+`jerrykuku/luci-theme-argon` 的二次开发版 · 基线 v3.2.1
 
+</div>
+
+![网络管理页](docs/screenshots/network-light.png)
+
+## 这是什么
+
+Argon 是 jerrykuku 写的 OpenWrt LuCI 主题，风格干净、留白多，登录页可以放图片或视频。
+
+这个仓库是它的二次开发版，基线锁定在上游 v3.2.1。在上游代码之上只做了两件事：
+
+1. **管理页有壁纸。** 不只是登录页，登录之后的每个页面都能铺一张自己的图，默认开启。
+2. **界面是通透的。** 侧栏与内容区铺一层薄纱加背景模糊，内容卡片不再是一块块白色玻璃，壁纸能一直透到文字底下。
+
+除此之外——配置页、更新机制、品牌资源、构建脚本、测试——都保持上游原样。对上游文件的每一处改动都打了 `patch:` 标记，可以逐条比对，也可以逐条回退。
+
+## 界面
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/network-light.png" alt="浅色模式的网络管理页"></td>
+<td width="50%"><img src="docs/screenshots/network-dark.png" alt="深色模式的网络管理页"></td>
+</tr>
+<tr>
+<td align="center">浅色</td>
+<td align="center">深色</td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/openclash-light.png" alt="OpenClash 页面"></td>
+</tr>
+<tr>
+<td colspan="2" align="center">插件页面同样保持通透，浮层自带底色</td>
+</tr>
+</table>
+
+## 特性
+
+### 上游带来的
+
+- 两套登录界面：经典侧栏与居中卡片，可切换
+- 浅色 / 深色模式自动跟随系统或手动指定
+- 主色、毛玻璃模糊程度与透明度可调
+- 登录页支持本地图片、视频与在线壁纸
+- 对大多数第三方 LuCI 应用做了布局、表单与表格适配
+- 桌面与手机两套响应式布局
+
+### 这个 fork 加的
+
+- **管理页壁纸**：登录页之外也能铺图，默认开启
+- **通透的内容区**：侧栏与内容区改用薄纱 + 背景模糊，卡片不再是白块
+- **壁纸本地缓存**：路由器预取图片存到 `/www/luci-static/argon/img/bg.jpg`，浏览器直读本地，取图失败保留旧图，每小时刷新一次
+- **壁纸源调整**：Bing / Unsplash / Pexels / Picsum
+- **插件页浮层可读性**：OpenClash 等页面的浮层恢复不透明表面，按钮恢复自己的底色，文字不再压在壁纸上
+
+## 兼容性
+
+- 目标环境是 OpenWrt 25.12 的 LuCI，与上游 v3.2.1 同一批环境
+- 包名与版本号沿用上游（`luci-theme-argon 3.2.1`），方便和上游对照升级
+- 只改主题包，不动 OpenWrt / LuCI 核心代码
+- 深色模式与浅色模式各自适配，切换不重载页面
+
+## 安装
+
+### 从 Release 装包
+
+发布流程沿用上游，产物在仓库的 Release 页面：`luci-theme-argon` 与语言包 `luci-i18n-argon-config-<语言>`。
+
+```bash
+# apk —— OpenWrt 25.12
+apk add --allow-untrusted ./luci-theme-argon-3.2.1-r20261208.apk
+
+# ipk —— OpenWrt 23.05 / 24.10
+opkg install ./luci-theme-argon_3.2.1-r20261208_all.ipk
 ```
-src-git argon https://github.com/sunowsir/luci-theme-argon.git;master
-```
 
-```
+`luci-app-argon-config` 是上游保留的空兼容包，只有从旧版独立配置插件升级的机器需要装。
+
+### 作为 feed 源
+
+```bash
+echo 'src-git argon https://github.com/sunowsir/luci-theme-argon.git;master' >> feeds.conf.default
 ./scripts/feeds update argon
-./scripts/feeds install luci-theme-argon luci-app-argon-config
+./scripts/feeds install luci-theme-argon
 ```
 
-- 全新安装只需要 `luci-theme-argon`；`luci-app-argon-config` 是上游的空兼容包，给装了旧独立配置插件的机器升级用。
-- 当前基线移植在分支 `feature/base-v3.2.1-port`，尚未合并进 `master`。合并前请把 feed 行的分支写成 `feature/base-v3.2.1-port`。
-- 包版本沿用上游：`luci-theme-argon 3.2.1`（`PKG_RELEASE 20261208`），不改版本号，便于和上游对照。
+v3.2.1 的移植目前还在 `feature/base-v3.2.1-port` 分支上，合并进 `master` 之前，feed 行请把分支名写清楚：
+
+```
+src-git argon https://github.com/sunowsir/luci-theme-argon.git;feature/base-v3.2.1-port
+```
+
+### 从源码编译
+
+```bash
+cd openwrt
+./scripts/feeds update argon
+./scripts/feeds install luci-theme-argon
+make menuconfig   # LuCI → Themes → luci-theme-argon
+make -j$(nproc)
+```
 
 ## 仓库结构
 
 | 路径 | 内容 |
 | --- | --- |
-| `luci-theme-argon/` | 主题包本体，目录内即上游布局（`Makefile` 在包目录根），测试、构建工具、CI 脚本与文档都在里面 |
+| `luci-theme-argon/` | 主题包本体，目录结构与上游一致；构建脚本、测试、CI 配置都在里面 |
 | `luci-theme-argon/compat/luci-app-argon-config/` | 上游的空兼容包，未改动 |
-| `.github/workflows/` | CI 工作流，步骤在 `luci-theme-argon/` 内执行 |
-| `docs/UPGRADE.md` | 升级上游基线的流程 |
-| `README.md` / `NOTICE` / `CHANGELOG.md` / `CONTRIBUTING.md` / `LICENSE` | 仓库级说明、署名、变更记录、贡献约定、许可 |
+| `docs/` | 仓库级文档与本 fork 的界面截图 |
+| `.github/workflows/` | CI 工作流，脚本在 `luci-theme-argon/` 内执行 |
 
-## 为什么主题不放在仓库根目录
+主题树放在 `luci-theme-argon/` 子目录而不是仓库根目录，是因为 OpenWrt 的 feed 扫描器要求包的 `Makefile` 位于 feed 根目录的子目录里；否则生成的 `.files-packageinfo.mk` 首行会带上冒号，make 直接报错。
 
-OpenWrt 的 feed 扫描器（`include/scan.mk`）用 `sed 's#/Makefile:.*##'` 去掉 Makefile 路径后缀，
-包的 `Makefile` 必须位于 feed 根目录的**子目录**里。仓库根目录直接放 `Makefile` 时这一行剥不掉，
-生成的 `feeds/<name>.tmp/info/.files-packageinfo.mk` 第一行会带上冒号，make 报：
+## 文档
 
-```
-feeds/argon.tmp/info/.files-packageinfo.mk:1: *** target pattern contains no '%'.  Stop.
-```
+| 文档 | 内容 |
+| --- | --- |
+| [`luci-theme-argon/README.md`](luci-theme-argon/README.md) / [`README_ZH.md`](luci-theme-argon/README_ZH.md) | 上游主题说明 |
+| [`luci-theme-argon/docs/FORK.md`](luci-theme-argon/docs/FORK.md) | 二次开发改动说明 |
+| [`luci-theme-argon/docs/patch-index.md`](luci-theme-argon/docs/patch-index.md) | patch 标记索引，可逐条核对 |
+| [`luci-theme-argon/docs/patch-port-v3.2.1.md`](luci-theme-argon/docs/patch-port-v3.2.1.md) | v3.2.1 基线移植映射 |
+| [`luci-theme-argon/docs/DEVELOPMENT.md`](luci-theme-argon/docs/DEVELOPMENT.md) | 上游开发文档（构建、发布、更新源） |
+| [`CHANGELOG.md`](CHANGELOG.md) | 相对上游基线的变更记录 |
+| [`docs/UPGRADE.md`](docs/UPGRADE.md) | 升级上游基线的流程 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 改动范围、patch 标记约定与提交前自检 |
+| [`NOTICE`](NOTICE) | 上游署名与修改说明 |
 
-包名取自包目录名，所以目录名必须是 `luci-theme-argon`。包内相对路径与上游一致，上游的构建脚本和测试不需要改。
+## 开发
 
-## 与上游的差异（摘要）
-
-| 方面 | 上游 | 本仓库 |
-| --- | --- | --- |
-| 管理页壁纸 | 默认关闭 | `main_background` 默认开启，管理页与登录页共用一张图 |
-| 壁纸来源 | Bing / Unsplash / Wallhaven | Bing / Unsplash / Pexels / Picsum（去掉 Wallhaven） |
-| 壁纸取图 | 浏览器直接访问远程地址 | 路由器预缓存到 `/www/luci-static/argon/img/bg.jpg`，浏览器读本地；失败保留旧图，每小时刷新 |
-| 新增配置项 | — | `get_timeout`、`reso_x`、`reso_y`（仅脚本读取，配置页未暴露） |
-| 浅色观感 | 右栏透明、内容面板白色玻璃 | 侧栏与右栏用薄纱并模糊，内容面板与 `#maincontent` 透明不模糊（与参考实机一致） |
-| 深色取值 | 上游默认 | `--background-color` `#1e1e1e`、`text-strong` `#ccc`，新增 `patch-veil` / `patch-pane-bg` / `menu-bg-color` 令牌 |
-| 不透明表面 | 部分页面仍是白底 | OpenClash、nftables、logs、repokeys、package-manager、passwall、实时信息折线图等改为透明或薄纱 |
-| 翻译目录 | 含 `Wallhaven` | 同步为 `Pexels` / `Picsum`（`pot` 与 16 个语言目录） |
-| uci-defaults | — | 修掉 patch 标记注释被当成选项名导致的 `uci: Parse error` |
-| 仓库布局 | `Makefile` 在仓库根 | 主题树移入 `luci-theme-argon/`，根目录只做 feed 入口 |
-
-完整清单：[`luci-theme-argon/docs/FORK.md`](luci-theme-argon/docs/FORK.md)、
-[`luci-theme-argon/docs/patch-index.md`](luci-theme-argon/docs/patch-index.md)、
-[`luci-theme-argon/docs/patch-port-v3.2.1.md`](luci-theme-argon/docs/patch-port-v3.2.1.md)。
-
-## 升级上游基线
-
-流程见 [`docs/UPGRADE.md`](docs/UPGRADE.md)。原则只有一条：只重放带 `patch: … by sun.wang` 标记的改动，
-上游已经实现的就删掉标记，不在 fork 里堆叠重复实现。
-
-## 开发与测试
-
-```
+```bash
 cd luci-theme-argon
 sh tools/build-theme-assets.sh                              # 重新编译 LESS
 node --test tests/                                          # Node 用例
 UCODE_BIN=/path/to/ucode sh .github/scripts/check_theme.sh  # 与 CI 一致的完整检查
 ```
 
-构建包：在 SDK 或固件树里 `make package/luci-theme-argon/compile V=s`。
-上游的开发文档（构建、发布、更新源）见
-[`luci-theme-argon/docs/DEVELOPMENT.md`](luci-theme-argon/docs/DEVELOPMENT.md)、
-[`DEVELOPMENT_ZH.md`](luci-theme-argon/docs/DEVELOPMENT_ZH.md)。
+改了外观的提交需要在浅色与深色下各看一遍主要页面，确认没有新出现的白色块。
 
-## 文档索引
+## 许可与致谢
 
-仓库级：
+- 许可为 Apache License 2.0，与上游一致，[`LICENSE`](LICENSE) 与上游逐字节相同。
+- 上游项目：[jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon)，版权归原作者所有，上游的版权声明与许可条款完整保留。
+- 本仓库的二次开发改动由 sunowsir 完成，同样以 Apache License 2.0 授权，说明见 [`NOTICE`](NOTICE)。
 
-- [`README.md`](README.md)：本文件
-- [`NOTICE`](NOTICE)：上游署名与修改说明
-- [`CHANGELOG.md`](CHANGELOG.md)：相对上游基线的变更记录
-- [`CONTRIBUTING.md`](CONTRIBUTING.md)：范围、patch 标记、提交前自检
-- [`docs/UPGRADE.md`](docs/UPGRADE.md)：升级上游基线
+## 已知问题
 
-包内：
-
-- [`luci-theme-argon/README.md`](luci-theme-argon/README.md)、[`README_ZH.md`](luci-theme-argon/README_ZH.md)：上游主题说明
-- [`luci-theme-argon/docs/FORK.md`](luci-theme-argon/docs/FORK.md)：二次开发说明
-- [`luci-theme-argon/docs/patch-index.md`](luci-theme-argon/docs/patch-index.md)：patch 标记索引
-- [`luci-theme-argon/docs/patch-port-v3.2.1.md`](luci-theme-argon/docs/patch-port-v3.2.1.md)：基线移植映射
-
-## 许可与署名
-
-- 许可：Apache License 2.0，与上游一致；[`LICENSE`](LICENSE) 与上游逐字节相同。
-- 上游的版权声明与许可条款全部保留；本仓库的修改由 sunowsir 完成，详见 [`NOTICE`](NOTICE)。
-- 对上游文件的每一处改动都带 `patch: … by sun.wang` 标记，再次升级时可以逐条核对。
-
-## 已知问题与范围边界
-
-- 只改主题包，不改 OpenWrt / LuCI 代码；确实需要时在 OpenWrt 侧单独打 patch，不进本仓库。
-- 「状态 → 概览」视图加载失败来自 LuCI 核心 `protocol/wwan.js` 404，上游同样存在，本仓库不处理。
-- 主题 README 里仍提到 Wallhaven，属上游文档未改。
-- 内容面板圆角为 12px（参考实机为 0）；面板已透明，没有可见影响。
+- 「状态 → 概览」在部分环境下加载失败，原因是 LuCI 核心的 `protocol/wwan.js` 404，上游同样存在，本仓库不处理。
+- 上游的主题文档仍提到 Wallhaven，本仓库未改动上游文档。
+- 主题内容面板圆角为 12px，参考实机为 0；面板已透明，看不出差别。

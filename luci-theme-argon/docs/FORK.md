@@ -21,22 +21,21 @@
    - `reso_x` / `reso_y`：图片分辨率，默认 2560x1440
    - Pexels / Unsplash 密钥沿用 `use_api_key`；上游升级会把它迁移为 `legacy_wallpaper_api_key`，脚本兼容读取
 6. **浮动层例外**：OpenClash 的新手引导气泡、配置编辑器面板、下拉列表等浮层保持不透明底色，
-   页面本身的半透明观感不变（详见 [`docs/patch-index.md`](docs/patch-index.md)）。
+   页面本身的半透明观感不变（详见 [`docs/patch-index.md`](patch-index.md)）。
 
 ## 截图
 
+本 fork 的实际界面（实机截图）：
+
 | | |
 | --- | --- |
-| ![](../Screenshots/screenshot.png) | ![](../Screenshots/screenshot1.png) |
-| ![](../Screenshots/screenshot2.png) | ![](../Screenshots/screenshot3.png) |
-| ![](../Screenshots/screenshot4.png) | |
+| ![网络管理页 浅色](../../docs/screenshots/network-light.png) | ![网络管理页 深色](../../docs/screenshots/network-dark.png) |
+| ![OpenClash 页面](../../docs/screenshots/openclash-light.png) | ![新手引导](../../docs/screenshots/guide-light.png) |
+
+上游原始截图见 [`../Screenshots/`](../Screenshots/)。
 
 ## 仓库级文档
 
-仓库根目录另有：
-
-- `README.md`：feed 用法、仓库结构、与上游的差异摘要
-- `NOTICE`：上游署名与修改说明
-- `CHANGELOG.md`：相对上游基线的变更记录
-- `CONTRIBUTING.md`：范围、patch 标记、提交前自检
-- `docs/UPGRADE.md`：升级上游基线的流程
+仓库根目录的 `README.md` 有一份完整的文档索引；与二次开发直接相关的两份是
+[`../../CHANGELOG.md`](../../CHANGELOG.md)（相对上游的变更记录）和
+[`../../docs/UPGRADE.md`](../../docs/UPGRADE.md)（升级上游基线的流程）。
