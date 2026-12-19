@@ -80,11 +80,16 @@ test('application and login pair white accents with readable fills across defaul
 	try {
 		const css = fs.readFileSync(path.join(__dirname, '../htdocs/luci-static/argon/css/base.css'), 'utf8');
 		assert.match(css, /--text-on-accent: #fff;/);
-		assert.match(css, /--header-color: var\(--text-on-accent\);/);
 		/* patch: modify by sun.wang begin */
-		// The patched theme keeps the header transparent in light mode.
-		assert.match(css, /--header-bg: var\(--header-bg-primary-bg\);/);
-		assert.match(css, /--header-bg-primary-bg: rgba\(255, 255, 255, 0\);/);
+		// The patched theme drops the header fill so the wallpaper reaches the
+		// top of the page, and the label follows the pane ink instead of the
+		// accent ink.
+		assert.match(css, /--header-color: var\(--text-strong\);/);
+		assert.match(css, /--header-bg: transparent;/);
+		assert.match(css, /--header-bg-primary-bg: transparent;/);
+		// No appearance re-declares the header fill, so the dark pane keeps
+		// the same transparent header.
+		assert.doesNotMatch(css, /--header-bg: var\(--header-bg-primary-bg\)/);
 		/* patch: modify by sun.wang end */
 		assert.match(css, /--menu-highlight-text: var\(--text-on-accent\);/);
 		assert.match(css, /--primary-button-text: var\(--text-on-accent\);/);

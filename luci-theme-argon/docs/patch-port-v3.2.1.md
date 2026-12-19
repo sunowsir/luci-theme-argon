@@ -41,7 +41,7 @@
 | --- | --- | --- |
 | `--background-color` → `rgba(244,245,247,var(--blur-opacity))` | 调色板 `background-color` | 一致 |
 | `--menu-bg-color` → 同上 | 旧变量别名块 | 一致 |
-| 新增 `--header-bg-primary-bg: rgba(255,255,255,0)`，头部用它 | 新增同名变量 + `header-bg: var(--header-bg-primary-bg), @neutral-900` | 浅色透明 / 深色 `#1e1e1e`，与设备一致 |
+| 新增 `--header-bg-primary-bg`，头部用它 | 同名变量 + `header-bg: transparent, transparent` | 浅色深色都透明（头部去底色），文字色改用 `--text-strong` |
 | （新增）控件文字 `black` | 新增调色板角色 `patch-control-text: #000, @neutral-350` | 浅色纯黑，与设备一致；深色取 `#ccc`，与设备 `dark.css` 一致 |
 | 删除 `.ifacebox` / `.ifacebox-head` 底色 | `iface-body-bg` / `iface-head-bg` → `transparent` | 一致 |
 

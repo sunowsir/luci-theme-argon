@@ -35,9 +35,9 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 
 | 文件 | 动作 | 改动内容 |
 | --- | --- | --- |
-| `less/theme.less` | modify ×9 / add ×3 / delete ×1 | 页面底色与菜单底色改为半透明薄纱，浅色用 `rgba(244,245,247,α)`、深色用 `rgba(30,30,30,α)`；头部浅色透明（新增 `--header-bg-primary-bg`）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg`、`patch-accent-ink` 令牌（薄纱两种模式各一套，深色跟随上游壁纸配色 surface / raised；强调色墨值在浅色下加深、深色下提亮）；头部恢复上游主色底（白字需要底色）；接口卡标题恢复表面；警示标题加浅琥珀底；侧栏文字 `menu-color` 由 `#5f6368` 加深到 `#3c4043`（半透明侧栏压壁纸时原色只有 2:1，改用加深的字色而不是文字阴影来提清晰度）；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
+| `less/theme.less` | modify ×9 / add ×1 / delete ×1 | 页面底色与菜单底色改为半透明薄纱，浅色用 `rgba(244,245,247,α)`、深色用 `rgba(30,30,30,α)`；头部彻底去底色（`header-bg` 浅色深色都为透明，`--header-bg-primary-bg` 保留为透明，名字属配置 API 不动）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg`、`patch-accent-ink` 令牌（薄纱两种模式各一套，深色跟随上游壁纸配色 surface / raised；强调色墨值在浅色下加深、深色下提亮）；头部文字色由 `var(--text-on-accent)` 改为 `var(--text-strong)`（白字压浅壁纸读不清）；接口卡标题恢复表面；警示标题加浅琥珀底；侧栏文字 `menu-color` 由 `#5f6368` 加深到 `#3c4043`（半透明侧栏压壁纸时原色只有 2:1，改用加深的字色而不是文字阴影来提清晰度）；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
 | `less/layout.less` | modify ×2 / add ×1 / delete | `.main-left` 用 `--menu-bg-color`、`.main-right` 用 `--patch-pane-bg`，并加 `backdrop-filter`；`#view > .spinning` 加载浮层去底色；侧栏当前项恢复主色胶囊（`background-color: var(--accent-fill) !important`）——通用控件规则会清掉按钮底色，Argon 本来的主色块被冲掉后只剩白字压在壁纸上 |
-| `less/components/background.less` | modify ×4 / add ×2 | 去掉可读性下限；玻璃层改为「侧边栏 + 右栏用薄纱并模糊、内容面板与 `#maincontent` 透明不模糊」（与设备一致）；玻璃层收进 `.argon-admin-glass()`，浅色与深色两套选择器都挂上，暗色同样透出壁纸；暗色下把壁纸本身压暗（`brightness(0.45)`），否则亮壁纸配半透明面板会把浅色文字压没 |
+| `less/components/background.less` | modify ×4 / add ×2 | 去掉可读性下限；玻璃层改为「侧边栏 + 右栏用薄纱并模糊、内容面板与 `#maincontent` 透明不模糊」（与设备一致）；玻璃层收进 `.argon-admin-glass()`，浅色与深色两套选择器都挂上，暗色同样透出壁纸；暗色下把壁纸本身压暗（`brightness(0.45)`），否则亮壁纸配半透明面板会把浅色文字压没；`.main-right > header` 的注释同步（头部改为透明底，不再自称不透明） |
 | `less/components/foundation.less` | modify / add | 控件文字色；控件底色 `transparent !important` |
 | `less/components/sections.less` | delete ×2 / add | 卡片（含 `.native-page-card()`）去底色；`.cbi-section p` 加圆角 |
 | `less/components/tables.less` | delete ×4 | 表头、标题行、`.cbi-section-table-row`、斑马纹去底色 |
@@ -69,7 +69,7 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 | `less/pages/passwall.less` | delete | `.lv-dropdown-display` 下拉显示框去底色 |
 | `tests/wallpaper-rpc.test.js` | modify | 按新脚本重写的用例 |
 | `tests/theme-behavior.test.js` | modify | 取图失败时继续提供已缓存图片 |
-| `tests/template-composition.test.js` | modify | 头部底色断言改为 patch 后的取值 |
+| `tests/template-composition.test.js` | modify | 头部底色与文字色断言改为 patch 后的取值（`--header-bg` / `--header-bg-primary-bg` 为透明，`--header-color` 跟随 `--text-strong`），并断言深浅两种外观都不再声明头部底色 |
 | `README.md`、`README_ZH.md` | add | 文件顶部加入二次开发声明，指向 `docs/FORK.md`、`docs/patch-index.md` 与仓库根 `README.md` |
 
 ## 三、下次升级的做法

@@ -23,9 +23,9 @@
 :root {
   color-scheme: light;
   --light-primary: #5e72e4;
-  /* patch: add by sun.wang begin */
-  --header-bg-primary-bg: var(--primary);
-  /* patch: add by sun.wang end */
+  /* patch: modify by sun.wang begin */
+  --header-bg-primary-bg: transparent;
+  /* patch: modify by sun.wang end */
   --light-accent-fill: #596cd9;
   --dark-primary: #5a6cc5;
   --dark-accent-fill: var(--dark-primary);
@@ -97,8 +97,8 @@
   --separator-color: #f4f5f7;
   --table-border: thin solid var(--border-subtle);
   --overlay-focus: #172b4d;
-  --header-color: var(--text-on-accent);
-  --header-bg: var(--header-bg-primary-bg);
+  --header-color: var(--text-strong);
+  --header-bg: transparent;
   --menu-color: #3c4043;
   --menu-highlight-text: var(--text-on-accent);
   --main-menu-color: #202124;
@@ -267,7 +267,6 @@
   --separator-color: #1e1e1e;
   --table-border: 0;
   --overlay-focus: #adb5bd;
-  --header-bg: #1e1e1e;
   --menu-color: #ccc;
   --main-menu-color: #ccc;
   --sidebar-brand-color: #ccc;
@@ -411,7 +410,6 @@
     --separator-color: #1e1e1e;
     --table-border: 0;
     --overlay-focus: #adb5bd;
-    --header-bg: #1e1e1e;
     --menu-color: #ccc;
     --main-menu-color: #ccc;
     --sidebar-brand-color: #ccc;
