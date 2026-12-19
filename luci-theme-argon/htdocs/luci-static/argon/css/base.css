@@ -24,7 +24,7 @@
   color-scheme: light;
   --light-primary: #5e72e4;
   /* patch: add by sun.wang begin */
-  --header-bg-primary-bg: rgba(255, 255, 255, 0);
+  --header-bg-primary-bg: var(--primary);
   /* patch: add by sun.wang end */
   --light-accent-fill: #596cd9;
   --dark-primary: #5a6cc5;
@@ -102,7 +102,7 @@
   --menu-color: #3c4043;
   --menu-highlight-text: var(--text-on-accent);
   --main-menu-color: #202124;
-  --sidebar-brand-color: var(--primary);
+  --sidebar-brand-color: var(--patch-accent-ink);
   --invalid-bg: #fce6e6;
   --command-bg: #eee;
   --input-bg: #fff;
@@ -128,7 +128,7 @@
   --chart-series-5: #ffaa00;
   --chart-area-opacity: 0.4;
   --iface-bg: #f9f9f9;
-  --iface-head-bg: transparent;
+  --iface-head-bg: #f9f9f9;
   --iface-head-text: var(--text-strong);
   --iface-body-bg: transparent;
   --iface-border: 0;
@@ -161,7 +161,7 @@
   --notice-bg: var(--info);
   --warning-bg: var(--warning);
   --error-bg: #fb6340;
-  --warning-heading-bg: transparent;
+  --warning-heading-bg: rgba(233, 196, 106, 0.38);
   --warning-heading-color: #8c6900;
   --feedback-heading-bg: var(--warning-heading-bg);
   --feedback-heading-text: var(--warning-heading-color);
@@ -189,6 +189,8 @@
   --plugin-neutral: #8898aa;
   --plugin-scrollbar: #f6f9fc;
   --patch-control-text: #000;
+  --patch-accent-ink: #2f3d8f;
+  --patch-neutral-ink: #32325d;
   --patch-veil: rgba(244, 245, 247, var(--blur-opacity));
   --menu-bg-color: rgba(244, 245, 247, var(--blur-opacity));
   --patch-pane-bg: rgba(244, 245, 247, var(--blur-opacity));
@@ -244,7 +246,7 @@
   --data-token-text: var(--link-color);
   --log-text: #ccc;
   --overlay-text: #adb5bd;
-  --background-color: #1e1e1e;
+  --background-color: rgba(30, 30, 30, var(--blur-opacity));
   --main-bg: var(--background-color);
   --surface-color: #252526;
   --surface-raised: #333;
@@ -291,6 +293,7 @@
   --chart-series-5: #f6c177;
   --chart-area-opacity: 0.18;
   --iface-bg: transparent;
+  --iface-head-bg: #333;
   --iface-head-text: #fff;
   --iface-border: 1px solid var(--separator-color);
   --badge-bg: #333;
@@ -345,8 +348,11 @@
   --plugin-neutral: #5b5b5b;
   --plugin-scrollbar: #5b5b5b;
   --patch-control-text: #ccc;
-  --menu-bg-color: var(--surface-raised);
-  --patch-pane-bg: var(--main-bg);
+  --patch-accent-ink: #9db0ff;
+  --patch-neutral-ink: var(--text-on-accent);
+  --patch-veil: rgba(37, 37, 38, var(--blur-opacity));
+  --menu-bg-color: rgba(51, 51, 51, var(--blur-opacity));
+  --patch-pane-bg: rgba(37, 37, 38, var(--blur-opacity));
   --command-shadow: inset 0 1px 0 rgba(0, 0, 0, .2), 0 1px 2px rgba(255, 255, 255, .05);
   --section-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.35);
   --sidebar-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.15);
@@ -384,7 +390,7 @@
     --data-token-text: var(--link-color);
     --log-text: #ccc;
     --overlay-text: #adb5bd;
-    --background-color: #1e1e1e;
+    --background-color: rgba(30, 30, 30, var(--blur-opacity));
     --main-bg: var(--background-color);
     --surface-color: #252526;
     --surface-raised: #333;
@@ -431,6 +437,7 @@
     --chart-series-5: #f6c177;
     --chart-area-opacity: 0.18;
     --iface-bg: transparent;
+    --iface-head-bg: #333;
     --iface-head-text: #fff;
     --iface-border: 1px solid var(--separator-color);
     --badge-bg: #333;
@@ -485,8 +492,11 @@
     --plugin-neutral: #5b5b5b;
     --plugin-scrollbar: #5b5b5b;
     --patch-control-text: #ccc;
-    --menu-bg-color: var(--surface-raised);
-    --patch-pane-bg: var(--main-bg);
+    --patch-accent-ink: #9db0ff;
+    --patch-neutral-ink: var(--text-on-accent);
+    --patch-veil: rgba(37, 37, 38, var(--blur-opacity));
+    --menu-bg-color: rgba(51, 51, 51, var(--blur-opacity));
+    --patch-pane-bg: rgba(37, 37, 38, var(--blur-opacity));
     --command-shadow: inset 0 1px 0 rgba(0, 0, 0, .2), 0 1px 2px rgba(255, 255, 255, .05);
     --section-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.35);
     --sidebar-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.15);
@@ -1124,6 +1134,27 @@ input,
   background-color: transparent !important;
   /* patch: add by sun.wang end */
 }
+/* patch: add by sun.wang begin */
+.cbi-button:not([class*="cbi-button-"]) {
+  background-color: var(--surface-raised) !important;
+  color: var(--text-strong) !important;
+}
+.cbi-button-neutral {
+  color: var(--patch-neutral-ink) !important;
+}
+.label {
+  color: var(--text-strong) !important;
+}
+.luci-link {
+  color: var(--patch-accent-ink) !important;
+}
+.cbi-page h4 {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-small);
+  background: var(--warning-heading-bg);
+}
+/* patch: add by sun.wang end */
 select {
   background-color: var(--select-bg);
   padding-inline-end: 2.5rem;
@@ -1326,6 +1357,104 @@ select[multiple] {
   }
 }
 /* patch: modify by sun.wang end */
+/* patch: add by sun.wang begin */
+:root[data-argon-mode="dark"] .argon-background-media img,
+:root[data-argon-mode="dark"] .argon-background-media video {
+  filter: brightness(0.45) saturate(0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-argon-mode="normal"] .argon-background-media img,
+  :root[data-argon-mode="normal"] .argon-background-media video {
+    filter: brightness(0.45) saturate(0.85);
+  }
+}
+/* patch: add by sun.wang end */
+/* patch: add by sun.wang begin */
+:root[data-argon-mode="dark"] body.argon-wallpaper {
+  /* patch: modify by sun.wang begin */
+  --wallpaper-surface-alpha: var(--blur-opacity);
+  /* patch: modify by sun.wang end */
+  /* patch: modify by sun.wang begin */
+  /* patch: modify by sun.wang end */
+  /* patch: modify by sun.wang begin */
+  /* patch: modify by sun.wang end */
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .argon-background-controls {
+  inset-block-start: auto;
+  inset-block-end: var(--field-gap);
+  z-index: 800;
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-right {
+  background-color: transparent;
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-right > header {
+  background-color: var(--header-bg);
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-left {
+  background-color: var(--menu-bg-color);
+  -webkit-backdrop-filter: blur(var(--blur-radius));
+  backdrop-filter: blur(var(--blur-radius));
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-right {
+  background-color: var(--patch-pane-bg);
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-right > #maincontent > .container {
+  background-color: transparent;
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper .main-right > #maincontent > .container {
+  border-radius: var(--radius-card);
+}
+:root[data-argon-mode="dark"] body.argon-wallpaper #maincontent {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-argon-mode="normal"] body.argon-wallpaper {
+    /* patch: modify by sun.wang begin */
+    --wallpaper-surface-alpha: var(--blur-opacity);
+    /* patch: modify by sun.wang end */
+    /* patch: modify by sun.wang begin */
+    /* patch: modify by sun.wang end */
+    /* patch: modify by sun.wang begin */
+    /* patch: modify by sun.wang end */
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .argon-background-controls {
+    inset-block-start: auto;
+    inset-block-end: var(--field-gap);
+    z-index: 800;
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-right {
+    background-color: transparent;
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-right > header {
+    background-color: var(--header-bg);
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-left {
+    background-color: var(--menu-bg-color);
+    -webkit-backdrop-filter: blur(var(--blur-radius));
+    backdrop-filter: blur(var(--blur-radius));
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-right {
+    background-color: var(--patch-pane-bg);
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-right > #maincontent > .container {
+    background-color: transparent;
+    border-radius: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper .main-right > #maincontent > .container {
+    border-radius: var(--radius-card);
+  }
+  :root[data-argon-mode="normal"] body.argon-wallpaper #maincontent {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* patch: add by sun.wang end */
 .login-page {
   display: flex;
   flex-direction: column;

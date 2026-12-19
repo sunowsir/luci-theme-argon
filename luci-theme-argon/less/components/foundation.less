@@ -24,6 +24,40 @@ input,
   /* patch: add by sun.wang end */
 }
 
+/* patch: add by sun.wang begin */
+// LuCI's own buttons carry a label and a fill of their own. The generic
+// control rule above clears the fill, which leaves the label on the wallpaper.
+.cbi-button:not([class*="cbi-button-"]) {
+    background-color: var(--surface-raised) !important;
+    color: var(--text-strong) !important;
+}
+
+// The neutral button keeps the theme's own fill; only the label follows it.
+.cbi-button-neutral {
+    color: var(--patch-neutral-ink) !important;
+}
+
+// The badge is a light chip with a label on it; the label needs ink, not white.
+.label {
+    color: var(--text-strong) !important;
+}
+
+// The footer links and the version string use the accent blue, which is too
+// pale on the wallpaper.
+.luci-link {
+    color: var(--patch-accent-ink) !important;
+}
+
+// The notice heading keeps its tint, but a tint alone disappears over the
+// wallpaper. The chip gives it a floor.
+.cbi-page h4 {
+    display: inline-block;
+    padding: .1rem .5rem;
+    border-radius: var(--radius-small);
+    background: var(--warning-heading-bg);
+}
+/* patch: add by sun.wang end */
+
 select {
   background-color: var(--select-bg);
   padding-inline-end: 2.5rem;

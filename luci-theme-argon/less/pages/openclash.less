@@ -303,6 +303,25 @@
         transform: none !important;
     }
 
+    // The accent blue is a mid tone; the ink variant keeps the note readable
+    // on the wallpaper in both modes.
+    .oc .oc-txt-good {
+        color: var(--patch-accent-ink) !important;
+    }
+
+    // The log console uses a dark terminal palette. On the wallpaper the
+    // level tags and timestamps disappear, so the console keeps its surface.
+    .oc .cm-editor {
+        background: #1e2226 !important;
+    }
+
+    // The mode chips are white labels. An unchecked chip needs a surface of
+    // its own, otherwise the label sits on the wallpaper.
+    .oc .cbi-button-option {
+        background: var(--surface-raised) !important;
+        color: var(--text-strong) !important;
+    }
+
     // Legacy help text is primary emphasis; success and error remain semantic.
     b.oc-txt-good,
     b[style*="color:green"],

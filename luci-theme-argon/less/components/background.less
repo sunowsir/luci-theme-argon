@@ -101,8 +101,7 @@
  * The reference device only glazes the admin page in light mode: its
  * dark mode keeps the panes opaque. The mixin keeps both light
  * selectors in one place.
- */
-.argon-admin-glass() {
+ */.argon-admin-glass() {
         // The admin glass follows the login panel opacity, which the user may set
         // to zero. Text over the wallpaper keeps its appearance-specific palette,
         // so the surfaces need a per-appearance floor (--wallpaper-alpha-floor)
@@ -186,3 +185,34 @@
     }
 }
 /* patch: modify by sun.wang end */
+
+/* patch: add by sun.wang begin */
+// A bright picture under a translucent pane leaves the light text of the
+// dark mode unreadable. The picture itself gets dimmed instead of the pane,
+// so the wallpaper stays visible and the text keeps its contrast.
+:root[data-argon-mode="dark"] .argon-background-media img,
+:root[data-argon-mode="dark"] .argon-background-media video {
+    filter: brightness(0.45) saturate(0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-argon-mode="normal"] .argon-background-media img,
+    :root[data-argon-mode="normal"] .argon-background-media video {
+        filter: brightness(0.45) saturate(0.85);
+    }
+}
+/* patch: add by sun.wang end */
+
+/* patch: add by sun.wang begin */
+// The fork glazes the admin page in dark mode as well, so the wallpaper
+// shows through the same veil in both modes.
+:root[data-argon-mode="dark"] body.argon-wallpaper {
+    .argon-admin-glass();
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-argon-mode="normal"] body.argon-wallpaper {
+        .argon-admin-glass();
+    }
+}
+/* patch: add by sun.wang end */

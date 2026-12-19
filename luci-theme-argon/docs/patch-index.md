@@ -35,9 +35,9 @@ grep -rn 'patch: .* by sun\.wang' less root ucode htdocs/luci-static/resources t
 
 | 文件 | 动作 | 改动内容 |
 | --- | --- | --- |
-| `less/theme.less` | modify ×6 / add ×2 / delete ×1 | 页面底色与菜单底色改为半透明薄纱（深色保持不透明 `#1e1e1e`）；头部浅色透明（新增 `--header-bg-primary-bg`）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg` 令牌；侧栏文字 `menu-color` 由 `#5f6368` 加深到 `#3c4043`（半透明侧栏压壁纸时原色只有 2:1，改用加深的字色而不是文字阴影来提清晰度）；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
+| `less/theme.less` | modify ×9 / add ×3 / delete ×1 | 页面底色与菜单底色改为半透明薄纱，浅色用 `rgba(244,245,247,α)`、深色用 `rgba(30,30,30,α)`；头部浅色透明（新增 `--header-bg-primary-bg`）；新增 `patch-control-text`、`patch-veil`、`patch-pane-bg`、`patch-accent-ink` 令牌（薄纱两种模式各一套，深色跟随上游壁纸配色 surface / raised；强调色墨值在浅色下加深、深色下提亮）；头部恢复上游主色底（白字需要底色）；接口卡标题恢复表面；警示标题加浅琥珀底；侧栏文字 `menu-color` 由 `#5f6368` 加深到 `#3c4043`（半透明侧栏压壁纸时原色只有 2:1，改用加深的字色而不是文字阴影来提清晰度）；`text-strong` 深色改 `#ccc`；删除旧的 `--menu-bg-color` 覆盖 |
 | `less/layout.less` | modify ×2 / add ×1 / delete | `.main-left` 用 `--menu-bg-color`、`.main-right` 用 `--patch-pane-bg`，并加 `backdrop-filter`；`#view > .spinning` 加载浮层去底色；侧栏当前项恢复主色胶囊（`background-color: var(--accent-fill) !important`）——通用控件规则会清掉按钮底色，Argon 本来的主色块被冲掉后只剩白字压在壁纸上 |
-| `less/components/background.less` | modify ×4 | 去掉可读性下限；玻璃层改为「侧边栏 + 右栏用薄纱并模糊、内容面板与 `#maincontent` 透明不模糊」（与设备一致）；玻璃层收进 `.argon-admin-glass()`，仅浅色模式生效 |
+| `less/components/background.less` | modify ×4 / add ×2 | 去掉可读性下限；玻璃层改为「侧边栏 + 右栏用薄纱并模糊、内容面板与 `#maincontent` 透明不模糊」（与设备一致）；玻璃层收进 `.argon-admin-glass()`，浅色与深色两套选择器都挂上，暗色同样透出壁纸；暗色下把壁纸本身压暗（`brightness(0.45)`），否则亮壁纸配半透明面板会把浅色文字压没 |
 | `less/components/foundation.less` | modify / add | 控件文字色；控件底色 `transparent !important` |
 | `less/components/sections.less` | delete ×2 / add | 卡片（含 `.native-page-card()`）去底色；`.cbi-section p` 加圆角 |
 | `less/components/tables.less` | delete ×4 | 表头、标题行、`.cbi-section-table-row`、斑马纹去底色 |

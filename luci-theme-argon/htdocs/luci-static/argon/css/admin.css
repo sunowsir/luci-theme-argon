@@ -6257,6 +6257,16 @@ pre.command-output {
 [data-page^="admin-services-openclash"] .oc .config-upload-btn-large:hover {
   transform: none !important;
 }
+[data-page^="admin-services-openclash"] .oc .oc-txt-good {
+  color: var(--patch-accent-ink) !important;
+}
+[data-page^="admin-services-openclash"] .oc .cm-editor {
+  background: #1e2226 !important;
+}
+[data-page^="admin-services-openclash"] .oc .cbi-button-option {
+  background: var(--surface-raised) !important;
+  color: var(--text-strong) !important;
+}
 [data-page^="admin-services-openclash"] b.oc-txt-good,
 [data-page^="admin-services-openclash"] b[style*="color:green"],
 [data-page^="admin-services-openclash"] b[style*="color: green"],
