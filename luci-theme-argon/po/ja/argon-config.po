@@ -26,6 +26,10 @@ msgstr "16 進数のカラーコード（既定値：#483d8b）。"
 msgid "A HEX color (default: #5e72e4)."
 msgstr "16 進数のカラーコード（既定値：#5e72e4）。"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
+msgstr "オンラインソースの動画を背景に使います。画像よりかなり大きいため、別に扱っています。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "操作"
@@ -38,9 +42,21 @@ msgstr "管理ページのすりガラス効果"
 msgid "Admin page wallpaper"
 msgstr "管理ページの壁紙"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Advanced settings"
+msgstr "詳細設定"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another refresh is still running."
+msgstr "別の更新がまだ実行中です。"
+
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "別の更新が進行中です。後でもう一度お試しください。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another wallpaper"
+msgstr "別の壁紙"
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -54,9 +70,17 @@ msgstr "Argon 設定"
 msgid "Argon theme configuration"
 msgstr "Argon テーマ設定"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Ask the router for another wallpaper, or download the current one again."
+msgstr "ルーターに別の壁紙を要求するか、現在の壁紙をもう一度ダウンロードします。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "自動"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "自動インストールを利用できません。パッケージをダウンロードして手動で更新してください。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:208
 msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
@@ -70,6 +94,10 @@ msgstr "背景ファイル一覧"
 msgid "Bing"
 msgstr "Bing"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Browser fetches it"
+msgstr "ブラウザーが取得"
+
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Browser icon"
 msgstr "ブラウザーアイコン"
@@ -77,6 +105,10 @@ msgstr "ブラウザーアイコン"
 #: htdocs/luci-static/resources/view/argon-config.js:154
 msgid "Built-in"
 msgstr "内蔵"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Cancel"
+msgstr "キャンセル"
 
 #: htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Centered card"
@@ -86,9 +118,25 @@ msgstr "中央カード"
 msgid "Changes apply immediately. Reload open pages to update their icons."
 msgstr "変更はすぐに適用されます。開いているページを再読み込みしてアイコンを更新してください。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Check for updates"
+msgstr "更新を確認"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Checking for updates..."
+msgstr "更新を確認しています..."
+
 #: htdocs/luci-static/resources/view/argon-config.js:121
 msgid "Classic sidebar"
 msgstr "クラシックサイドバー"
+
+#: ucode/template/themes/argon/header.ut:46
+msgid "Close"
+msgstr "閉じる"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Current version"
+msgstr "現在のバージョン"
 
 #: htdocs/luci-static/resources/view/argon-config.js:210
 #: htdocs/luci-static/resources/view/argon-config.js:229
@@ -120,6 +168,38 @@ msgstr "削除"
 #: htdocs/luci-static/resources/argon-sshkeys.js:34
 msgid "Delete key"
 msgstr "鍵を削除"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Delivery: %s"
+msgstr "配信方式: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Detailed"
+msgstr "詳細"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download again"
+msgstr "再ダウンロード"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "ダウンロードに失敗しました。ルーターから GitHub への接続を確認して再試行してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download package"
+msgstr "パッケージをダウンロード"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download timeout"
+msgstr "ダウンロードのタイムアウト"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Downloading the update..."
+msgstr "更新をダウンロード中..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Errors only"
+msgstr "エラーのみ"
 
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "Expecting: %s"
@@ -158,6 +238,10 @@ msgstr "ライトモードに合わせる"
 msgid "Follow system"
 msgstr "システム設定に従う"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Follow the storage"
+msgstr "ストレージに合わせる"
+
 #: ucode/template/themes/argon/header.ut:70
 msgid "Go to password configuration..."
 msgstr "パスワード設定へ移動..."
@@ -173,6 +257,26 @@ msgstr "luci-theme-argon に UCI へのアクセスを許可"
 #: htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
 msgstr "Argon テーマのログインページのぼかしと透明度を設定し、背景画像や動画を管理できます。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Hide advanced settings"
+msgstr "詳細設定を隠す"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "How much the wallpaper service reports to the system log."
+msgstr "壁紙サービスがシステムログに出力する詳細さです。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation failed. See the installation log for details."
+msgstr "インストールに失敗しました。詳細はインストールログを確認してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation log"
+msgstr "インストールログ"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installing the update. Please wait..."
+msgstr "更新をインストール中です。お待ちください..."
 
 #: htdocs/luci-static/resources/argon/branding.js:60
 msgid "Invalid PNG image or dimensions."
@@ -191,6 +295,18 @@ msgstr "JavaScript が必要です!"
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "値が大きいほどぼかしが強くなります（推奨：鮮明にする場合は 1、ぼかす場合は 10）。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Last checked: %s"
+msgstr "前回の確認：%s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Last refresh: %s"
+msgstr "前回の更新: %s"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Latest stable version"
+msgstr "最新の安定版"
+
 #: htdocs/luci-static/resources/argon-appearance.js:43
 #: htdocs/luci-static/resources/view/argon-config.js:169
 msgid "Light mode"
@@ -199,6 +315,10 @@ msgstr "ライトモード"
 #: ucode/template/themes/argon/login_form.ut:55
 msgid "Log in"
 msgstr "ログイン"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Log level"
+msgstr "ログレベル"
 
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Login logo"
@@ -224,6 +344,15 @@ msgstr "更新日時"
 msgid "Mute background video"
 msgstr "背景動画をミュート"
 
+#: ucode/template/themes/argon/header.ut:43
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Next automatic refresh in %d seconds"
+msgstr "次回の自動更新まで %d 秒"
+
 #: htdocs/luci-static/resources/view/argon-config.js:340
 msgid "No files found."
 msgstr "ファイルが見つかりません。"
@@ -232,14 +361,95 @@ msgstr "ファイルが見つかりません。"
 msgid "No password set!"
 msgstr "パスワードが設定されていません！"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "No release notes were published."
+msgstr "このバージョンのリリースノートはありません。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "None"
+msgstr "なし"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Normal"
+msgstr "標準"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not checked yet."
+msgstr "まだ確認していません。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not enough free space to install the update."
+msgstr "更新のインストールに必要な空き容量が不足しています。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Online video"
+msgstr "オンライン動画"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Pexels を使う場合は必要（画像または動画）。1つの鍵で両方が使えます。"
+
+
+
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "オンラインのソースの動画を、画像に代わって背景として使用します。"
+
+
+
+msgid "Video refreshed: %s"
+msgstr "動画を更新: %s"
+
+
+
+msgid "Video: %s"
+msgstr "動画: %s"
+
+
+
+msgid "Download video again"
+msgstr "動画を再ダウンロード"
+
+
+
+msgid "Another video"
+msgstr "別の動画"
+
+msgid "Video"
+msgstr "動画"
+
+msgid "Refreshed: %s"
+msgstr "更新: %s"
+
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "まだ動画が保存されていません。ダウンロードするには設定を保存してください。"
+
+msgid "Background type"
+msgstr "背景の種類"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "ログイン画面のパネルの背後に表示するもの：何もない、画像、動画。"
+
+
+
+
+
+
+
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
 msgstr "PNG 画像、各辺 16–1024 ピクセル、最大 1 MiB。ブラウザーアイコンは正方形にしてください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Package verification failed. Check for updates and try again."
+msgstr "パッケージの検証に失敗しました。更新を再確認して再試行してください。"
 
 #: ucode/template/themes/argon/login_form.ut:27
 #: ucode/template/themes/argon/login_form.ut:28
 msgid "Password"
 msgstr "パスワード"
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Pause background video"
+msgstr "背景動画を一時停止"
 
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:163
@@ -247,11 +457,27 @@ msgid "Pexels"
 msgstr "Pexels"
 # patch: modify by sun.wang end
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pexels API access key"
+msgstr "Pexels API アクセスキー"
+
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:164
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Play background video"
+msgstr "背景動画を再生"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Please wait %d seconds before asking again."
+msgstr "再度お試しになるまで %d 秒お待ちください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Preparing the update..."
+msgstr "更新を準備中..."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
 msgid "Primary color"
@@ -261,6 +487,10 @@ msgstr "メインカラー"
 msgid "Public key"
 msgstr "公開鍵"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Quiet"
+msgstr "静か"
+
 #: htdocs/luci-static/resources/argon-appearance.js:67
 msgid "Read-only"
 msgstr "読み取り専用"
@@ -268,6 +498,26 @@ msgstr "読み取り専用"
 #: htdocs/luci-static/resources/argon-overview.js:34
 msgid "Received bytes"
 msgstr "受信バイト数"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Refresh cooldown"
+msgstr "更新の間隔"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "リリース情報が変更されたか、有効期限が切れています。更新を再確認してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release notes"
+msgstr "リリースノート"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Reload page"
+msgstr "ページを再読み込み"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pexels wallpapers."
+msgstr "Pexels の壁紙を使う場合に必要です。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -277,6 +527,10 @@ msgstr "Unsplash の壁紙を使用する場合に必要です。"
 msgid "Restore default"
 msgstr "既定値に戻す"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Router stores it"
+msgstr "ルーターが保存"
+
 #: htdocs/luci-static/resources/view/argon-config.js:263
 msgid "Save current settings"
 msgstr "現在の設定を保存"
@@ -285,13 +539,81 @@ msgstr "現在の設定を保存"
 msgid "Save settings"
 msgstr "設定を保存"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Save the settings to use the new source."
+msgstr "設定を保存すると、新しいソースが使用されます。"
+
 #: htdocs/luci-static/resources/argon-appearance.js:137
 msgid "Saving theme mode…"
 msgstr "テーマモードを保存しています…"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds a wallpaper download may take."
+msgstr "壁紙のダウンロードに許される秒数です。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds between two manual wallpaper refreshes."
+msgstr "手動更新 2 回の間の秒数です。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Settings for the wallpaper service that rarely need changing."
+msgstr "ほとんど変更しない wallpaper サービスの設定です。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Show advanced settings"
+msgstr "詳細設定を表示"
+
 #: htdocs/luci-static/resources/view/argon-config.js:314
 msgid "Size"
 msgstr "サイズ"
+
+#: ucode/template/themes/argon/header.ut
+msgid "Skip to content"
+msgstr "コンテンツへスキップ"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Source: %s"
+msgstr "ソース: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The built-in wallpaper is in use."
+msgstr "内蔵の壁紙を使用しています。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The file is too large to upload."
+msgstr "ファイルが大きすぎてアップロードできません。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version has changed. Check for updates again."
+msgstr "インストール済みのバージョンが変わりました。更新を再確認してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version is newer than the latest stable release."
+msgstr "インストール済みのバージョンは、最新の安定版より新しいものです。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The refresh is taking longer than usual."
+msgstr "更新に通常より時間がかかっています。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "システムのパッケージマネージャーでテーマを更新します。現在の Argon 設定は保持されます。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "更新が中断されました。再試行する前にインストール済みのバージョンを確認してください。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper could not be refreshed."
+msgstr "壁紙を更新できませんでした。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper service did not answer."
+msgstr "壁紙サービスが応答しませんでした。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper was updated."
+msgstr "壁紙を更新しました。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -308,9 +630,17 @@ msgstr "テーマモード"
 msgid "Theme mode saved."
 msgstr "テーマモードを保存しました。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Theme updates"
+msgstr "テーマの更新"
+
 #: ucode/template/themes/argon/header.ut:68
 msgid "There is no password set on this router. Please configure a root password to protect the web interface."
 msgstr "このルーターにパスワードが設定されていません。Webインターフェースを保護するために、管理者パスワードを設定してください。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This source needs an API access key. Save it first."
+msgstr "このソースには API アクセスキーが必要です。先に保存してください。"
 
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
@@ -320,13 +650,29 @@ msgstr "ナビゲーションの表示を切り替え"
 msgid "Transmitted bytes"
 msgstr "送信バイト数"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Try again after %s."
+msgstr "%s 以降にもう一度お試しください。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:171
 msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
 msgstr "これを無効にすると、管理ページの壁紙も非表示になり、管理ページの既定の外観に戻ります。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "更新を確認できません。ルーターのネットワーク接続を確認して、もう一度お試しください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to compare this version. View the release for details."
+msgstr "このバージョンを比較できません。詳しくはリリースをご覧ください。"
+
 #: htdocs/luci-static/resources/argon/branding.js:110
 msgid "Unable to load custom branding. Reload this page or reinstall the theme."
 msgstr "カスタムアイコンを読み込めません。このページを再読み込みするか、テーマを再インストールしてください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "更新の進行状況を取得できません。再接続中..."
 
 #: htdocs/luci-static/resources/argon/branding.js:64
 msgid "Unable to save custom branding."
@@ -336,6 +682,14 @@ msgstr "カスタムアイコンを保存できません。"
 msgid "Unable to save theme mode. Please try again."
 msgstr "テーマモードを保存できません。もう一度お試しください。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "更新を開始できません。更新を再確認して再試行してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unknown version"
+msgstr "不明なバージョン"
+
 #: htdocs/luci-static/resources/view/argon-config.js:156
 msgid "Unsplash"
 msgstr "Unsplash"
@@ -343,6 +697,22 @@ msgstr "Unsplash"
 #: htdocs/luci-static/resources/view/argon-config.js:161
 msgid "Unsplash API access key"
 msgstr "Unsplash API アクセスキー"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update Argon to %s?"
+msgstr "Argon を %s に更新しますか？"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update available."
+msgstr "更新があります。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update installed. Reload the page to use the new version."
+msgstr "更新をインストールしました。ページを再読み込みして新しいバージョンを使用してください。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update now"
+msgstr "今すぐ更新"
 
 #: htdocs/luci-static/resources/argon/branding.js:97
 msgid "Upload PNG..."
@@ -373,11 +743,53 @@ msgstr "両モードで同じ不透明度とぼかしを使用するか、ダー
 msgid "Username"
 msgstr "ユーザー名"
 
-# patch: delete by sun.wang
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Verifying the package..."
+msgstr "パッケージを検証中..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video search"
+msgstr "動画検索"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "View release"
+msgstr "リリースを表示"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper delivery"
+msgstr "壁紙の配信方式"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper height"
+msgstr "壁紙の高さ"
 
 #: htdocs/luci-static/resources/view/argon-config.js:153
 msgid "Wallpaper source"
 msgstr "壁紙の取得元"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper width"
+msgstr "壁紙の幅"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Warnings and errors"
+msgstr "警告とエラー"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "What the online video should show."
+msgstr "オンライン動画に表示する内容��です。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source."
+msgstr "画像の取得元です。ルーターが保存して配信するか、ブラウザーがソースから直接取得します。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Working..."
+msgstr "処理中…"
 
 #: htdocs/luci-static/resources/view/argon-config.js:279
 msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
@@ -386,6 +798,10 @@ msgstr "gif/jpg/mp4/png/webm/webp 形式のファイルをアップロードし�
 #: ucode/template/themes/argon/header.ut:78
 msgid "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "JavaScriptが有効でない場合、LuCIは正しく動作しません。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Your theme is up to date."
+msgstr "テーマは最新です。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:253
 msgid "[Dark mode] Frosted Glass Radius"
@@ -402,179 +818,3 @@ msgstr "[ダークモード] 透明度"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "有効な 16 進数のカラーコード"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release notes"
-msgstr "リリースノート"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "View release"
-msgstr "リリースを表示"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download package"
-msgstr "パッケージをダウンロード"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Check for updates"
-msgstr "更新を確認"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Current version"
-msgstr "現在のバージョン"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Latest stable version"
-msgstr "最新の安定版"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unknown version"
-msgstr "不明なバージョン"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not checked yet."
-msgstr "まだ確認していません。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Checking for updates..."
-msgstr "更新を確認しています..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Last checked: %s"
-msgstr "前回の確認：%s"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "No release notes were published."
-msgstr "このバージョンのリリースノートはありません。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to check for updates. Check the router's network connection and try again."
-msgstr "更新を確認できません。ルーターのネットワーク接続を確認して、もう一度お試しください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to compare this version. View the release for details."
-msgstr "このバージョンを比較できません。詳しくはリリースをご覧ください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update available."
-msgstr "更新があります。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Your theme is up to date."
-msgstr "テーマは最新です。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version is newer than the latest stable release."
-msgstr "インストール済みのバージョンは、最新の安定版より新しいものです。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Theme updates"
-msgstr "テーマの更新"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update now"
-msgstr "今すぐ更新"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Reload page"
-msgstr "ページを再読み込み"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Automatic installation is unavailable. Download the package to update manually."
-msgstr "自動インストールを利用できません。パッケージをダウンロードして手動で更新してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation log"
-msgstr "インストールログ"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Preparing the update..."
-msgstr "更新を準備中..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Downloading the update..."
-msgstr "更新をダウンロード中..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Verifying the package..."
-msgstr "パッケージを検証中..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installing the update. Please wait..."
-msgstr "更新をインストール中です。お待ちください..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update installed. Reload the page to use the new version."
-msgstr "更新をインストールしました。ページを再読み込みして新しいバージョンを使用してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download failed. Check the router's connection to GitHub and try again."
-msgstr "ダウンロードに失敗しました。ルーターから GitHub への接続を確認して再試行してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Package verification failed. Check for updates and try again."
-msgstr "パッケージの検証に失敗しました。更新を再確認して再試行してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not enough free space to install the update."
-msgstr "更新のインストールに必要な空き容量が不足しています。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version has changed. Check for updates again."
-msgstr "インストール済みのバージョンが変わりました。更新を再確認してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release information has changed or expired. Check for updates again."
-msgstr "リリース情報が変更されたか、有効期限が切れています。更新を再確認してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The update was interrupted. Check the installed version before trying again."
-msgstr "更新が中断されました。再試行する前にインストール済みのバージョンを確認してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation failed. See the installation log for details."
-msgstr "インストールに失敗しました。詳細はインストールログを確認してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to read update progress. Reconnecting..."
-msgstr "更新の進行状況を取得できません。再接続中..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to start the update. Check for updates and try again."
-msgstr "更新を開始できません。更新を再確認して再試行してください。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update Argon to %s?"
-msgstr "Argon を %s に更新しますか？"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
-msgstr "システムのパッケージマネージャーでテーマを更新します。現在の Argon 設定は保持されます。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Try again after %s."
-msgstr "%s 以降にもう一度お試しください。"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Play background video"
-msgstr "背景動画を再生"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Pause background video"
-msgstr "背景動画を一時停止"
-
-#: ucode/template/themes/argon/header.ut
-msgid "Skip to content"
-msgstr "コンテンツへスキップ"
-
-#: ucode/template/themes/argon/header.ut:46
-msgid "Close"
-msgstr "閉じる"
-
-#: ucode/template/themes/argon/header.ut:43
-msgid "Navigation"
-msgstr "ナビゲーション"

@@ -26,6 +26,10 @@ msgstr "Une couleur HEX (par défaut : #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "Une couleur HEX (par défaut : #5e72e4)."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
+msgstr "Une vidéo issue d'une source en ligne, utilisée comme fond. Elle est séparée de l'image car elle est bien plus volumineuse."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Action"
@@ -38,9 +42,21 @@ msgstr "Effet verre dépoli des pages d’administration"
 msgid "Admin page wallpaper"
 msgstr "Fond d’écran des pages d’administration"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Advanced settings"
+msgstr "Paramètres avancés"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another refresh is still running."
+msgstr "Une autre actualisation est encore en cours."
+
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Une autre mise à jour est en cours. Veuillez réessayer plus tard."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another wallpaper"
+msgstr "Autre fond d'écran"
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -54,9 +70,17 @@ msgstr "Configuration d’Argon"
 msgid "Argon theme configuration"
 msgstr "Configuration du thème Argon"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Ask the router for another wallpaper, or download the current one again."
+msgstr "Dem Router ein anderes Hintergrundbild abverlangen ou celui-ci retélécharger."
+
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Automatique"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "L’installation automatique est indisponible. Téléchargez le paquet pour une mise à jour manuelle."
 
 #: htdocs/luci-static/resources/view/argon-config.js:208
 msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
@@ -70,6 +94,10 @@ msgstr "Liste des fichiers d’arrière-plan"
 msgid "Bing"
 msgstr "Bing"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Browser fetches it"
+msgstr "Le navigateur la récupère"
+
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Browser icon"
 msgstr "Icône du navigateur"
@@ -77,6 +105,10 @@ msgstr "Icône du navigateur"
 #: htdocs/luci-static/resources/view/argon-config.js:154
 msgid "Built-in"
 msgstr "Intégré"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Cancel"
+msgstr "Annuler"
 
 #: htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Centered card"
@@ -86,9 +118,25 @@ msgstr "Carte centrée"
 msgid "Changes apply immediately. Reload open pages to update their icons."
 msgstr "Les modifications sont immédiates. Rechargez les pages ouvertes pour actualiser leurs icônes."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Check for updates"
+msgstr "Rechercher des mises à jour"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Checking for updates..."
+msgstr "Recherche de mises à jour..."
+
 #: htdocs/luci-static/resources/view/argon-config.js:121
 msgid "Classic sidebar"
 msgstr "Barre latérale classique"
+
+#: ucode/template/themes/argon/header.ut:46
+msgid "Close"
+msgstr "Fermer"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Current version"
+msgstr "Version actuelle"
 
 #: htdocs/luci-static/resources/view/argon-config.js:210
 #: htdocs/luci-static/resources/view/argon-config.js:229
@@ -120,6 +168,38 @@ msgstr "Supprimer"
 #: htdocs/luci-static/resources/argon-sshkeys.js:34
 msgid "Delete key"
 msgstr "Touche de suppression"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Delivery: %s"
+msgstr "Distribution : %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Detailed"
+msgstr "Détaillé"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download again"
+msgstr "Télécharger à nouveau"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "Échec du téléchargement. Vérifiez la connexion du routeur à GitHub et réessayez."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download package"
+msgstr "Télécharger le paquet"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download timeout"
+msgstr "Délai de téléchargement"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Downloading the update..."
+msgstr "Téléchargement de la mise à jour..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Errors only"
+msgstr "Erreurs uniquement"
 
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "Expecting: %s"
@@ -158,6 +238,10 @@ msgstr "Suivre le mode clair"
 msgid "Follow system"
 msgstr "Suivre le système"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Follow the storage"
+msgstr "Selon le stockage"
+
 #: ucode/template/themes/argon/header.ut:70
 msgid "Go to password configuration..."
 msgstr "Aller à la configuration du mot de passe…"
@@ -173,6 +257,26 @@ msgstr "Autoriser l’accès à UCI pour luci-theme-argon"
 #: htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
 msgstr "Vous pouvez régler ici le flou et la transparence de la page de connexion du thème Argon, ainsi que gérer les images et les vidéos d’arrière-plan."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Hide advanced settings"
+msgstr "Masquer les paramètres avancés"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "How much the wallpaper service reports to the system log."
+msgstr "Ce que le service de fond d'écran rapporte dans le journal système."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation failed. See the installation log for details."
+msgstr "Échec de l’installation. Consultez le journal d’installation pour plus de détails."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation log"
+msgstr "Journal d’installation"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installing the update. Please wait..."
+msgstr "Installation de la mise à jour. Veuillez patienter..."
 
 #: htdocs/luci-static/resources/argon/branding.js:60
 msgid "Invalid PNG image or dimensions."
@@ -191,6 +295,18 @@ msgstr "Nécessite JavaScript !"
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Une valeur plus élevée augmente le flou (recommandation : net : 1 ou flou : 10)."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Last checked: %s"
+msgstr "Dernière vérification : %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Last refresh: %s"
+msgstr "Dernière actualisation : %s"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Latest stable version"
+msgstr "Dernière version stable"
+
 #: htdocs/luci-static/resources/argon-appearance.js:43
 #: htdocs/luci-static/resources/view/argon-config.js:169
 msgid "Light mode"
@@ -199,6 +315,10 @@ msgstr "Mode clair"
 #: ucode/template/themes/argon/login_form.ut:55
 msgid "Log in"
 msgstr "Connexion"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Log level"
+msgstr "Niveau de journalisation"
 
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Login logo"
@@ -224,6 +344,15 @@ msgstr "Date de modification"
 msgid "Mute background video"
 msgstr "Couper le son de la vidéo d’arrière-plan"
 
+#: ucode/template/themes/argon/header.ut:43
+msgid "Navigation"
+msgstr "Navigation"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Next automatic refresh in %d seconds"
+msgstr "Prochaine actualisation automatique dans %d secondes"
+
 #: htdocs/luci-static/resources/view/argon-config.js:340
 msgid "No files found."
 msgstr "Aucun fichier trouvé."
@@ -232,14 +361,95 @@ msgstr "Aucun fichier trouvé."
 msgid "No password set!"
 msgstr "Pas de mot de passe positionné !"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "No release notes were published."
+msgstr "Aucune note n’a été publiée pour cette version."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "None"
+msgstr "Aucune"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Normal"
+msgstr "Normal"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not checked yet."
+msgstr "Aucune vérification effectuée."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not enough free space to install the update."
+msgstr "Espace libre insuffisant pour installer la mise à jour."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Online video"
+msgstr "Vidéo en ligne"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Requis lorsque Pexels est utilisé, pour les images ou pour la vidéo. Une seule clé couvre les deux."
+
+
+
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Une vidéo d'une source en ligne, utilisée comme fond à la place de l'image."
+
+
+
+msgid "Video refreshed: %s"
+msgstr "Vidéo actualisée : %s"
+
+
+
+msgid "Video: %s"
+msgstr "Vidéo : %s"
+
+
+
+msgid "Download video again"
+msgstr "Télécharger la vidéo à nouveau"
+
+
+
+msgid "Another video"
+msgstr "Autre vidéo"
+
+msgid "Video"
+msgstr "Vidéo"
+
+msgid "Refreshed: %s"
+msgstr "Actualisé : %s"
+
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Aucune vidéo n'est encore stockée. Enregistrez les paramètres pour en télécharger une."
+
+msgid "Background type"
+msgstr "Type de fond"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Ce que la page de connexion affiche derrière son panneau : rien, une image ou une vidéo."
+
+
+
+
+
+
+
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
 msgstr "Images PNG, 16–1024 pixels par côté, jusqu’à 1 MiB. Les icônes du navigateur doivent être carrées."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Package verification failed. Check for updates and try again."
+msgstr "Échec de la vérification du paquet. Recherchez à nouveau les mises à jour et réessayez."
 
 #: ucode/template/themes/argon/login_form.ut:27
 #: ucode/template/themes/argon/login_form.ut:28
 msgid "Password"
 msgstr "Mot de passe"
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Pause background video"
+msgstr "Mettre la vidéo d’arrière-plan en pause"
 
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:163
@@ -247,11 +457,27 @@ msgid "Pexels"
 msgstr "Pexels"
 # patch: modify by sun.wang end
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pexels API access key"
+msgstr "Clé d'accès API Pexels"
+
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:164
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Play background video"
+msgstr "Lire la vidéo d’arrière-plan"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Please wait %d seconds before asking again."
+msgstr "Veuillez patienter %d secondes avant de réessayer."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Preparing the update..."
+msgstr "Préparation de la mise à jour..."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
 msgid "Primary color"
@@ -261,6 +487,10 @@ msgstr "Couleur principale"
 msgid "Public key"
 msgstr "Clé publique"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Quiet"
+msgstr "Silencieux"
+
 #: htdocs/luci-static/resources/argon-appearance.js:67
 msgid "Read-only"
 msgstr "Lecture seule"
@@ -268,6 +498,26 @@ msgstr "Lecture seule"
 #: htdocs/luci-static/resources/argon-overview.js:34
 msgid "Received bytes"
 msgstr "Octets reçus"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Refresh cooldown"
+msgstr "Intervalle entre deux actualisations"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "Les informations de version ont changé ou ont expiré. Recherchez à nouveau les mises à jour."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release notes"
+msgstr "Notes de version"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Reload page"
+msgstr "Recharger la page"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pexels wallpapers."
+msgstr "Requise pour les fonds d'écran Pexels."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -277,6 +527,10 @@ msgstr "Requis pour utiliser les fonds d’écran Unsplash."
 msgid "Restore default"
 msgstr "Rétablir par défaut"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Router stores it"
+msgstr "Le routeur la stocke"
+
 #: htdocs/luci-static/resources/view/argon-config.js:263
 msgid "Save current settings"
 msgstr "Enregistrer les paramètres actuels"
@@ -285,13 +539,81 @@ msgstr "Enregistrer les paramètres actuels"
 msgid "Save settings"
 msgstr "Enregistrer les paramètres"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Save the settings to use the new source."
+msgstr "Enregistrez les paramètres pour utiliser la nouvelle source."
+
 #: htdocs/luci-static/resources/argon-appearance.js:137
 msgid "Saving theme mode…"
 msgstr "Enregistrement du mode du thème…"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds a wallpaper download may take."
+msgstr "Secondes accordées au téléchargement d'un fond d'écran."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds between two manual wallpaper refreshes."
+msgstr "Secondes entre deux actualisations manuelles."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Settings for the wallpaper service that rarely need changing."
+msgstr "Paramètres du service de fond d'écran qui changeront rarement."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Show advanced settings"
+msgstr "Afficher les paramètres avancés"
+
 #: htdocs/luci-static/resources/view/argon-config.js:314
 msgid "Size"
 msgstr "Taille"
+
+#: ucode/template/themes/argon/header.ut
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Source: %s"
+msgstr "Source : %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The built-in wallpaper is in use."
+msgstr "Le fond d'écran intégré est utilisé."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The file is too large to upload."
+msgstr "Le fichier est trop volumineux pour être téléversé."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version has changed. Check for updates again."
+msgstr "La version installée a changé. Recherchez à nouveau les mises à jour."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version is newer than the latest stable release."
+msgstr "La version installée est plus récente que la dernière version stable."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The refresh is taking longer than usual."
+msgstr "L'actualisation prend plus de temps que d'habitude."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "Le thème sera mis à jour avec le gestionnaire de paquets du système. Vos paramètres Argon seront conservés."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "La mise à jour a été interrompue. Vérifiez la version installée avant de réessayer."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper could not be refreshed."
+msgstr "Le fond d'écran n'a pas pu être actualisé."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper service did not answer."
+msgstr "Le service de fond d'écran n'a pas répondu."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper was updated."
+msgstr "Le fond d'écran a été mis à jour."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -308,9 +630,17 @@ msgstr "Mode du thème"
 msgid "Theme mode saved."
 msgstr "Mode du thème enregistré."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Theme updates"
+msgstr "Mises à jour du thème"
+
 #: ucode/template/themes/argon/header.ut:68
 msgid "There is no password set on this router. Please configure a root password to protect the web interface."
 msgstr "Ce routeur n'a pas de mot de passe configuré. Veuillez configurer un mot de passe pour l'utilisateur root pour protéger l'accès de votre interface web."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This source needs an API access key. Save it first."
+msgstr "Cette source nécessite une clé d'accès API. Enregistrez-la d'abord."
 
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
@@ -320,13 +650,29 @@ msgstr "Afficher ou masquer la navigation"
 msgid "Transmitted bytes"
 msgstr "Octets transmis"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Try again after %s."
+msgstr "Réessayez après %s."
+
 #: htdocs/luci-static/resources/view/argon-config.js:171
 msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
 msgstr "La désactivation de cette option masque également le fond des pages d’administration et rétablit l’apparence d’administration par défaut."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "Impossible de rechercher les mises à jour. Vérifiez la connexion réseau du routeur et réessayez."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to compare this version. View the release for details."
+msgstr "Impossible de comparer cette version. Consultez la publication pour plus de détails."
+
 #: htdocs/luci-static/resources/argon/branding.js:110
 msgid "Unable to load custom branding. Reload this page or reinstall the theme."
 msgstr "Impossible de charger les icônes personnalisées. Rechargez cette page ou réinstallez le thème."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "Impossible de lire la progression. Reconnexion en cours..."
 
 #: htdocs/luci-static/resources/argon/branding.js:64
 msgid "Unable to save custom branding."
@@ -336,6 +682,14 @@ msgstr "Impossible de sauvegarder les icônes personnalisées."
 msgid "Unable to save theme mode. Please try again."
 msgstr "Impossible d’enregistrer le mode du thème. Veuillez réessayer."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "Impossible de lancer la mise à jour. Recherchez à nouveau les mises à jour et réessayez."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unknown version"
+msgstr "Version inconnue"
+
 #: htdocs/luci-static/resources/view/argon-config.js:156
 msgid "Unsplash"
 msgstr "Unsplash"
@@ -343,6 +697,22 @@ msgstr "Unsplash"
 #: htdocs/luci-static/resources/view/argon-config.js:161
 msgid "Unsplash API access key"
 msgstr "Clé d’accès à l’API Unsplash"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update Argon to %s?"
+msgstr "Mettre à jour Argon vers %s ?"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update available."
+msgstr "Une mise à jour est disponible."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update installed. Reload the page to use the new version."
+msgstr "Mise à jour installée. Rechargez la page pour utiliser la nouvelle version."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update now"
+msgstr "Mettre à jour maintenant"
 
 #: htdocs/luci-static/resources/argon/branding.js:97
 msgid "Upload PNG..."
@@ -373,11 +743,53 @@ msgstr "Utiliser la même opacité et le même flou dans les deux modes, ou pers
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-# patch: delete by sun.wang
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Verifying the package..."
+msgstr "Vérification du paquet..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video search"
+msgstr "Recherche vidéo"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "View release"
+msgstr "Voir la publication"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper"
+msgstr "Fond d'écran"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper delivery"
+msgstr "Mode de distribution"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper height"
+msgstr "Hauteur du fond d'écran"
 
 #: htdocs/luci-static/resources/view/argon-config.js:153
 msgid "Wallpaper source"
 msgstr "Source du fond d’écran"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper width"
+msgstr "Largeur du fond d'écran"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Warnings and errors"
+msgstr "Avertissements et erreurs"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "What the online video should show."
+msgstr "Ce que doit montrer la vidéo en ligne."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source."
+msgstr "D'où vient l'image : le routeur la stocke et la sert, ou le navigateur la récupère depuis la source."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Working..."
+msgstr "Traitement en cours…"
 
 #: htdocs/luci-static/resources/view/argon-config.js:279
 msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
@@ -386,6 +798,10 @@ msgstr "Vous pouvez téléverser des fichiers gif/jpg/mp4/png/webm/webp pour mod
 #: ucode/template/themes/argon/header.ut:78
 msgid "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "Vous devez activer JavaScript dans votre navigateur pour que LuCI fonctionne correctement."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Your theme is up to date."
+msgstr "Votre thème est à jour."
 
 #: htdocs/luci-static/resources/view/argon-config.js:253
 msgid "[Dark mode] Frosted Glass Radius"
@@ -402,179 +818,3 @@ msgstr "[Mode sombre] Transparence"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "une valeur de couleur HEX valide"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release notes"
-msgstr "Notes de version"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "View release"
-msgstr "Voir la publication"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download package"
-msgstr "Télécharger le paquet"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Check for updates"
-msgstr "Rechercher des mises à jour"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Current version"
-msgstr "Version actuelle"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Latest stable version"
-msgstr "Dernière version stable"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unknown version"
-msgstr "Version inconnue"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not checked yet."
-msgstr "Aucune vérification effectuée."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Checking for updates..."
-msgstr "Recherche de mises à jour..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Last checked: %s"
-msgstr "Dernière vérification : %s"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "No release notes were published."
-msgstr "Aucune note n’a été publiée pour cette version."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to check for updates. Check the router's network connection and try again."
-msgstr "Impossible de rechercher les mises à jour. Vérifiez la connexion réseau du routeur et réessayez."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to compare this version. View the release for details."
-msgstr "Impossible de comparer cette version. Consultez la publication pour plus de détails."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update available."
-msgstr "Une mise à jour est disponible."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Your theme is up to date."
-msgstr "Votre thème est à jour."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version is newer than the latest stable release."
-msgstr "La version installée est plus récente que la dernière version stable."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Theme updates"
-msgstr "Mises à jour du thème"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update now"
-msgstr "Mettre à jour maintenant"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Reload page"
-msgstr "Recharger la page"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Automatic installation is unavailable. Download the package to update manually."
-msgstr "L’installation automatique est indisponible. Téléchargez le paquet pour une mise à jour manuelle."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation log"
-msgstr "Journal d’installation"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Preparing the update..."
-msgstr "Préparation de la mise à jour..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Downloading the update..."
-msgstr "Téléchargement de la mise à jour..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Verifying the package..."
-msgstr "Vérification du paquet..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installing the update. Please wait..."
-msgstr "Installation de la mise à jour. Veuillez patienter..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update installed. Reload the page to use the new version."
-msgstr "Mise à jour installée. Rechargez la page pour utiliser la nouvelle version."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download failed. Check the router's connection to GitHub and try again."
-msgstr "Échec du téléchargement. Vérifiez la connexion du routeur à GitHub et réessayez."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Package verification failed. Check for updates and try again."
-msgstr "Échec de la vérification du paquet. Recherchez à nouveau les mises à jour et réessayez."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not enough free space to install the update."
-msgstr "Espace libre insuffisant pour installer la mise à jour."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version has changed. Check for updates again."
-msgstr "La version installée a changé. Recherchez à nouveau les mises à jour."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release information has changed or expired. Check for updates again."
-msgstr "Les informations de version ont changé ou ont expiré. Recherchez à nouveau les mises à jour."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The update was interrupted. Check the installed version before trying again."
-msgstr "La mise à jour a été interrompue. Vérifiez la version installée avant de réessayer."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation failed. See the installation log for details."
-msgstr "Échec de l’installation. Consultez le journal d’installation pour plus de détails."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to read update progress. Reconnecting..."
-msgstr "Impossible de lire la progression. Reconnexion en cours..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to start the update. Check for updates and try again."
-msgstr "Impossible de lancer la mise à jour. Recherchez à nouveau les mises à jour et réessayez."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update Argon to %s?"
-msgstr "Mettre à jour Argon vers %s ?"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
-msgstr "Le thème sera mis à jour avec le gestionnaire de paquets du système. Vos paramètres Argon seront conservés."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Cancel"
-msgstr "Annuler"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Try again after %s."
-msgstr "Réessayez après %s."
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Play background video"
-msgstr "Lire la vidéo d’arrière-plan"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Pause background video"
-msgstr "Mettre la vidéo d’arrière-plan en pause"
-
-#: ucode/template/themes/argon/header.ut
-msgid "Skip to content"
-msgstr "Aller au contenu"
-
-#: ucode/template/themes/argon/header.ut:46
-msgid "Close"
-msgstr "Fermer"
-
-#: ucode/template/themes/argon/header.ut:43
-msgid "Navigation"
-msgstr "Navigation"

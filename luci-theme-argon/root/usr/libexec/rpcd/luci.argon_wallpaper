@@ -1,5 +1,22 @@
 #!/bin/sh
 # author jjm2473
+#
+# Wallpaper service for luci-theme-argon.
+#
+# The router fetches the picture from the configured source, stores it under
+# $BACKGROUND_IMG_FPATH and publishes that local path, so browsers load the
+# wallpaper from the router instead of the remote host.
+#
+# State lives in three files:
+#   $CACHE       URL of the last published picture, stamped when written
+#   $MIRROR_URL  URL the stored picture actually holds
+#   $WRLOCK      one refresh at a time per source
+#
+# A refresh runs only when the cache is older than $CACHE_TTL, or when the
+# stored picture no longer matches the cached URL. A failed fetch keeps the
+# previous picture, so a page always has something to show.
+#
+# Diagnostics: logread -t argon-wallpaper
 
 . /lib/functions.sh
 . /usr/share/libubox/jshn.sh
@@ -7,18 +24,84 @@
 # Default to Bing for the legacy bing_background configuration.
 WEB_PIC_SRC="$(uci -q get argon.@global[0].online_wallpaper || echo 'bing')"
 
+
+# patch: modify by sun.wang begin
+# The source name is spliced into two file paths, so only known sources are
+# accepted. An unset or empty option keeps the documented Bing default; any
+# other value stops at the fetch stage instead of creating stray cache files.
+case "$WEB_PIC_SRC" in
+	bing|unsplash|pexels|picsum) ;;
+	'') WEB_PIC_SRC='bing' ;;
+	*) WEB_PIC_SRC='none' ;;
+esac
+# patch: modify by sun.wang end
+
 # patch: modify by sun.wang begin
 # modify author sun.wang fork to https://github.com/sunowsir/luci-theme-argon
 #
 # The fork replaces Wallhaven with Pexels and Picsum, requests the pictures at
 # the configured resolution and pre-caches them on the router, so the browser
 # loads the wallpaper from the router instead of the remote source.
-API_KEY="$(uci -q get argon.@global[0].unsplash_api_key ||
-	uci -q get argon.@global[0].use_api_key ||
+# patch: modify by sun.wang begin
+# The two providers issue separate keys, so each one reads its own option. A
+# key left in the shared field still reaches Pexels, which keeps an existing
+# setup working after the upgrade, but the fallback is reported so the owner
+# can move it.
+# The settings page writes the service settings into the global section, so
+# that is where they are read from. A section of their own still counts, for
+# anyone who keeps them there on purpose.
+setting() {
+	local value
+	value="$(uci -q get "argon.@global[0].$1" 2>/dev/null)"
+	[ -n "$value" ] || value="$(uci -q get "argon.wallpaper.$1" 2>/dev/null)"
+	printf '%s' "$value"
+}
+
+# patch: add by sun.wang begin
+# The background is one slot with two kinds of filling: a picture or a
+# video. The slot picks which one shows; when a video is in use the
+# picture's source is ignored.
+BG_TYPE="$(setting bg_type)"
+case "$BG_TYPE" in
+none|wallpaper|video) ;;
+*) BG_TYPE='none' ;;
+esac
+# patch: add by sun.wang end
+
+UNSPLASH_KEY="$(setting unsplash_api_key)"
+[ -n "$UNSPLASH_KEY" ] || UNSPLASH_KEY="$(uci -q get argon.@global[0].use_api_key ||
 	uci -q get argon.@global[0].legacy_wallpaper_api_key)"
-CURL_MAXTIME="$(uci -q get argon.@global[0].get_timeout || echo '30')"
-RESOLUTION_X="$(uci -q get argon.@global[0].reso_x || echo '2560')"
-RESOLUTION_Y="$(uci -q get argon.@global[0].reso_y || echo '1440')"
+PEXELS_KEY="$(setting pexels_api_key)"
+PEXELS_SHARED=0
+if [ -z "$PEXELS_KEY" ]; then
+	PEXELS_KEY="$(uci -q get argon.@global[0].unsplash_api_key ||
+		uci -q get argon.@global[0].legacy_wallpaper_api_key)"
+	[ -z "$PEXELS_KEY" ] || PEXELS_SHARED=1
+fi
+# patch: modify by sun.wang end
+CURL_MAXTIME="$(setting get_timeout)"
+# patch: modify by sun.wang begin
+# The timeout reaches curl directly, so a rejected value falls back to the
+# default instead of failing in a confusing way. Twenty seconds is the point
+# where a slow 2560x1440 transfer stops looking like a broken picture.
+case "$CURL_MAXTIME" in
+''|*[!0-9]*) CURL_MAXTIME='20' ;;
+esac
+[ "$CURL_MAXTIME" -ge 1 ] && [ "$CURL_MAXTIME" -le 600 ] || CURL_MAXTIME='20'
+
+# Bounds for a stored picture. Below the floor the reply is an error page
+# rather than an image; above the ceiling it would fill the overlay.
+MIN_PICTURE_BYTES=10240
+MAX_PICTURE_BYTES="$(setting max_picture_bytes)"
+case "$MAX_PICTURE_BYTES" in
+''|*[!0-9]*) MAX_PICTURE_BYTES='20971520' ;;
+esac
+[ "$MAX_PICTURE_BYTES" -ge 102400 ] || MAX_PICTURE_BYTES='20971520'
+# patch: modify by sun.wang end
+RESOLUTION_X="$(setting reso_x)"
+[ -n "$RESOLUTION_X" ] || RESOLUTION_X='2560'
+RESOLUTION_Y="$(setting reso_y)"
+[ -n "$RESOLUTION_Y" ] || RESOLUTION_Y='1440'
 
 # Pre-cached picture: storage path, public URL and the URL the copy holds.
 BACKGROUND_IMG_FPATH='/www/luci-static/argon/img/bg.jpg'
@@ -27,29 +110,208 @@ MIRROR_URL='/var/run/argon_running_bg.url'
 
 # The picture is refreshed once an hour.
 CACHE_TTL=3600
+
+# The online video is a background of its own and is kept apart from the
+# picture: it is much larger, it changes far less often, and it is never
+# handed to the browser to fetch.
+VIDEO_SOURCE="$(setting video_source)"
+case "$VIDEO_SOURCE" in
+none|pexels) ;;
+*) VIDEO_SOURCE='none' ;;
+esac
+VIDEO_QUERY="$(setting video_query)"
+[ -n "$VIDEO_QUERY" ] || VIDEO_QUERY='nature'
+VIDEO_TTL="$(setting video_refresh)"
+case "$VIDEO_TTL" in
+''|*[!0-9]*) VIDEO_TTL='86400' ;;
+esac
+VIDEO_CACHE='/var/run/argon_video.url'
+VIDEO_LOCK='/var/lock/argon_video.lock'
+VIDEO_MIME_CACHE='/var/run/argon_video.mime'
+MAX_VIDEO_BYTES="$(setting max_video_bytes)"
+case "$MAX_VIDEO_BYTES" in
+''|*[!0-9]*) MAX_VIDEO_BYTES='16777216' ;;
+esac
 # patch: modify by sun.wang end
 CACHE="/var/run/argon_${WEB_PIC_SRC}.url"
 WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"
 
+# patch: add by sun.wang begin
+# State of the last manual refresh and the moment the next one may run.
+STATE_FILE='/var/run/argon_wallpaper.state'
+RATE_FILE='/var/run/argon_wallpaper.ratelimit'
+
+# A refresh writes a picture to the overlay, so a page may ask for another
+# one only every few seconds.
+RATE_LIMIT="$(setting refresh_cooldown)"
+case "$RATE_LIMIT" in
+''|*[!0-9]*) RATE_LIMIT='20' ;;
+esac
+[ "$RATE_LIMIT" -ge 1 ] && [ "$RATE_LIMIT" -le 3600 ] || RATE_LIMIT='20'
+# patch: add by sun.wang end
+
+# patch: add by sun.wang begin
+# Diagnostics. Every line carries the source name, so one logread filter shows
+# the whole story of a refresh. The level comes from argon.@global[0].log_level
+# and falls back to info; quiet silences the service entirely.
+LOG_TAG='argon-wallpaper'
+
+log_rank() {
+	case "$1" in
+	debug) echo 0 ;;
+	info) echo 1 ;;
+	warn) echo 2 ;;
+	error) echo 3 ;;
+	*) echo 9 ;;
+	esac
+}
+
+LOG_LEVEL="$(setting log_level)"
+case "$LOG_LEVEL" in
+debug|info|warn|error|quiet) ;;
+*) LOG_LEVEL='info' ;;
+esac
+LOG_RANK="$(log_rank "$LOG_LEVEL")"
+
+log() {
+	local level="$1" priority
+	shift
+	[ "$(log_rank "$level")" -ge "$LOG_RANK" ] || return 0
+	command -v logger >/dev/null 2>&1 || return 0
+	case "$level" in
+	debug) priority='debug' ;;
+	info) priority='info' ;;
+	warn) priority='warning' ;;
+	*) priority='err' ;;
+	esac
+	logger -t "$LOG_TAG" -p "daemon.$priority" "[$WEB_PIC_SRC] $*"
+}
+
+# The moment another refresh may run, and the state the page polls for.
+rate_retry_at() {
+	local last now
+	last="$(cat "$RATE_FILE" 2>/dev/null)"
+	case "$last" in
+	''|*[!0-9]*) echo 0; return ;;
+	esac
+	now="$(date +%s)"
+	[ $(( now - last )) -ge "$RATE_LIMIT" ] && { echo 0; return; }
+	echo $(( last + RATE_LIMIT - now ))
+}
+
+rate_ok() {
+	[ "$(rate_retry_at)" = 0 ]
+}
+
+rate_mark() {
+	date +%s > "$RATE_FILE"
+}
+
+state_write() {
+	local tmp="${STATE_FILE}.tmp"
+	printf '{"state":"%s","detail":"%s","updated_at":%s}\n' \
+		"$1" "$2" "$(date +%s)" > "$tmp" && mv -f "$tmp" "$STATE_FILE"
+}
+
+# Where the picture comes from. The router may store it and serve it, or the
+# browser may fetch it from the source itself.
+DELIVERY="$(setting wallpaper_delivery)"
+case "$DELIVERY" in
+router|browser|auto) ;;
+*) DELIVERY='router' ;;
+esac
+
+if [ "$DELIVERY" = auto ]; then
+	# The writable layer tells how fragile the storage is. Raw flash wears
+	# out under a write every hour, a disk does not, so the picture goes
+	# straight to the browser when the storage is flash.
+	# The device the writable layer sits on. It may be given outright, which
+	# helps when the mounts do not tell the whole truth.
+	overlay_dev="${ARGON_STORAGE_DEVICE:-$(awk '$2 == "/overlay" { print $1; exit }' /proc/mounts 2>/dev/null)}"
+	# A router without a writable layer of its own keeps the root there.
+	[ -n "$overlay_dev" ] || overlay_dev="$(awk '$2 == "/" { print $1; exit }' /proc/mounts 2>/dev/null)"
+	case "$overlay_dev" in
+	/dev/mtd*|/dev/ubi*|/dev/nand*|/dev/gpiochip*) DELIVERY='browser' ;;
+	*) DELIVERY='router' ;;
+	esac
+	log info "storage on $overlay_dev, delivery is $DELIVERY"
+fi
+
+# patch: add by sun.wang end
+
 # patch: modify by sun.wang begin
+# patch: add by sun.wang begin
+# A number below the given limit, taken from the kernel entropy pool. The
+# shell has no random source of its own, and seeding one from the clock makes
+# repeated calls inside the same second repeat themselves.
+random_below() {
+	local limit="$1" value
+
+	[ "$limit" -gt 0 ] 2>/dev/null || return 1
+	value="$(head -c 4 /dev/urandom 2>/dev/null | cksum | cut -d' ' -f1)"
+	case "$value" in
+	''|*[!0-9]*) value="$$" ;;
+	esac
+
+	echo $(( value % limit ))
+}
+# patch: add by sun.wang end
+
+# patch: modify by sun.wang begin
+# The Chinese endpoint answers from a domestic address and serves the Chinese
+# edition of the daily picture, so the theme asks for it instead of the
+# global one.
 fetch_pic_url_bing() {
 	local picpath
 	picpath="$(curl -fks --max-time "$CURL_MAXTIME" \
-		"https://www.bing.com/HPImageArchive.aspx?format=js&n=1&uhd=1" |
+		"https://cn.bing.com/HPImageArchive.aspx?format=js&n=1&uhd=1" |
 		jsonfilter -qe '@.images[0].url')"
 
 	[ -n "$picpath" ] || return 1
 
-	printf 'https://www.bing.com%s\n' "$picpath" |
+	printf 'https://cn.bing.com%s\n' "$picpath" |
 		sed "s/w=[0-9]*/w=${RESOLUTION_X}/g" |
 		sed "s/h=[0-9]*/h=${RESOLUTION_Y}/g" |
 		tr -d '\r\n'
 }
 
+# The daily archive holds more than one picture. A request for another one
+# picks among them and skips the URL the router already serves.
+fetch_pic_url_bing_any() {
+	local response current idx pick urls count
+
+	response="$(curl -fks --max-time "$CURL_MAXTIME" \
+		"https://cn.bing.com/HPImageArchive.aspx?format=js&n=8&uhd=1")" || return 1
+	[ -n "$response" ] || return 1
+
+	current="$(cat "$CACHE" 2>/dev/null)"
+	urls=''
+
+	idx=0
+	while [ "$idx" -lt 8 ]; do
+		pick="$(printf '%s' "$response" | jsonfilter -qe '@["images"]['"$idx"']["url"]' 2>/dev/null)"
+		[ -n "$pick" ] || break
+		pick="$(printf 'https://cn.bing.com%s\n' "$pick" |
+			sed "s/w=[0-9]*/w=${RESOLUTION_X}/g" |
+			sed "s/h=[0-9]*/h=${RESOLUTION_Y}/g" |
+			tr -d '\r\n')"
+		[ "$pick" = "$current" ] || urls="$urls$pick
+"
+		idx=$((idx + 1))
+	done
+
+	[ -n "$urls" ] || return 1
+	count="$(printf '%s' "$urls" | grep -c .)"
+	[ "$count" -gt 0 ] || return 1
+
+	printf '%s\n' "$urls" | sed -n "$(( $(random_below "$count") + 1 ))p"
+}
+# patch: modify by sun.wang end
+
 fetch_pic_url_unsplash() {
-	if [ -n "$API_KEY" ]; then
+	if [ -n "$UNSPLASH_KEY" ]; then
 		curl -fks --max-time "$CURL_MAXTIME" \
-			"https://api.unsplash.com/photos/random?client_id=${API_KEY}" |
+			"https://api.unsplash.com/photos/random?client_id=${UNSPLASH_KEY}" |
 			jsonfilter -qe '@["urls"]["regular"]' | tr -d '\r\n'
 	else
 		curl -fks --max-time "$CURL_MAXTIME" \
@@ -60,10 +322,15 @@ fetch_pic_url_unsplash() {
 }
 
 fetch_pic_url_pexels() {
-	[ -n "$API_KEY" ] || return 1
+	[ -n "$PEXELS_KEY" ] || { log warn "no Pexels key configured"; return 1; }
 
-	local result per_page idx random_idx node width height
-	result="$(curl -s --max-time "$CURL_MAXTIME" -H "Authorization: ${API_KEY}" \
+	# patch: modify by sun.wang begin
+	[ "$PEXELS_SHARED" = 0 ] ||
+		log warn "key comes from the shared field; set pexels_api_key instead"
+	# patch: modify by sun.wang end
+
+	local result per_page random_idx node width height
+	result="$(curl -s --max-time "$CURL_MAXTIME" -H "Authorization: ${PEXELS_KEY}" \
 		"https://api.pexels.com/v1/curated?per_page=80&page=1")"
 
 	[ -n "$result" ] || return 1
@@ -71,9 +338,12 @@ fetch_pic_url_pexels() {
 	per_page="$(printf '%s' "$result" | jsonfilter -qe '@["per_page"]')"
 	[ -n "$per_page" ] || return 1
 
-	idx=0
-	while [ "$idx" -lt "$per_page" ]; do
-		random_idx="$(awk -v n="$per_page" 'BEGIN { srand(); print int(rand() * n) }')"
+	# patch: modify by sun.wang begin
+	# One awk call emits the whole candidate order. A fresh awk per iteration
+	# seeds srand() from the clock, so every probe inside the same second
+	# repeats one index and the loop inspects a single photo eighty times.
+	for random_idx in $(awk -v n="$per_page" \
+		'BEGIN { srand(); for (i = 0; i < n; i++) print int(rand() * n) }'); do
 		node='@["photos"]['"$random_idx"']'
 
 		width="$(printf '%s' "$result" | jsonfilter -qe "${node}"'.width')"
@@ -86,37 +356,250 @@ fetch_pic_url_pexels() {
 			return 0
 		fi
 
-		idx=$((idx + 1))
 	done
+	# patch: modify by sun.wang end
 
 	return 1
 }
 
 fetch_pic_url_picsum() {
+	# patch: modify by sun.wang begin
+	# Take a single Location header. Concatenating every match would splice
+	# several redirect targets into one invalid URL.
 	curl --max-time "$CURL_MAXTIME" -s -D - -o /dev/null \
 		"https://picsum.photos/${RESOLUTION_X}/${RESOLUTION_Y}" |
-		grep -i '^location:' | tr -s ' ' | awk '{ printf "%s", $2 }' | tr -d '\r\n'
+		grep -i '^location:' | head -n 1 | tr -s ' ' | awk '{ print $2 }' | tr -d '\r\n'
+	# patch: modify by sun.wang end
 }
+
+# The video is a background, so the smallest variant that fits is picked. A
+# large one would cost the browser a download of many megabytes on every
+# visit, and the source offers the same shot in smaller sizes.
+fetch_video_url() {
+	[ "$VIDEO_SOURCE" = pexels ] || return 1
+	[ -n "$PEXELS_KEY" ] || { log warn "no Pexels key configured for videos"; return 1; }
+
+	local result count idx files file_count file link size mime best_size best_link best_mime
+	result="$(curl -s --max-time "$CURL_MAXTIME" -H "Authorization: ${PEXELS_KEY}" \
+		"https://api.pexels.com/videos/search?query=${VIDEO_QUERY}&per_page=5&orientation=landscape")"
+
+	[ -n "$result" ] || return 1
+
+	count="$(printf '%s' "$result" | jsonfilter -qe '@["videos"][*]["id"]' | wc -l)"
+	[ "$count" -gt 0 ] || return 1
+
+	best_size=0
+	best_link=''
+	best_mime=''
+
+	idx=0
+	while [ "$idx" -lt "$count" ]; do
+		files='@["videos"]['"$idx"']["video_files"]'
+		file_count="$(printf '%s' "$result" | jsonfilter -qe "${files}[*][\"id\"]" | wc -l)"
+
+		file=0
+		while [ "$file" -lt "$file_count" ]; do
+			node="${files}[${file}]"
+			link="$(printf '%s' "$result" | jsonfilter -qe "${node}[\"link\"]")"
+			size="$(printf '%s' "$result" | jsonfilter -qe "${node}[\"size\"]")"
+			mime="$(printf '%s' "$result" | jsonfilter -qe "${node}[\"file_type\"]")"
+
+			case "$size" in
+			''|*[!0-9]*) size=0 ;;
+			esac
+			case "$link" in
+			https://*) ;;
+			*) link='' ;;
+			esac
+
+			if [ -n "$link" ] && [ "$size" -gt 0 ] && [ "$size" -le "$MAX_VIDEO_BYTES" ]; then
+				if [ "$best_size" = 0 ] || [ "$size" -lt "$best_size" ] ||
+					{ [ "$size" -eq "$best_size" ] && [ "$mime" = 'video/webm' ] && [ "$best_mime" != 'video/webm' ]; }; then
+					best_size="$size"
+					best_link="$link"
+					best_mime="$mime"
+				fi
+			fi
+
+			file=$(( file + 1 ))
+		done
+
+		idx=$(( idx + 1 ))
+	done
+
+	[ -n "$best_link" ] || return 1
+	printf '%s %s' "$best_link" "$best_mime"
+}
+
+# The video is stored on the router, so the browser fetches it over the local
+# network instead of from the source.
+download_video() {
+	local url="$1" mime="$2"
+	local ext target tmp size magic
+
+	case "$mime" in
+	video/webm) ext='webm' ;;
+	video/mp4) ext='mp4' ;;
+	*) return 1 ;;
+	esac
+
+	target="/www/luci-static/argon/img/bg.$ext"
+	tmp="${target}.tmp"
+
+	curl -s --max-time "$CURL_MAXTIME" -o "$tmp" "$url" || { rm -f "$tmp"; return 1; }
+
+	size="$(stat -c %s "$tmp" 2>/dev/null)"
+	case "$size" in
+	''|*[!0-9]*) size=0 ;;
+	esac
+
+	if [ "$size" -le 0 ] || [ "$size" -gt "$MAX_VIDEO_BYTES" ]; then
+		log warn "the video is $size bytes, which is out of range"
+		rm -f "$tmp"
+		return 1
+	fi
+
+	# The first bytes tell a real video from an error page. Not every device
+	# carries the same tool, so the check falls back to looking for a page of
+	# errors when no hex dump is at hand.
+	magic=''
+	if command -v hexdump >/dev/null 2>&1; then
+		magic="$(head -c 12 "$tmp" 2>/dev/null | hexdump -v -e '1/1 "%02x"' 2>/dev/null)"
+	elif command -v od >/dev/null 2>&1; then
+		magic="$(head -c 12 "$tmp" 2>/dev/null | od -An -tx1 2>/dev/null | tr -d ' \n')"
+	fi
+
+	if [ -n "$magic" ]; then
+		case "$ext" in
+		webm)
+			case "$magic" in
+			1a45dfa3*) ;;
+			*) log warn "the reply is not a webm video"; rm -f "$tmp"; return 1 ;;
+			esac
+			;;
+		mp4)
+			case "$magic" in
+			*66747970*|*6d703432*) ;;
+			*) log warn "the reply is not an mp4 video"; rm -f "$tmp"; return 1 ;;
+			esac
+			;;
+		esac
+	elif head -c 200 "$tmp" 2>/dev/null | grep -qi '<html'; then
+		log warn "the reply is a page of errors"
+		rm -f "$tmp"
+		return 1
+	fi
+
+	# The browser fetches the video from the router, so it must be world readable.
+	chmod 644 "$tmp" || { rm -f "$tmp"; log error "cannot set permissions on the video"; return 1; }
+	rm -f "/www/luci-static/argon/img/bg.mp4" "/www/luci-static/argon/img/bg.webm"
+	mv -f "$tmp" "$target" || { rm -f "$tmp"; return 1; }
+	log info "stored $size bytes of $ext video"
+	printf '%s' "/luci-static/argon/img/bg.$ext"
+}
+
+# The online video has a schedule of its own, far apart from the picture,
+# because it is much larger and changes less often.
+refresh_video_cache() (
+	exec 9>"$VIDEO_LOCK" || exit 1
+	flock -n 9 || { log debug "another video refresh holds the lock"; exit 2; }
+
+	[ "$VIDEO_SOURCE" = none ] && return 0
+
+	if [ -s "$VIDEO_CACHE" ]; then
+		stamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
+		case "$stamp" in
+		''|*[!0-9]*) stamp=0 ;;
+		esac
+		if [ "$stamp" -gt 0 ] && [ $(( $(date '+%s') - stamp )) -lt "$VIDEO_TTL" ]; then
+			log debug "the stored video is still fresh"
+			return 0
+		fi
+	fi
+
+	local info link mime target
+	info="$(fetch_video_url)" || { log warn "the video source returned no video"; return 1; }
+	link="${info%% *}"
+	mime="${info##* }"
+
+	target="$(download_video "$link" "$mime")" || return 1
+	printf '%s\n' "$target" > "$VIDEO_CACHE.tmp" || return 1
+	mv -f "$VIDEO_CACHE.tmp" "$VIDEO_CACHE"
+	printf '%s\n' "$mime" > "$VIDEO_MIME_CACHE"
+)
 
 fetch_pic_url() {
 	case "$WEB_PIC_SRC" in
-	bing) fetch_pic_url_bing ;;
+	bing)
+		# patch: add by sun.wang begin
+		# The daily archive holds several pictures, so a request for another
+		# one can pick among them. The other sources answer with a random
+		# picture already, so they need no second way.
+		[ "$1" = next ] && { fetch_pic_url_bing_any; return; }
+		# patch: add by sun.wang end
+		fetch_pic_url_bing ;;
 	unsplash) fetch_pic_url_unsplash ;;
 	pexels) fetch_pic_url_pexels ;;
 	picsum) fetch_pic_url_picsum ;;
+	# patch: modify by sun.wang begin
+	# An unknown source fails here instead of silently yielding an empty URL.
+	*) return 1 ;;
+	# patch: modify by sun.wang end
 	esac
 }
 
 # Store the picture on the router, so the browser reads it from the router.
 download_pic() {
 	local tmp="${BACKGROUND_IMG_FPATH}.tmp"
+	local meta content_type size magic
 
-	curl --http1.1 -L -fks --max-time "$CURL_MAXTIME" \
+	log debug "downloading $1"
+
+	# patch: modify by sun.wang begin
+	# The certificate is verified, and the reply is inspected before it may
+	# replace the stored picture: a wrong type, an implausible size or unknown
+	# magic bytes reject the transfer and leave the previous picture in place.
+	meta="$(curl --http1.1 -L -fsS --max-time "$CURL_MAXTIME" \
 		-A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
-		--url "$1" -o "$tmp" || return 1
+		--url "$1" -o "$tmp" -w '%{content_type} %{size_download}')" ||
+		{ rm -f "$tmp"; log error "download failed: $1"; return 1; }
 
-	chmod 644 "$tmp" || return 1
-	mv -f "$tmp" "$BACKGROUND_IMG_FPATH"
+	content_type="${meta% *}"
+	size="${meta##* }"
+
+	case "$content_type" in
+	image/*) ;;
+	application/octet-stream|'')
+		log debug "source sends no image type, relying on the magic bytes" ;;
+	*)
+		rm -f "$tmp"; log error "rejected type '$content_type' from $1"; return 1 ;;
+	esac
+
+	case "$size" in
+	''|*[!0-9]*)
+		rm -f "$tmp"; log error "unknown transfer size from $1"; return 1 ;;
+	esac
+	if [ "$size" -lt "$MIN_PICTURE_BYTES" ] || [ "$size" -gt "$MAX_PICTURE_BYTES" ]; then
+		rm -f "$tmp"; log error "rejected $size bytes from $1"; return 1
+	fi
+
+	# xxd is not a base dependency, so the byte check is skipped without it.
+	if command -v xxd >/dev/null 2>&1; then
+		magic="$(xxd -p -l 12 "$tmp" 2>/dev/null | tr -d '\n')"
+		case "$magic" in
+		ffd8ff*) ;;
+		89504e47*) ;;
+		52494646*57454250*) ;;
+		*)
+			rm -f "$tmp"; log error "rejected unknown magic bytes from $1"; return 1 ;;
+		esac
+	fi
+
+	chmod 644 "$tmp" || { rm -f "$tmp"; log error "cannot set permissions on the download"; return 1; }
+	mv -f "$tmp" "$BACKGROUND_IMG_FPATH" ||
+		{ rm -f "$tmp"; log error "cannot store the download"; return 1; }
+	log info "stored $size bytes from $1"
+	# patch: modify by sun.wang end
 }
 
 # The stored picture is usable while it exists and holds the cached URL.
@@ -138,34 +621,89 @@ cache_current() {
 	# patch: modify by sun.wang begin
 	# An hour between refreshes, and the stored picture has to match the cache.
 	[ ! -s "$CACHE" ] || ttl="$CACHE_TTL"
-	recent "$CACHE" "$ttl" && mirror_current
+	if recent "$CACHE" "$ttl" && mirror_current; then
+		log debug "cache is current, ttl ${ttl}s"
+		return 0
+	fi
+	log debug "cache is stale or missing, ttl ${ttl}s"
+	return 1
 	# patch: modify by sun.wang end
 }
 
 refresh_cache() (
 	exec 9>"$WRLOCK" || exit 1
-	flock -n 9 || exit 0
-	# Another request may have populated the cache before we acquired the lock.
-	cache_current && exit 0
+	flock -n 9 || { log debug "another refresh holds the lock"; exit 2; }
+	# patch: modify by sun.wang begin
+	# A failed run must not leave a partial cache file behind.
+	trap 'rm -f "$CACHE.tmp"' EXIT
+	# patch: modify by sun.wang end
 
-	local picurl
-	picurl="$(fetch_pic_url)"
-	if [ -n "$picurl" ]; then
-		# patch: modify by sun.wang begin
-		# Pre-cache the picture before its URL is published.
-		download_pic "$picurl" && printf '%s\n' "$picurl" > "$MIRROR_URL"
-		# patch: modify by sun.wang end
-		printf '%s\n' "$picurl" > "$CACHE.tmp" || exit 1
+	# The mode tells an ordinary refresh from a request made by the page.
+	# A request ignores the interval and always performs the work.
+	local mode="${1:-auto}"
+	local picurl publish=1
+
+	# Another request may have populated the cache before we acquired the lock.
+	[ "$mode" = auto ] && cache_current && exit 0
+
+	if [ "$mode" = redownload ]; then
+		# The picture may be broken, so the same URL is fetched once more.
+		picurl="$(cat "$CACHE" 2>/dev/null)"
+		[ -n "$picurl" ] || { log warn "no cached URL to fetch again"; exit 1; }
+		log info "fetching the cached URL again"
 	else
+		picurl="$(fetch_pic_url "$mode")"
+	fi
+
+	if [ -n "$picurl" ]; then
+		log info "source returned a URL"
 		# patch: modify by sun.wang begin
-		# Keep serving the stored picture when the refresh fails.
-		if [ -s "$CACHE" ]; then
-			cp -f "$CACHE" "$CACHE.tmp" || exit 1
+		# The same URL with an intact copy needs no second download; restamping
+		# the cache alone restarts the interval. Bing serves one picture a day,
+		# so without this the hourly refresh rewrites the same file every time.
+		# A request from the page always performs the download.
+		if [ "$mode" = auto ] &&
+			[ "$picurl" = "$(cat "$CACHE" 2>/dev/null)" ] &&
+			[ -s "$BACKGROUND_IMG_FPATH" ] &&
+			[ "$(cat "$MIRROR_URL" 2>/dev/null)" = "$picurl" ]; then
+			log info "URL unchanged, keeping the stored picture"
+			touch "$CACHE" || exit 1
+			exit 0
+		fi
+		# Pre-cache the picture before its URL is published.
+		if [ "$DELIVERY" = browser ]; then
+			# The browser fetches the picture itself, so the router keeps
+			# nothing and writes nothing.
+			printf '%s\n' "$picurl" > "$MIRROR_URL" ||
+				log warn "cannot record the mirror URL"
+		elif download_pic "$picurl"; then
+			printf '%s\n' "$picurl" > "$MIRROR_URL" ||
+				log warn "cannot record the mirror URL"
 		else
-			: > "$CACHE.tmp" || exit 1
+			# The stored picture still holds the previous URL. Publishing the
+			# new one would leave the two records disagreeing, and every later
+			# request would see the mismatch and fetch again.
+			log warn "keeping the previous picture after a failed download"
+			publish=0
 		fi
 		# patch: modify by sun.wang end
+	else
+		log warn "source returned no URL"
+		publish=0
 	fi
+
+	# patch: modify by sun.wang begin
+	# Keep serving the stored picture when the refresh fails, and move the
+	# stamp forward so the next attempt waits for the interval instead of
+	# firing on every page load.
+	if [ "$publish" = 1 ]; then
+		printf '%s\n' "$picurl" > "$CACHE.tmp" || exit 1
+	elif [ -s "$CACHE" ]; then
+		cp -f "$CACHE" "$CACHE.tmp" || exit 1
+	else
+		: > "$CACHE.tmp" || exit 1
+	fi
+	# patch: modify by sun.wang end
 	mv -f "$CACHE.tmp" "$CACHE"
 )
 
@@ -176,6 +714,18 @@ case "$1" in
 	json_close_object
 	json_add_object "get_cached_url"
 	json_close_object
+	# patch: add by sun.wang begin
+	# The page asks for another picture, for the same picture again, or for
+	# the state of the run it started.
+	json_add_object "next"
+	json_close_object
+	json_add_object "redownload"
+	json_close_object
+	json_add_object "status"
+	json_close_object
+	json_add_object "get_video_url"
+	json_close_object
+	# patch: add by sun.wang end
 	json_dump
 	json_cleanup
 	;;
@@ -195,7 +745,10 @@ case "$1" in
 		json_init
 		# patch: modify by sun.wang begin
 		# Serve the pre-cached picture from the router while it is stored.
-		if [ -s "$BACKGROUND_IMG_FPATH" ] && [ -s "$MIRROR_URL" ]; then
+		# When the browser fetches the picture itself, the source URL is
+		# the one the page needs.
+		if [ "$DELIVERY" = router ] &&
+			[ -s "$BACKGROUND_IMG_FPATH" ] && [ -s "$MIRROR_URL" ]; then
 			json_add_string "url" "$BACKGROUND_IMG_URL"
 		else
 			json_add_string "url" "$(cat "$CACHE" 2>/dev/null)"
@@ -205,6 +758,197 @@ case "$1" in
 		json_cleanup
 		exit 0
 		;;
+	# patch: add by sun.wang begin
+	"next"|"redownload")
+		read -r input
+		# The refresh writes to the overlay, so a page may ask for another
+		# picture only every few seconds. The answer carries the moment the
+		# next attempt is allowed.
+		if ! rate_ok; then
+			json_init
+			json_add_int "result" 3
+			json_add_int "retry_at" "$(rate_retry_at)"
+			json_dump
+			json_cleanup
+			exit 0
+		fi
+
+		state_write running ""
+		# The worker runs in the background so the reply returns at once. The
+		# page polls the status until the run reports an end.
+		(trap '' HUP
+			refresh_cache "$2"
+			code=$?
+			case "$code" in
+			0) rate_mark; state_write done "" ;;
+			2) state_write busy "another refresh is running" ;;
+			*) rate_mark; state_write failed "the refresh did not finish" ;;
+			esac
+		) </dev/null >/dev/null 2>&1 &
+
+		json_init
+		json_add_int "result" 0
+		json_add_string "state" "running"
+		# The caller reads the same fields whatever the answer is, so the
+		# moment of the next attempt is reported even when there is no wait.
+		json_add_int "retry_at" 0
+		json_dump
+		json_cleanup
+		exit 0
+		;;
+	# patch: add by sun.wang begin
+	# A manual refresh of the video, mirroring the picture's one: it runs in
+	# the background, shares the rate limit, and the page polls the status
+	# until it reports an end.
+	"video_refresh")
+		read -r input
+		# patch: add by sun.wang begin
+		if [ "$BG_TYPE" = none ] || [ "$VIDEO_SOURCE" = none ]; then
+		# patch: add by sun.wang end
+			json_init
+			json_add_int "result" 0
+			json_add_string "state" "idle"
+			json_add_int "retry_at" 0
+			json_dump
+			json_cleanup
+			exit 0
+		fi
+		if ! rate_ok; then
+			json_init
+			json_add_int "result" 3
+			json_add_int "retry_at" "$(rate_retry_at)"
+			json_dump
+			json_cleanup
+			exit 0
+		fi
+		state_write running ""
+		(trap '' HUP
+			refresh_video_cache
+			code=$?
+			case "$code" in
+			0) rate_mark; state_write done "" ;;
+			2) state_write busy "another refresh is running" ;;
+			*) rate_mark; state_write failed "the refresh did not finish" ;;
+			esac
+		) </dev/null >/dev/null 2>&1 &
+		json_init
+		json_add_int "result" 0
+		json_add_string "state" "running"
+		json_add_int "retry_at" 0
+		json_dump
+		json_cleanup
+		exit 0
+		;;
+	# patch: add by sun.wang end
+
+	"get_video_url")
+		read -r input
+		# patch: add by sun.wang begin
+		if [ "$BG_TYPE" = none ] || [ "$VIDEO_SOURCE" = none ]; then
+		# patch: add by sun.wang end
+			json_init
+			json_add_string "url" ""
+			json_add_string "mime" ""
+			json_dump
+			json_cleanup
+			exit 0
+		fi
+
+		# A stale video is replaced in the background, so the page is never
+		# held up by a download.
+		stamp=0
+		[ -s "$VIDEO_CACHE" ] && stamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
+		case "$stamp" in
+		''|*[!0-9]*) stamp=0 ;;
+		esac
+		if [ "$stamp" -eq 0 ] || [ $(( $(date '+%s') - stamp )) -ge "$VIDEO_TTL" ]; then
+			(trap '' HUP; refresh_video_cache) </dev/null >/dev/null 2>&1 &
+		fi
+
+		json_init
+		json_add_string "url" "$(cat "$VIDEO_CACHE" 2>/dev/null)"
+		json_add_string "mime" "$(cat "$VIDEO_MIME_CACHE" 2>/dev/null)"
+		json_dump
+		json_cleanup
+		exit 0
+		;;
+	"status")
+		read -r input
+		# The page may ask about a source it is about to choose, so the answer
+		# covers the requested one and not only the one in use.
+		want_source="$WEB_PIC_SRC"
+		json_load "$input" 2>/dev/null
+		json_get_var asked "source"
+		json_cleanup
+		case "$asked" in
+		bing|picsum|unsplash) want_source="$asked" ;;
+		pexels) want_source='pexels' ;;
+		esac
+
+		# Only the saved key reaches the router, so it alone decides whether
+		# a source can answer.
+		case "$want_source" in
+		pexels) [ -n "$PEXELS_KEY" ] && key_ready=1 || key_ready=0 ;;
+		*) key_ready=1 ;;
+		esac
+
+		# The page shows the source in use and how long the automatic refresh
+		# still has to wait, so both are reported here.
+		next_refresh=0
+		if [ -f "$CACHE" ]; then
+			stamp="$(date -r "$CACHE" '+%s' 2>/dev/null)"
+			case "$stamp" in
+			''|*[!0-9]*) stamp=0 ;;
+			esac
+			[ "$stamp" -gt 0 ] && next_refresh=$(( CACHE_TTL - ($(date '+%s') - stamp) ))
+			[ "$next_refresh" -lt 0 ] && next_refresh=0
+		fi
+
+		json_init
+		if [ -f "$STATE_FILE" ]; then
+			state="$(sed -n 's/.*"state":"\([^"]*\)".*/\1/p' "$STATE_FILE")"
+			detail="$(sed -n 's/.*"detail":"\([^"]*\)".*/\1/p' "$STATE_FILE")"
+			updated="$(sed -n 's/.*"updated_at":\([0-9]*\).*/\1/p' "$STATE_FILE")"
+			case "$state" in ''|*[!a-z]*) state='idle' ;; esac
+			case "$updated" in ''|*[!0-9]*) updated=0 ;; esac
+			json_add_string "state" "$state"
+			json_add_string "detail" "$detail"
+			json_add_int "updated_at" "$updated"
+		else
+			json_add_string "state" "idle"
+			json_add_string "detail" ""
+			json_add_int "updated_at" 0
+		fi
+		json_add_int "result" 0
+		json_add_string "source" "$WEB_PIC_SRC"
+		json_add_string "asked_source" "$want_source"
+		json_add_string "delivery" "$DELIVERY"
+		if [ "$DELIVERY" = router ] &&
+			[ -s "$BACKGROUND_IMG_FPATH" ] && [ -s "$MIRROR_URL" ]; then
+			json_add_string "url" "$BACKGROUND_IMG_URL"
+		else
+			json_add_string "url" "$(cat "$CACHE" 2>/dev/null)"
+		fi
+		json_add_int "key_ready" "$key_ready"
+		json_add_int "next_refresh" "$next_refresh"
+		# patch: add by sun.wang begin
+		# The page also reports the video's own facts, so its status line can
+		# say which background leads and when the video last moved.  These have
+		# to be added inside the object, i.e. after json_init.
+		video_updated_at=0
+		if [ -f "$VIDEO_CACHE" ]; then
+			vstamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
+			case "$vstamp" in ''|*[!0-9]*) vstamp=0 ;; esac
+			video_updated_at="$vstamp"
+		fi
+		json_add_string "video_url" "$(cat "$VIDEO_CACHE" 2>/dev/null)"
+		json_add_int "video_updated_at" "$video_updated_at"
+		# patch: add by sun.wang end
+		json_dump
+		json_cleanup
+		exit 0
+		;;
+	# patch: add by sun.wang end
 	esac
 	;;
 esac

@@ -6,6 +6,18 @@
 readonly bg_path="/www/luci-static/argon/background"
 readonly tmp_path="/tmp/argon_background.tmp"
 
+# patch: add by sun.wang begin
+# A short clip is the largest thing an upload may be, so the ceiling keeps a
+# stray file from filling the overlay before it is moved into place.
+MAX_UPLOAD_BYTES="$(uci -q get argon.wallpaper.max_upload_bytes 2>/dev/null)"
+[ -n "$MAX_UPLOAD_BYTES" ] || \
+	MAX_UPLOAD_BYTES="$(uci -q get argon.@global[0].max_upload_bytes 2>/dev/null)"
+case "$MAX_UPLOAD_BYTES" in
+''|*[!0-9]*) MAX_UPLOAD_BYTES='67108864' ;;
+esac
+[ "$MAX_UPLOAD_BYTES" -ge 1048576 ] || MAX_UPLOAD_BYTES='67108864'
+# patch: add by sun.wang end
+
 valid_filename() {
 	case "$1" in
 		""|"."|".."|*/*|*\\*) return 1 ;;
@@ -73,6 +85,17 @@ case "$1" in
 			*.jpg|*.jpeg|*.png|*.gif|*.webp|*.mp4|*.webm) ;;
 			*) result 255; exit 0 ;;
 		esac
+
+		# patch: add by sun.wang begin
+		# Reject an oversized upload before it reaches the served directory.
+		# Result 2 lets the page tell the size apart from a failed move.
+		if [ -f "$tmp_path" ] && [ ! -L "$tmp_path" ] &&
+			[ "$(( $(wc -c < "$tmp_path") ))" -gt "$MAX_UPLOAD_BYTES" ]; then
+			rm -f "$tmp_path"
+			result 2
+			exit 0
+		fi
+		# patch: add by sun.wang end
 
 		if [ -f "$tmp_path" ] && [ ! -L "$tmp_path" ] &&
 			mkdir -p "$bg_path" && chmod 0644 "$tmp_path" &&

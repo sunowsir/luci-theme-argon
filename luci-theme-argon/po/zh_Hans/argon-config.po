@@ -28,6 +28,10 @@ msgstr "十六进制颜色值（默认：#483d8b）。"
 msgid "A HEX color (default: #5e72e4)."
 msgstr "十六进制颜色值（默认：#5e72e4）。"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
+msgstr "来自在线来源、用作背景的视频。因体积远大于图片，它与图片分开设置。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "操作"
@@ -40,9 +44,21 @@ msgstr "管理页毛玻璃"
 msgid "Admin page wallpaper"
 msgstr "管理页壁纸"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Advanced settings"
+msgstr "高级设置"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another refresh is still running."
+msgstr "另一次刷新仍在进行。"
+
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "有其他更新正在进行，请稍后重试。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another wallpaper"
+msgstr "换一张壁纸"
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -56,9 +72,17 @@ msgstr "Argon 主题设置"
 msgid "Argon theme configuration"
 msgstr "Argon 主题设置"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Ask the router for another wallpaper, or download the current one again."
+msgstr "让路由器换一张壁纸，或重新下载当前壁纸。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "自动"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "暂时无法自动安装。请下载安装包手动更新。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:208
 msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
@@ -72,6 +96,10 @@ msgstr "背景文件列表"
 msgid "Bing"
 msgstr "Bing"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Browser fetches it"
+msgstr "浏览器获取"
+
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Browser icon"
 msgstr "网站图标"
@@ -79,6 +107,10 @@ msgstr "网站图标"
 #: htdocs/luci-static/resources/view/argon-config.js:154
 msgid "Built-in"
 msgstr "内置"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Cancel"
+msgstr "取消"
 
 #: htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Centered card"
@@ -88,9 +120,25 @@ msgstr "居中卡片"
 msgid "Changes apply immediately. Reload open pages to update their icons."
 msgstr "更改立即生效。请刷新已打开的页面以更新图标。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Checking for updates..."
+msgstr "正在检查更新..."
+
 #: htdocs/luci-static/resources/view/argon-config.js:121
 msgid "Classic sidebar"
 msgstr "经典侧栏"
+
+#: ucode/template/themes/argon/header.ut:46
+msgid "Close"
+msgstr "关闭"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Current version"
+msgstr "当前版本"
 
 #: htdocs/luci-static/resources/view/argon-config.js:210
 #: htdocs/luci-static/resources/view/argon-config.js:229
@@ -122,6 +170,38 @@ msgstr "删除"
 #: htdocs/luci-static/resources/argon-sshkeys.js:34
 msgid "Delete key"
 msgstr "删除密钥"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Delivery: %s"
+msgstr "投递方式：%s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Detailed"
+msgstr "详细"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download again"
+msgstr "重新下载"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "下载失败。请检查路由器与 GitHub 的连接后重试。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download package"
+msgstr "下载安装包"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download timeout"
+msgstr "下载超时"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Downloading the update..."
+msgstr "正在下载更新..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Errors only"
+msgstr "仅错误"
 
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "Expecting: %s"
@@ -160,6 +240,10 @@ msgstr "跟随亮色模式"
 msgid "Follow system"
 msgstr "跟随系统"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Follow the storage"
+msgstr "跟随存储类型"
+
 #: ucode/template/themes/argon/header.ut:70
 msgid "Go to password configuration..."
 msgstr "转到密码配置…"
@@ -175,6 +259,26 @@ msgstr "授予 luci-theme-argon 访问 UCI 配置的权限"
 #: htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
 msgstr "设置 Argon 主题登录页的模糊程度和透明度，管理背景图片与视频。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Hide advanced settings"
+msgstr "收起高级设置"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "How much the wallpaper service reports to the system log."
+msgstr "壁纸服务向系统日志报告的详细程度。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation failed. See the installation log for details."
+msgstr "安装失败。请查看安装日志了解详情。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation log"
+msgstr "安装日志"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installing the update. Please wait..."
+msgstr "正在安装更新，请稍候..."
 
 #: htdocs/luci-static/resources/argon/branding.js:60
 msgid "Invalid PNG image or dimensions."
@@ -193,6 +297,18 @@ msgstr "需要 JavaScript！"
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "数值越大越模糊（建议使用 1 或 10）。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Last checked: %s"
+msgstr "上次检查：%s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Last refresh: %s"
+msgstr "上次刷新：%s"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Latest stable version"
+msgstr "最新稳定版"
+
 #: htdocs/luci-static/resources/argon-appearance.js:43
 #: htdocs/luci-static/resources/view/argon-config.js:169
 msgid "Light mode"
@@ -201,6 +317,10 @@ msgstr "亮色模式"
 #: ucode/template/themes/argon/login_form.ut:55
 msgid "Log in"
 msgstr "登录"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Log level"
+msgstr "日志级别"
 
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Login logo"
@@ -226,6 +346,15 @@ msgstr "修改时间"
 msgid "Mute background video"
 msgstr "背景视频静音"
 
+#: ucode/template/themes/argon/header.ut:43
+msgid "Navigation"
+msgstr "导航"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Next automatic refresh in %d seconds"
+msgstr "下次自动刷新还有 %d 秒"
+
 #: htdocs/luci-static/resources/view/argon-config.js:340
 msgid "No files found."
 msgstr "没有找到文件。"
@@ -234,14 +363,95 @@ msgstr "没有找到文件。"
 msgid "No password set!"
 msgstr "未设置密码！"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "No release notes were published."
+msgstr "此版本未提供更新日志。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "None"
+msgstr "无"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Normal"
+msgstr "普通"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not checked yet."
+msgstr "尚未检查。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not enough free space to install the update."
+msgstr "可用空间不足，无法安装更新。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Online video"
+msgstr "在线视频"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "使用 Pexels 时需要，图片与视频通用一把 key。"
+
+
+
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "一段来自网络源的在线视频，作为背景使用，取代图片。"
+
+
+
+msgid "Video refreshed: %s"
+msgstr "视频已更新：%s"
+
+
+
+msgid "Video: %s"
+msgstr "视频：%s"
+
+
+
+msgid "Download video again"
+msgstr "重新下载视频"
+
+
+
+msgid "Another video"
+msgstr "换一个视频"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Refreshed: %s"
+msgstr "已更新：%s"
+
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "还没有存储视频。保存设置后会下载一段。"
+
+msgid "Background type"
+msgstr "背景类型"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "登录页面板背后显示什么：无、图片、或视频。"
+
+
+
+
+
+
+
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
 msgstr "支持 PNG，每边 16–1024 像素，最大 1 MiB。网站图标须为正方形。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Package verification failed. Check for updates and try again."
+msgstr "安装包校验失败。请重新检查更新后重试。"
 
 #: ucode/template/themes/argon/login_form.ut:27
 #: ucode/template/themes/argon/login_form.ut:28
 msgid "Password"
 msgstr "密码"
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Pause background video"
+msgstr "暂停背景视频"
 
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:163
@@ -249,11 +459,27 @@ msgid "Pexels"
 msgstr "Pexels"
 # patch: modify by sun.wang end
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pexels API access key"
+msgstr "Pexels API 访问密钥"
+
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:164
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Play background video"
+msgstr "播放背景视频"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Please wait %d seconds before asking again."
+msgstr "请等待 %d 秒后再试。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Preparing the update..."
+msgstr "正在准备更新..."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
 msgid "Primary color"
@@ -263,6 +489,10 @@ msgstr "主色"
 msgid "Public key"
 msgstr "公钥"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Quiet"
+msgstr "安静"
+
 #: htdocs/luci-static/resources/argon-appearance.js:67
 msgid "Read-only"
 msgstr "只读"
@@ -270,6 +500,26 @@ msgstr "只读"
 #: htdocs/luci-static/resources/argon-overview.js:34
 msgid "Received bytes"
 msgstr "已接收字节数"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Refresh cooldown"
+msgstr "刷新冷却"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "版本信息已变化或过期。请重新检查更新。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release notes"
+msgstr "更新日志"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Reload page"
+msgstr "重新加载页面"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pexels wallpapers."
+msgstr "使用 Pexels 壁纸时必填。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -279,6 +529,10 @@ msgstr "使用 Unsplash 壁纸时必须填写。"
 msgid "Restore default"
 msgstr "恢复默认"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Router stores it"
+msgstr "路由器存储"
+
 #: htdocs/luci-static/resources/view/argon-config.js:263
 msgid "Save current settings"
 msgstr "保存当前设置"
@@ -287,13 +541,81 @@ msgstr "保存当前设置"
 msgid "Save settings"
 msgstr "保存设置"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Save the settings to use the new source."
+msgstr "保存设置后才会使用新的来源。"
+
 #: htdocs/luci-static/resources/argon-appearance.js:137
 msgid "Saving theme mode…"
 msgstr "正在保存主题模式…"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds a wallpaper download may take."
+msgstr "壁纸下载允许的秒数。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds between two manual wallpaper refreshes."
+msgstr "两次手动刷新之间的间隔秒数。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Settings for the wallpaper service that rarely need changing."
+msgstr "壁纸服务中很少需要改动的设置。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Show advanced settings"
+msgstr "展开高级设置"
+
 #: htdocs/luci-static/resources/view/argon-config.js:314
 msgid "Size"
 msgstr "大小"
+
+#: ucode/template/themes/argon/header.ut
+msgid "Skip to content"
+msgstr "跳至主要内容"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Source: %s"
+msgstr "来源：%s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The built-in wallpaper is in use."
+msgstr "当前使用内置壁纸。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The file is too large to upload."
+msgstr "文件太大，无法上传。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version has changed. Check for updates again."
+msgstr "已安装版本发生变化。请重新检查更新。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version is newer than the latest stable release."
+msgstr "本地安装版本高于最新稳定版。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The refresh is taking longer than usual."
+msgstr "本次刷新耗时比平时长。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "将使用系统包管理器更新主题，并保留当前 Argon 配置。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "更新已中断。重试前请检查已安装的版本。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper could not be refreshed."
+msgstr "壁纸刷新失败。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper service did not answer."
+msgstr "壁纸服务没有响应。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper was updated."
+msgstr "壁纸已更新。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -310,9 +632,17 @@ msgstr "主题模式"
 msgid "Theme mode saved."
 msgstr "主题模式已保存。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Theme updates"
+msgstr "主题更新"
+
 #: ucode/template/themes/argon/header.ut:68
 msgid "There is no password set on this router. Please configure a root password to protect the web interface."
 msgstr "尚未设置密码。请设置管理员密码以保护此设备。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This source needs an API access key. Save it first."
+msgstr "该来源需要 API 密钥，请先保存。"
 
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
@@ -322,13 +652,29 @@ msgstr "展开或收起导航"
 msgid "Transmitted bytes"
 msgstr "已发送字节数"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Try again after %s."
+msgstr "请在 %s 后重试。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:171
 msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
 msgstr "关闭此项也会隐藏管理页壁纸，并恢复管理页的默认外观。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "检查更新失败。请检查路由器的网络连接后重试。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to compare this version. View the release for details."
+msgstr "无法比较此版本。请查看发布页了解详情。"
+
 #: htdocs/luci-static/resources/argon/branding.js:110
 msgid "Unable to load custom branding. Reload this page or reinstall the theme."
 msgstr "无法加载自定义图标。请刷新页面或重新安装主题。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "无法读取更新进度，正在重新连接..."
 
 #: htdocs/luci-static/resources/argon/branding.js:64
 msgid "Unable to save custom branding."
@@ -338,6 +684,14 @@ msgstr "无法保存自定义图标。"
 msgid "Unable to save theme mode. Please try again."
 msgstr "无法保存主题模式，请重试。"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "无法开始更新。请重新检查更新后重试。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unknown version"
+msgstr "未知版本"
+
 #: htdocs/luci-static/resources/view/argon-config.js:156
 msgid "Unsplash"
 msgstr "Unsplash"
@@ -345,6 +699,22 @@ msgstr "Unsplash"
 #: htdocs/luci-static/resources/view/argon-config.js:161
 msgid "Unsplash API access key"
 msgstr "Unsplash API 访问密钥"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update Argon to %s?"
+msgstr "将 Argon 更新到 %s？"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update available."
+msgstr "有可用更新。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update installed. Reload the page to use the new version."
+msgstr "更新已安装。请重新加载页面以使用新版本。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update now"
+msgstr "立即更新"
 
 #: htdocs/luci-static/resources/argon/branding.js:97
 msgid "Upload PNG..."
@@ -375,11 +745,53 @@ msgstr "默认两种模式共用透明度和模糊程度，也可以单独设置
 msgid "Username"
 msgstr "用户名"
 
-# patch: delete by sun.wang
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Verifying the package..."
+msgstr "正在校验安装包..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video search"
+msgstr "视频搜索词"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "View release"
+msgstr "查看发布页"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper"
+msgstr "壁纸"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper delivery"
+msgstr "壁纸投递方式"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper height"
+msgstr "壁纸高度"
 
 #: htdocs/luci-static/resources/view/argon-config.js:153
 msgid "Wallpaper source"
 msgstr "壁纸来源"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper width"
+msgstr "壁纸宽度"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Warnings and errors"
+msgstr "警告与错误"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "What the online video should show."
+msgstr "在线视频要展示的内容。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source."
+msgstr "图片的来源方式：路由器存储并提供，或浏览器直接向来源获取。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Working..."
+msgstr "处理中…"
 
 #: htdocs/luci-static/resources/view/argon-config.js:279
 msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
@@ -388,6 +800,10 @@ msgstr "你可以上传 gif/jpg/mp4/png/webm/webp 等格式的文件，以创建
 #: ucode/template/themes/argon/header.ut:78
 msgid "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "必须开启浏览器的 JavaScript 支持，否则 LuCI 无法正常工作。"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Your theme is up to date."
+msgstr "主题已是最新版本。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:253
 msgid "[Dark mode] Frosted Glass Radius"
@@ -404,179 +820,3 @@ msgstr "[暗色模式] 透明度"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "有效的十六进制颜色值"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release notes"
-msgstr "更新日志"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "View release"
-msgstr "查看发布页"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download package"
-msgstr "下载安装包"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Check for updates"
-msgstr "检查更新"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Current version"
-msgstr "当前版本"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Latest stable version"
-msgstr "最新稳定版"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unknown version"
-msgstr "未知版本"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not checked yet."
-msgstr "尚未检查。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Checking for updates..."
-msgstr "正在检查更新..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Last checked: %s"
-msgstr "上次检查：%s"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "No release notes were published."
-msgstr "此版本未提供更新日志。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to check for updates. Check the router's network connection and try again."
-msgstr "检查更新失败。请检查路由器的网络连接后重试。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to compare this version. View the release for details."
-msgstr "无法比较此版本。请查看发布页了解详情。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update available."
-msgstr "有可用更新。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Your theme is up to date."
-msgstr "主题已是最新版本。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version is newer than the latest stable release."
-msgstr "本地安装版本高于最新稳定版。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Theme updates"
-msgstr "主题更新"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update now"
-msgstr "立即更新"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Reload page"
-msgstr "重新加载页面"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Automatic installation is unavailable. Download the package to update manually."
-msgstr "暂时无法自动安装。请下载安装包手动更新。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation log"
-msgstr "安装日志"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Preparing the update..."
-msgstr "正在准备更新..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Downloading the update..."
-msgstr "正在下载更新..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Verifying the package..."
-msgstr "正在校验安装包..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installing the update. Please wait..."
-msgstr "正在安装更新，请稍候..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update installed. Reload the page to use the new version."
-msgstr "更新已安装。请重新加载页面以使用新版本。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download failed. Check the router's connection to GitHub and try again."
-msgstr "下载失败。请检查路由器与 GitHub 的连接后重试。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Package verification failed. Check for updates and try again."
-msgstr "安装包校验失败。请重新检查更新后重试。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not enough free space to install the update."
-msgstr "可用空间不足，无法安装更新。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version has changed. Check for updates again."
-msgstr "已安装版本发生变化。请重新检查更新。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release information has changed or expired. Check for updates again."
-msgstr "版本信息已变化或过期。请重新检查更新。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The update was interrupted. Check the installed version before trying again."
-msgstr "更新已中断。重试前请检查已安装的版本。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation failed. See the installation log for details."
-msgstr "安装失败。请查看安装日志了解详情。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to read update progress. Reconnecting..."
-msgstr "无法读取更新进度，正在重新连接..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to start the update. Check for updates and try again."
-msgstr "无法开始更新。请重新检查更新后重试。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update Argon to %s?"
-msgstr "将 Argon 更新到 %s？"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
-msgstr "将使用系统包管理器更新主题，并保留当前 Argon 配置。"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Cancel"
-msgstr "取消"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Try again after %s."
-msgstr "请在 %s 后重试。"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Play background video"
-msgstr "播放背景视频"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Pause background video"
-msgstr "暂停背景视频"
-
-#: ucode/template/themes/argon/header.ut
-msgid "Skip to content"
-msgstr "跳至主要内容"
-
-#: ucode/template/themes/argon/header.ut:46
-msgid "Close"
-msgstr "关闭"
-
-#: ucode/template/themes/argon/header.ut:43
-msgid "Navigation"
-msgstr "导航"

@@ -26,6 +26,10 @@ msgstr "Колір у форматі HEX (типово: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "Колір у форматі HEX (типово: #5e72e4)."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
+msgstr "Відео з мережевого джерела як тло. Воно зберігається окремо від зображення, бо значно більше."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Дія"
@@ -38,9 +42,21 @@ msgstr "Ефект матового скла сторінок адміністр
 msgid "Admin page wallpaper"
 msgstr "Шпалери сторінок адміністрування"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Advanced settings"
+msgstr "Додаткові налаштування"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another refresh is still running."
+msgstr "Інше оновлення ще триває."
+
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Триває інше оновлення. Спробуйте пізніше."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another wallpaper"
+msgstr "Інші шпалери"
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -54,9 +70,17 @@ msgstr "Налаштування Argon"
 msgid "Argon theme configuration"
 msgstr "Налаштування теми Argon"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Ask the router for another wallpaper, or download the current one again."
+msgstr "Попросити роутер інші шпалери або знову завантажити поточні."
+
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Автоматично"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "Автоматичне встановлення недоступне. Завантажте пакунок для оновлення вручну."
 
 #: htdocs/luci-static/resources/view/argon-config.js:208
 msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
@@ -70,6 +94,10 @@ msgstr "Список файлів тла"
 msgid "Bing"
 msgstr "Bing"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Browser fetches it"
+msgstr "Браузер забирає"
+
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Browser icon"
 msgstr "Піктограма браузера"
@@ -77,6 +105,10 @@ msgstr "Піктограма браузера"
 #: htdocs/luci-static/resources/view/argon-config.js:154
 msgid "Built-in"
 msgstr "Вбудоване"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Cancel"
+msgstr "Скасувати"
 
 #: htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Centered card"
@@ -86,9 +118,25 @@ msgstr "Картка по центру"
 msgid "Changes apply immediately. Reload open pages to update their icons."
 msgstr "Зміни застосовуються одразу. Перезавантажте відкриті сторінки, щоб оновити їхні піктограми."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Checking for updates..."
+msgstr "Перевірка оновлень..."
+
 #: htdocs/luci-static/resources/view/argon-config.js:121
 msgid "Classic sidebar"
 msgstr "Класична бічна панель"
+
+#: ucode/template/themes/argon/header.ut:46
+msgid "Close"
+msgstr "Закрити"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Current version"
+msgstr "Поточна версія"
 
 #: htdocs/luci-static/resources/view/argon-config.js:210
 #: htdocs/luci-static/resources/view/argon-config.js:229
@@ -120,6 +168,38 @@ msgstr "Видалити"
 #: htdocs/luci-static/resources/argon-sshkeys.js:34
 msgid "Delete key"
 msgstr "Видалити ключ"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Delivery: %s"
+msgstr "Доставка: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Detailed"
+msgstr "Докладний"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download again"
+msgstr "Завантажити знову"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "Помилка завантаження. Перевірте з’єднання маршрутизатора з GitHub і повторіть спробу."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download package"
+msgstr "Завантажити пакунок"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download timeout"
+msgstr "Час очікування завантаження"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Downloading the update..."
+msgstr "Завантаження оновлення..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Errors only"
+msgstr "Лише помилки"
 
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "Expecting: %s"
@@ -158,6 +238,10 @@ msgstr "Як у світлому режимі"
 msgid "Follow system"
 msgstr "Як у системі"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Follow the storage"
+msgstr "За типом сховища"
+
 #: ucode/template/themes/argon/header.ut:70
 msgid "Go to password configuration..."
 msgstr "Перейти до конфігурування пароля…"
@@ -173,6 +257,26 @@ msgstr "Надати luci-theme-argon доступ до UCI"
 #: htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
 msgstr "Тут можна налаштувати розмиття та прозорість сторінки входу теми Argon, а також керувати фоновими зображеннями та відео."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Hide advanced settings"
+msgstr "Сховати додаткові налаштування"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "How much the wallpaper service reports to the system log."
+msgstr "Наскільки докладно служба шпалер пише до системного журналу."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation failed. See the installation log for details."
+msgstr "Помилка встановлення. Докладніше в журналі встановлення."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation log"
+msgstr "Журнал встановлення"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installing the update. Please wait..."
+msgstr "Встановлення оновлення. Зачекайте..."
 
 #: htdocs/luci-static/resources/argon/branding.js:60
 msgid "Invalid PNG image or dimensions."
@@ -191,6 +295,18 @@ msgstr "Потрібен JavaScript!"
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Більше значення посилює розмиття (рекомендовано: чітко: 1 або розмито: 10)."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Last checked: %s"
+msgstr "Остання перевірка: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Last refresh: %s"
+msgstr "Останнє оновлення: %s"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Latest stable version"
+msgstr "Остання стабільна версія"
+
 #: htdocs/luci-static/resources/argon-appearance.js:43
 #: htdocs/luci-static/resources/view/argon-config.js:169
 msgid "Light mode"
@@ -199,6 +315,10 @@ msgstr "Світлий режим"
 #: ucode/template/themes/argon/login_form.ut:55
 msgid "Log in"
 msgstr "Увійти"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Log level"
+msgstr "Рівень журналювання"
 
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Login logo"
@@ -224,6 +344,15 @@ msgstr "Дата зміни"
 msgid "Mute background video"
 msgstr "Вимкнути звук фонового відео"
 
+#: ucode/template/themes/argon/header.ut:43
+msgid "Navigation"
+msgstr "Навігація"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Next automatic refresh in %d seconds"
+msgstr "Наступне автооновлення через %d с"
+
 #: htdocs/luci-static/resources/view/argon-config.js:340
 msgid "No files found."
 msgstr "Файлів не знайдено."
@@ -232,14 +361,95 @@ msgstr "Файлів не знайдено."
 msgid "No password set!"
 msgstr "Пароль не встановлено!"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "No release notes were published."
+msgstr "Примітки до цього випуску не опубліковані."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "None"
+msgstr "Немає"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Normal"
+msgstr "Звичайний"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not checked yet."
+msgstr "Перевірку ще не виконано."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not enough free space to install the update."
+msgstr "Недостатньо вільного місця для встановлення оновлення."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Online video"
+msgstr "Відео з мережі"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Потрібно при використанні Pexels, для зображень або для відео. Один ключ покриває обидва."
+
+
+
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Відео з онлайн-джерела, використовується як фон замість зображення."
+
+
+
+msgid "Video refreshed: %s"
+msgstr "Оновлено відео: %s"
+
+
+
+msgid "Video: %s"
+msgstr "Відео: %s"
+
+
+
+msgid "Download video again"
+msgstr "Завантажити відео знову"
+
+
+
+msgid "Another video"
+msgstr "Інше відео"
+
+msgid "Video"
+msgstr "Відео"
+
+msgid "Refreshed: %s"
+msgstr "Оновлено: %s"
+
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Ще немає збереженого відео. Збережіть налаштування, щоб завантажити відео."
+
+msgid "Background type"
+msgstr "Тип фону"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Що сторінка входу показує за своїм панеллю: нічого, зображення або відео."
+
+
+
+
+
+
+
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
 msgstr "Зображення PNG, 16–1024 пікселів на сторону, до 1 MiB. Піктограми браузера мають бути квадратними."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Package verification failed. Check for updates and try again."
+msgstr "Перевірку пакунка не пройдено. Перевірте оновлення та повторіть спробу."
 
 #: ucode/template/themes/argon/login_form.ut:27
 #: ucode/template/themes/argon/login_form.ut:28
 msgid "Password"
 msgstr "Пароль"
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Pause background video"
+msgstr "Призупинити фонове відео"
 
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:163
@@ -247,11 +457,27 @@ msgid "Pexels"
 msgstr "Pexels"
 # patch: modify by sun.wang end
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pexels API access key"
+msgstr "Ключ доступу до API Pexels"
+
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:164
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Play background video"
+msgstr "Відтворити фонове відео"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Please wait %d seconds before asking again."
+msgstr "Зачекайте %d секунд перед новою спробою."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Preparing the update..."
+msgstr "Підготовка оновлення..."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
 msgid "Primary color"
@@ -261,6 +487,10 @@ msgstr "Основний колір"
 msgid "Public key"
 msgstr "Відкритий ключ"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Quiet"
+msgstr "Тихо"
+
 #: htdocs/luci-static/resources/argon-appearance.js:67
 msgid "Read-only"
 msgstr "Лише читання"
@@ -268,6 +498,26 @@ msgstr "Лише читання"
 #: htdocs/luci-static/resources/argon-overview.js:34
 msgid "Received bytes"
 msgstr "Отримано байт"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Refresh cooldown"
+msgstr "Інтервал оновлення"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "Відомості про випуск змінилися або застаріли. Перевірте оновлення ще раз."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release notes"
+msgstr "Примітки до випуску"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Reload page"
+msgstr "Перезавантажити сторінку"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pexels wallpapers."
+msgstr "Потрібен для шпалер Pexels."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -277,6 +527,10 @@ msgstr "Потрібен для використання шпалер Unsplash."
 msgid "Restore default"
 msgstr "Відновити типові"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Router stores it"
+msgstr "Роутер зберігає"
+
 #: htdocs/luci-static/resources/view/argon-config.js:263
 msgid "Save current settings"
 msgstr "Зберегти поточні налаштування"
@@ -285,13 +539,81 @@ msgstr "Зберегти поточні налаштування"
 msgid "Save settings"
 msgstr "Зберегти налаштування"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Save the settings to use the new source."
+msgstr "Збережіть налаштування, щоб використовувати нове джерело."
+
 #: htdocs/luci-static/resources/argon-appearance.js:137
 msgid "Saving theme mode…"
 msgstr "Збереження режиму теми…"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds a wallpaper download may take."
+msgstr "Скільки секунд може тривати завантаження шпалер."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds between two manual wallpaper refreshes."
+msgstr "Секунд між двома ручними оновленнями."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Settings for the wallpaper service that rarely need changing."
+msgstr "Налаштування служби шпалер, які рідко потребують змін."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Show advanced settings"
+msgstr "Показати додаткові налаштування"
+
 #: htdocs/luci-static/resources/view/argon-config.js:314
 msgid "Size"
 msgstr "Розмір"
+
+#: ucode/template/themes/argon/header.ut
+msgid "Skip to content"
+msgstr "Перейти до вмісту"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Source: %s"
+msgstr "Джерело: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The built-in wallpaper is in use."
+msgstr "Використовуються вбудовані шпалери."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The file is too large to upload."
+msgstr "Файл завеликий для завантаження."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version has changed. Check for updates again."
+msgstr "Встановлена версія змінилася. Перевірте оновлення ще раз."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version is newer than the latest stable release."
+msgstr "Встановлена версія новіша за останній стабільний випуск."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The refresh is taking longer than usual."
+msgstr "Оновлення триває довше, ніж зазвичай."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "Тему буде оновлено системним менеджером пакунків. Ваші налаштування Argon буде збережено."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "Оновлення перервано. Перед повторною спробою перевірте встановлену версію."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper could not be refreshed."
+msgstr "Не вдалося оновити шпалери."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper service did not answer."
+msgstr "Служба шпалер не відповіла."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper was updated."
+msgstr "Шпалери оновлено."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -308,9 +630,17 @@ msgstr "Режим теми"
 msgid "Theme mode saved."
 msgstr "Режим теми збережено."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Theme updates"
+msgstr "Оновлення теми"
+
 #: ucode/template/themes/argon/header.ut:68
 msgid "There is no password set on this router. Please configure a root password to protect the web interface."
 msgstr "Цей маршрутизатор не має пароля. Встановіть пароль, щоб захистити веб-інтерфейс."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This source needs an API access key. Save it first."
+msgstr "Для цього джерела потрібен ключ доступу до API. Спочатку збережіть його."
 
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
@@ -320,13 +650,29 @@ msgstr "Показати або приховати навігацію"
 msgid "Transmitted bytes"
 msgstr "Передані байти"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Try again after %s."
+msgstr "Спробуйте ще раз після %s."
+
 #: htdocs/luci-static/resources/view/argon-config.js:171
 msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
 msgstr "Вимкнення цієї опції також приховує шпалери сторінок адміністрування та відновлює стандартний вигляд адміністрування."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "Не вдалося перевірити оновлення. Перевірте мережеве підключення маршрутизатора та спробуйте ще раз."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to compare this version. View the release for details."
+msgstr "Не вдалося порівняти цю версію. Докладніше на сторінці випуску."
+
 #: htdocs/luci-static/resources/argon/branding.js:110
 msgid "Unable to load custom branding. Reload this page or reinstall the theme."
 msgstr "Не вдалося завантажити власні значки. Оновіть цю сторінку або перевстановіть тему."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "Не вдалося прочитати перебіг оновлення. Повторне підключення..."
 
 #: htdocs/luci-static/resources/argon/branding.js:64
 msgid "Unable to save custom branding."
@@ -336,6 +682,14 @@ msgstr "Не вдалося зберегти власні піктограми."
 msgid "Unable to save theme mode. Please try again."
 msgstr "Не вдалося зберегти режим теми. Спробуйте ще раз."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "Не вдалося почати оновлення. Перевірте оновлення та повторіть спробу."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unknown version"
+msgstr "Невідома версія"
+
 #: htdocs/luci-static/resources/view/argon-config.js:156
 msgid "Unsplash"
 msgstr "Unsplash"
@@ -343,6 +697,22 @@ msgstr "Unsplash"
 #: htdocs/luci-static/resources/view/argon-config.js:161
 msgid "Unsplash API access key"
 msgstr "Ключ доступу до API Unsplash"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update Argon to %s?"
+msgstr "Оновити Argon до %s?"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update available."
+msgstr "Доступне оновлення."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update installed. Reload the page to use the new version."
+msgstr "Оновлення встановлено. Перезавантажте сторінку, щоб використовувати нову версію."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update now"
+msgstr "Оновити зараз"
 
 #: htdocs/luci-static/resources/argon/branding.js:97
 msgid "Upload PNG..."
@@ -373,11 +743,53 @@ msgstr "Використовувати однакову непрозорість
 msgid "Username"
 msgstr "Імʼя користувача"
 
-# patch: delete by sun.wang
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Verifying the package..."
+msgstr "Перевірка пакунка..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video search"
+msgstr "Пошук відео"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "View release"
+msgstr "Відкрити випуск"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper"
+msgstr "Шпалери"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper delivery"
+msgstr "Доставка шпалер"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper height"
+msgstr "Висота шпалер"
 
 #: htdocs/luci-static/resources/view/argon-config.js:153
 msgid "Wallpaper source"
 msgstr "Джерело шпалер"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper width"
+msgstr "Ширина шпалер"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Warnings and errors"
+msgstr "Попередження та помилки"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "What the online video should show."
+msgstr "Що має показувати відео з мережі."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source."
+msgstr "Звідки береться зображення: роутер зберігає й віддає його, або браузер забирає його просто з джерела."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Working..."
+msgstr "Виконується…"
 
 #: htdocs/luci-static/resources/view/argon-config.js:279
 msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
@@ -386,6 +798,10 @@ msgstr "Ви можете вивантажити файли у форматах 
 #: ucode/template/themes/argon/header.ut:78
 msgid "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "Вам слід увімкнути JavaScript у вашому браузері, або LuCI не буде працювати належним чином."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Your theme is up to date."
+msgstr "Тему оновлено до останньої версії."
 
 #: htdocs/luci-static/resources/view/argon-config.js:253
 msgid "[Dark mode] Frosted Glass Radius"
@@ -402,179 +818,3 @@ msgstr "[Темний режим] Прозорість"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "коректне значення кольору у форматі HEX"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release notes"
-msgstr "Примітки до випуску"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "View release"
-msgstr "Відкрити випуск"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download package"
-msgstr "Завантажити пакунок"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Check for updates"
-msgstr "Перевірити оновлення"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Current version"
-msgstr "Поточна версія"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Latest stable version"
-msgstr "Остання стабільна версія"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unknown version"
-msgstr "Невідома версія"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not checked yet."
-msgstr "Перевірку ще не виконано."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Checking for updates..."
-msgstr "Перевірка оновлень..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Last checked: %s"
-msgstr "Остання перевірка: %s"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "No release notes were published."
-msgstr "Примітки до цього випуску не опубліковані."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to check for updates. Check the router's network connection and try again."
-msgstr "Не вдалося перевірити оновлення. Перевірте мережеве підключення маршрутизатора та спробуйте ще раз."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to compare this version. View the release for details."
-msgstr "Не вдалося порівняти цю версію. Докладніше на сторінці випуску."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update available."
-msgstr "Доступне оновлення."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Your theme is up to date."
-msgstr "Тему оновлено до останньої версії."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version is newer than the latest stable release."
-msgstr "Встановлена версія новіша за останній стабільний випуск."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Theme updates"
-msgstr "Оновлення теми"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update now"
-msgstr "Оновити зараз"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Reload page"
-msgstr "Перезавантажити сторінку"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Automatic installation is unavailable. Download the package to update manually."
-msgstr "Автоматичне встановлення недоступне. Завантажте пакунок для оновлення вручну."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation log"
-msgstr "Журнал встановлення"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Preparing the update..."
-msgstr "Підготовка оновлення..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Downloading the update..."
-msgstr "Завантаження оновлення..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Verifying the package..."
-msgstr "Перевірка пакунка..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installing the update. Please wait..."
-msgstr "Встановлення оновлення. Зачекайте..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update installed. Reload the page to use the new version."
-msgstr "Оновлення встановлено. Перезавантажте сторінку, щоб використовувати нову версію."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download failed. Check the router's connection to GitHub and try again."
-msgstr "Помилка завантаження. Перевірте з’єднання маршрутизатора з GitHub і повторіть спробу."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Package verification failed. Check for updates and try again."
-msgstr "Перевірку пакунка не пройдено. Перевірте оновлення та повторіть спробу."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not enough free space to install the update."
-msgstr "Недостатньо вільного місця для встановлення оновлення."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version has changed. Check for updates again."
-msgstr "Встановлена версія змінилася. Перевірте оновлення ще раз."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release information has changed or expired. Check for updates again."
-msgstr "Відомості про випуск змінилися або застаріли. Перевірте оновлення ще раз."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The update was interrupted. Check the installed version before trying again."
-msgstr "Оновлення перервано. Перед повторною спробою перевірте встановлену версію."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation failed. See the installation log for details."
-msgstr "Помилка встановлення. Докладніше в журналі встановлення."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to read update progress. Reconnecting..."
-msgstr "Не вдалося прочитати перебіг оновлення. Повторне підключення..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to start the update. Check for updates and try again."
-msgstr "Не вдалося почати оновлення. Перевірте оновлення та повторіть спробу."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update Argon to %s?"
-msgstr "Оновити Argon до %s?"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
-msgstr "Тему буде оновлено системним менеджером пакунків. Ваші налаштування Argon буде збережено."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Cancel"
-msgstr "Скасувати"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Try again after %s."
-msgstr "Спробуйте ще раз після %s."
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Play background video"
-msgstr "Відтворити фонове відео"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Pause background video"
-msgstr "Призупинити фонове відео"
-
-#: ucode/template/themes/argon/header.ut
-msgid "Skip to content"
-msgstr "Перейти до вмісту"
-
-#: ucode/template/themes/argon/header.ut:46
-msgid "Close"
-msgstr "Закрити"
-
-#: ucode/template/themes/argon/header.ut:43
-msgid "Navigation"
-msgstr "Навігація"

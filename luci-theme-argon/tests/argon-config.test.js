@@ -47,7 +47,15 @@ function fixture(options = {}) {
 				const option = {
 					map: this, name, title, choices: {},
 					value(key, label) { this.choices[key] = label; },
-					depends(key, value) { this.dependency = [key, value]; },
+					depends(key, value) {
+					this.dependency = this.dependency || [];
+					// One call adds one entry.  Entries are alternatives of
+					// each other; the keys inside a single entry all have to
+					// hold, which is why pairs of facts travel together.
+					this.dependency.push(typeof key === 'object'
+						? { ...key }
+						: { [key]: value });
+				},
 					cbid(section) { return 'cbid.argon.' + section + '.' + name; },
 					triggerValidation() { state.events.push('validate-' + name); },
 					super(method, args) {
@@ -208,9 +216,55 @@ test('integrated defaults keep local wallpapers and expose a masked Unsplash key
  assert.equal(state.button('unsplash_api_key').password, true);
  assert.equal(state.button('unsplash_api_key').retain, true);
  assert.equal(state.button('unsplash_api_key').rmempty, true);
- assert.deepEqual(state.button('unsplash_api_key').dependency, ['online_wallpaper', 'unsplash']);
+ assert.deepEqual(state.button('unsplash_api_key').dependency,
+	[{ online_wallpaper: 'unsplash', bg_type: 'wallpaper' }]);
  for (const name of ['blur', 'blur_dark'])
   assert.equal(state.button(name).datatype, 'and(ufloat,range(0,100))');
+});
+
+// LuCI shows a field when any one dependency entry holds, and an entry holds
+// only when each of its keys matches, so this mirrors that rule.
+function isShown(dependency, values) {
+	return (dependency ?? []).some(entry =>
+		Object.entries(entry).every(([key, want]) => values[key] === want));
+}
+
+test('each API key field follows only the source that needs it', async () => {
+	const state = fixture();
+	await state.render();
+	const fields = ['unsplash_api_key', 'pexels_api_key', 'video_query', 'main_glass'];
+	const cases = [
+		// picture mode with Unsplash: only Unsplash's own key shows
+		[{ bg_type: 'wallpaper', online_wallpaper: 'unsplash', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: true, pexels_api_key: false, video_query: false, main_glass: true }],
+		// picture mode with Pexels: no stray Unsplash box beside it
+		[{ bg_type: 'wallpaper', online_wallpaper: 'pexels', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: true, video_query: false, main_glass: true }],
+		// sources that need no key at all
+		[{ bg_type: 'wallpaper', online_wallpaper: 'bing', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+		[{ bg_type: 'wallpaper', online_wallpaper: 'picsum', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+		[{ bg_type: 'wallpaper', online_wallpaper: 'none', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+		// video mode with a Pexels video: the shared key shows through the video
+		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'pexels', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: true, video_query: true, main_glass: false }],
+		// video mode without a Pexels video: nothing is asked for
+		[{ bg_type: 'video', online_wallpaper: 'unsplash', video_source: 'none', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: false }],
+		// no background at all
+		[{ bg_type: 'none', online_wallpaper: 'unsplash', video_source: 'pexels', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: false }],
+		// the glass effect rides on the admin wallpaper, not beside it; the
+		// key of the chosen source still shows, since it is unrelated
+		[{ bg_type: 'wallpaper', online_wallpaper: 'pexels', video_source: 'none', main_background: '0' },
+			{ unsplash_api_key: false, pexels_api_key: true, video_query: false, main_glass: false }]
+	];
+	for (const [values, want] of cases)
+		for (const name of fields)
+			assert.equal(isShown(state.button(name).dependency, values), want[name],
+				`${name} with ${JSON.stringify(values)}`);
 });
 
 test('read-only settings reject save, upload and delete handlers', async () => {
@@ -232,7 +286,7 @@ test('dark appearance selectors default to automatic/shared and retain hidden cu
 		assert.equal(state.button('dark_primary_mode').cfgvalue('global'), settings.dark_primary_mode || (settings.dark_primary ? 'custom' : 'auto'));
 		assert.equal(state.button('dark_glass_mode').cfgvalue('global'), settings.dark_glass_mode || (settings.blur_dark ? 'custom' : 'inherit'));
 		for (const [name, selector] of [['dark_primary', 'dark_primary_mode'], ['blur_dark', 'dark_glass_mode'], ['transparency_dark', 'dark_glass_mode']]) {
-			assert.deepEqual(state.button(name).dependency, [selector, 'custom']);
+			assert.deepEqual(state.button(name).dependency, [{ [selector]: 'custom' }]);
 			assert.equal(state.button(name).retain, true);
 		}
 	}

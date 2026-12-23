@@ -38,6 +38,14 @@
         height: 100%;
         object-fit: cover;
     }
+
+    // patch: add by sun.wang begin
+    // A video that also serves as the admin background keeps the picture's
+    // fill, so it covers the whole page the way .main-bg does.
+    video.main-bg {
+        display: block;
+    }
+    // patch: add by sun.wang end
 }
 
 .argon-background-controls {

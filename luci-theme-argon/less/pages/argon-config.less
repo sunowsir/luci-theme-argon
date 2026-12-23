@@ -239,4 +239,44 @@
       flex-shrink: 0;
     }
   }
+
+  // patch: add by sun.wang begin
+  // The refresh buttons and the line that reports their progress.
+  .argon-wallpaper-refresh {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--control-gap);
+  }
+
+  .argon-wallpaper-status {
+    color: var(--muted-text);
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+  // patch: add by sun.wang end
+
+  // patch: add by sun.wang begin
+  // The advanced settings fold away until they are needed.
+  .argon-advanced {
+    > summary {
+      cursor: pointer;
+      padding: var(--section-inset);
+      font-weight: 500;
+    }
+
+    > .cbi-section,
+    > .cbi-value {
+      padding-top: 0;
+    }
+  }
+  // patch: add by sun.wang end
+
+  // patch: add by sun.wang begin
+  // The settings that rarely need changing fold away. The rows stay where
+  // the page put them, so the form keeps saving the way it always did.
+  .cbi-map.argon-advanced-collapsed .cbi-value:has(.argon-advanced-item) {
+    display: none;
+  }
+  // patch: add by sun.wang end
 }

@@ -31,6 +31,362 @@ var callRenameArgon = rpc.declare({
 	expect: { '': {} }
 });
 
+/* patch: add by sun.wang begin */
+var callWallpaperNext = rpc.declare({
+	object: 'luci.argon_wallpaper',
+	method: 'next',
+	raise: true,
+	expect: { '': { result: 0, state: '', retry_at: 0 } }
+});
+
+var callWallpaperRedownload = rpc.declare({
+	object: 'luci.argon_wallpaper',
+	method: 'redownload',
+	raise: true,
+	expect: { '': { result: 0, state: '', retry_at: 0 } }
+});
+
+// patch: add by sun.wang begin
+// Ask the router for a newer video. It runs in the background like the
+// picture does, and reports through the same status line.
+var callVideoRefresh = rpc.declare({
+	object: 'luci.argon_wallpaper',
+	method: 'video_refresh',
+	raise: true,
+	expect: { '': { result: 0, state: '', retry_at: 0 } }
+});
+// patch: add by sun.wang end
+
+var callWallpaperStatus = rpc.declare({
+	object: 'luci.argon_wallpaper',
+	method: 'status',
+	raise: true,
+	expect: { '': { result: 0, state: '', detail: '', updated_at: 0, source: '', asked_source: '', key_ready: 0, next_refresh: 0, url: '', delivery: '' } }
+});
+
+// The page follows the settings it shows right now, so a button turns off as
+// soon as the source changes.
+var WALLPAPER_POLL_LIMIT = 20;
+
+// The control of the page that is on screen, and whether the fields it
+// follows are already watched.
+var wallpaperControl = null;
+var wallpaperFieldListener = false;
+
+// The two buttons ask the router for another wallpaper or for the current one
+// once more, and the line below reports what the service is doing.
+function wallpaperRefresh() {
+	var busy = false;
+	var timer = null;
+	var polls = 0;
+
+	var status = E('span', { 'class': 'argon-wallpaper-status' });
+	// patch: add by sun.wang begin
+	// The buttons follow the mode that is in use: in picture mode they ask
+	// for another wallpaper; in video mode they refresh the video.
+	// patch: add by sun.wang end
+	var next = E('button', { 'class': 'cbi-button cbi-button-action', type: 'button' },
+		_('Another wallpaper'));
+	var again = E('button', { 'class': 'cbi-button', type: 'button' },
+		_('Download again'));
+
+	function selectedSource() {
+		var select = document.querySelector('select[id$="online_wallpaper"]');
+
+		return select ? select.value : 'none';
+	}
+
+	// patch: add by sun.wang begin
+	function selectedBgType() {
+		var select = document.querySelector('select[id$="bg_type"]');
+
+		return select ? select.value : 'none';
+	}
+
+	function refreshButtons() {
+		if (selectedBgType() == 'video') {
+			next.textContent = _('Another video');
+			again.textContent = _('Download video again');
+		} else {
+			next.textContent = _('Another wallpaper');
+			again.textContent = _('Download again');
+		}
+	}
+	refreshButtons();
+
+		// patch: add by sun.wang begin
+		// The buttons live inside the picture's block, so they reword
+		// themselves whenever the background type select moves.
+		function watchSources() {
+			var v = document.querySelector('select[id$="bg_type"]');
+
+			// The select is only on the page once its block is drawn, so
+			// keep asking until it is, then wire it up once.
+			if (!v)
+				return window.setTimeout(watchSources, 100);
+			if (v.hasAttribute('data-argon-watch'))
+				return;
+			v.setAttribute('data-argon-watch', '1');
+			v.addEventListener('change', refreshButtons);
+			// The widget is drawn before the select reaches the page, so the
+			// first pass could not see it.  Reword now that it can.
+			refreshButtons();
+		}
+		watchSources();
+		// patch: add by sun.wang end
+
+	function setEnabled(value) {
+		next.disabled = !value;
+		again.disabled = !value;
+	}
+
+	function describeTime(stamp) {
+		return new Date(stamp * 1000).toLocaleTimeString();
+	}
+
+	// The stored picture keeps the same path, so the browser needs a fresh
+	// URL to leave its own copy behind.
+	function applyPicture(url) {
+		var holder = document.getElementById('main-bg');
+		var image = holder ? holder.querySelector('img') : null;
+
+		if (!image)
+			return;
+		// The router knows whether the picture comes from its own storage or
+		// from the source, so its answer is the address to use.
+		var base = url || image.src;
+
+		image.src = base.split('?')[0] + '?t=' + Date.now();
+	}
+
+	// The buttons follow the settings the router actually runs on, so the
+	// saved source and its key decide, not the pending form.
+	function updateAvailability() {
+		callWallpaperStatus().then(function(state) {
+			// patch: add by sun.wang begin
+			// When a video leads the page the picture's facts do not apply,
+			// so the line reports the video's own state instead.
+			if (selectedBgType() == 'video') {
+				if (state.video_url) {
+					setEnabled(true);
+					status.textContent = _('Video: Pexels · ' + _('Refreshed: %s'))
+						.format(describeTime(state.video_updated_at));
+				} else {
+					setEnabled(false);
+					status.textContent = _('No video is stored yet. Save the settings to download one.');
+				}
+				return;
+			}
+			// patch: add by sun.wang end
+			if (state.source === 'none') {
+				setEnabled(false);
+				status.textContent = _('The built-in wallpaper is in use.');
+				return;
+			}
+
+			// Only the saved key reaches the router, so the router alone can
+			// tell whether the source is able to answer.
+			if (!state.key_ready) {
+				setEnabled(false);
+				status.textContent = _('This source needs an API access key. Save it first.');
+				return;
+			}
+
+			if (selectedSource() !== state.source) {
+				setEnabled(false);
+				status.textContent = _('Save the settings to use the new source.');
+				return;
+			}
+
+			setEnabled(!busy);
+
+			if (!busy && state.state !== 'running')
+				showServiceState(state);
+		}).catch(function() {
+			setEnabled(!busy);
+		});
+	}
+
+	function stopPolling() {
+		if (timer !== null) {
+			window.clearTimeout(timer);
+			timer = null;
+		}
+	}
+
+	function poll() {
+		callWallpaperStatus().then(function(state) {
+			if (state.state === 'running' && polls < WALLPAPER_POLL_LIMIT) {
+				polls++;
+				timer = window.setTimeout(poll, 700);
+				return;
+			}
+
+			stopPolling();
+			busy = false;
+
+			if (state.state === 'running') {
+				status.textContent = _('The refresh is taking longer than usual.');
+				updateAvailability();
+				return;
+			}
+
+			if (state.state === 'done') {
+				status.textContent = _('The wallpaper was updated.');
+				applyPicture(state.url);
+				updateAvailability();
+				return;
+			}
+
+			if (state.state === 'busy') {
+				status.textContent = _('Another refresh is still running.');
+				updateAvailability();
+				return;
+			}
+
+			status.textContent = _('The wallpaper could not be refreshed.');
+			updateAvailability();
+		}).catch(function() {
+			stopPolling();
+			busy = false;
+			status.textContent = _('The wallpaper service did not answer.');
+			updateAvailability();
+		});
+	}
+
+	function run(call) {
+		if (busy)
+			return;
+
+		busy = true;
+		polls = 0;
+		setEnabled(false);
+		status.textContent = _('Working...');
+
+		call().then(function(result) {
+			if (result.result === 3) {
+				busy = false;
+				status.textContent = _('Please wait %d seconds before asking again.')
+					.format(result.retry_at || 0);
+				updateAvailability();
+				return;
+			}
+
+			if (result.result !== 0) {
+				busy = false;
+				status.textContent = _('The wallpaper could not be refreshed.');
+				updateAvailability();
+				return;
+			}
+
+			poll();
+		}).catch(function() {
+			busy = false;
+			status.textContent = _('The wallpaper service did not answer.');
+			updateAvailability();
+		});
+	}
+
+	// patch: add by sun.wang begin
+	next.addEventListener('click', function() {
+		if (selectedBgType() == 'video')
+			run(callVideoRefresh);
+		else
+			run(callWallpaperNext);
+	});
+	again.addEventListener('click', function() {
+		if (selectedBgType() == 'video')
+			run(callVideoRefresh);
+		else
+			run(callWallpaperRedownload);
+	});
+	// patch: add by sun.wang end
+
+	// A hidden page has no use for the running job, and the browser throttles
+	// the timers of a hidden page anyway.
+	document.addEventListener('visibilitychange', function() {
+		if (document.hidden)
+			stopPolling();
+		else if (busy && timer === null)
+			poll();
+	});
+
+	wallpaperControl = { update: updateAvailability };
+
+	// The fields the buttons follow may appear and disappear while the page
+	// is on screen, so the page as a whole is watched instead of the fields
+	// themselves.
+	if (!wallpaperFieldListener) {
+		wallpaperFieldListener = true;
+
+		var onFieldChange = function(ev) {
+			var node = ev.target;
+
+			if (!node || !node.id || !/(^|[._])(online_wallpaper|pexels_api_key|bg_type)$/.test(node.id))
+				return;
+			// The dependent fields are redrawn after the change, so the
+			// answer is read a moment later.
+			window.setTimeout(function() {
+				if (wallpaperControl)
+					wallpaperControl.update();
+			}, 50);
+		};
+
+		document.addEventListener('change', onFieldChange, true);
+		document.addEventListener('input', onFieldChange, true);
+	}
+
+	// The fields the buttons follow are rendered before this one, but the
+	// section is only attached to the page afterwards.
+	window.setTimeout(function() {
+		updateAvailability();
+
+		callWallpaperStatus().then(function(state) {
+			if (state.state === 'running') {
+				busy = true;
+				polls = 0;
+				poll();
+				return;
+			}
+			if (state.state === 'done' || state.state === 'failed')
+				showServiceState(state);
+		}).catch(function() {});
+	}, 0);
+
+	function showServiceState(state) {
+		var parts = [];
+
+		// patch: add by sun.wang begin
+		// The status line shows the facts of the background that is in
+		// front: when a video leads the page it reports the video's own
+		// facts instead of the picture's.
+		// patch: add by sun.wang end
+
+		if (selectedBgType() == 'video') {
+			parts.push(_('Video: %s').format('Pexels'));
+			if (state.video_url)
+				parts.push(_('Video refreshed: %s').format(describeTime(state.video_updated_at)));
+		} else {
+			if (state.source && state.source !== 'none')
+				parts.push(_('Source: %s').format(state.source));
+			if (state.delivery)
+				parts.push(_('Delivery: %s').format(state.delivery));
+			if (state.updated_at)
+				parts.push(_('Last refresh: %s').format(describeTime(state.updated_at)));
+			if (state.next_refresh)
+				parts.push(_('Next automatic refresh in %d seconds').format(state.next_refresh));
+		}
+
+		if (parts.length)
+			status.textContent = parts.join(' · ');
+	}
+
+	return E('div', { 'class': 'argon-wallpaper-refresh' }, [
+		E('div', { 'class': 'cbi-value-field' }, [ next, ' ', again, ' ', status ])
+	]);
+}
+/* patch: add by sun.wang end */
+
 var bg_path = '/www/luci-static/argon/background/';
 
 var trans_set = [0, 0.1, 0.2, 0.3, 0.4,
@@ -155,7 +511,25 @@ return view.extend({
 			}
 		};
 
+		// patch: add by sun.wang begin
+		// The background is one slot with two kinds of filling: a picture
+		// or a video. Picking one hides the other's controls, and the
+		// values that hide are kept, so a swap back shows the same source
+		// that was in use before.
+		o = s.option(form.ListValue, 'bg_type', _('Background type'),
+			_('What the login page shows behind its panel: nothing, a picture, or a video.'));
+		o.value('none', _('None'));
+		o.value('wallpaper', _('Wallpaper'));
+		o.value('video', _('Video'));
+		o.default = 'none';
+		o.rmempty = false;
+		o.retain = true;
+
 		o = s.option(form.ListValue, 'online_wallpaper', _('Wallpaper source'));
+		// patch: add by sun.wang begin
+		// The picture's source options are the ones a picture can come from;
+		// a video is a filling of its own, chosen through the background
+		// type, not through this list.
 		o.value('none', _('Built-in'));
 		o.value('bing', _('Bing'));
 		o.value('unsplash', _('Unsplash'));
@@ -165,24 +539,103 @@ return view.extend({
 		/* patch: modify by sun.wang end */
 		o.default = 'none';
 		o.rmempty = false;
+		o.depends('bg_type', 'wallpaper');
+		o.retain = true;
+		// patch: add by sun.wang end
+
+		o = s.option(form.ListValue, 'video_source', _('Online video'),
+			_('A video from an online source, used as the background instead of the picture.'));
+		o.value('none', _('None'));
+		o.value('pexels', _('Pexels'));
+		o.depends('bg_type', 'video');
+		o.default = 'none';
+		o.rmempty = true;
+		o.retain = true;
+
+		o = s.option(form.Value, 'video_query', _('Video search'),
+			_('What the online video should show.'));
+		o.placeholder = 'nature';
+		// Both facts must hold: the video is what fills the page, and the
+		// video comes from Pexels.  Separate calls would OR them apart.
+		o.depends({ bg_type: 'video', video_source: 'pexels' });
+		o.rmempty = true;
+		o.retain = true;
+		// patch: add by sun.wang end
 
 		o = s.option(form.Flag, 'main_background', _('Admin page wallpaper'));
+		// patch: add by sun.wang begin
+		o.depends('bg_type', 'wallpaper');
+		o.retain = true;
+		// patch: add by sun.wang end
 		o.default = '0';
 		o.rmempty = false;
 
 		o = s.option(form.Flag, 'main_glass', _('Admin page glass effect'),
 			_('Turning this off also hides the admin wallpaper and restores the default admin appearance.'));
+		// patch: add by sun.wang begin
+		// The glass rides on the admin wallpaper, so it shows only while the
+		// page is filled by a picture and that picture is on the admin page.
+		o.depends({ bg_type: 'wallpaper', main_background: '1' });
+		// patch: add by sun.wang end
 		o.default = '1';
 		o.rmempty = false;
-		o.depends('main_background', '1');
 		o.retain = true;
 
 		o = s.option(form.Value, 'unsplash_api_key', _('Unsplash API access key'),
 			_('Required when using Unsplash wallpapers.'));
 		o.password = true;
-		o.depends('online_wallpaper', 'unsplash');
+		// patch: add by sun.wang begin
+		// The key belongs to one source only, so the field follows the source
+		// actually chosen instead of every picture setting.
+		o.depends({ online_wallpaper: 'unsplash', bg_type: 'wallpaper' });
+		// patch: add by sun.wang end
 		o.retain = true;
 		o.rmempty = true;
+
+		/* patch: add by sun.wang begin */
+		// The two providers issue separate keys, so each one gets its own field.
+		o = s.option(form.Value, 'pexels_api_key', _('Pexels API access key'),
+			_('Required when using Pexels, for pictures or for the video. One key covers both.'));
+		o.password = true;
+		// patch: modify by sun.wang begin
+		// The key serves both the picture and the video, so it shows while
+		// either of them is actually being filled from Pexels.  Each caller
+		// is a pair of facts; the pairs themselves are alternatives.
+		o.depends({ online_wallpaper: 'pexels', bg_type: 'wallpaper' });
+		o.depends({ video_source: 'pexels', bg_type: 'video' });
+		// patch: modify by sun.wang end
+		o.retain = true;
+		o.rmempty = true;
+		/* patch: add by sun.wang end */
+
+		/* patch: add by sun.wang begin */
+		o = s.option(form.ListValue, 'log_level', _('Log level'),
+			_('How much the wallpaper service reports to the system log.'));
+		o.value('quiet', _('Quiet'));
+		o.value('error', _('Errors only'));
+		o.value('warn', _('Warnings and errors'));
+		o.value('info', _('Normal'));
+		o.value('debug', _('Detailed'));
+		o.default = 'info';
+		o.rmempty = true;
+		/* patch: add by sun.wang end */
+
+		/* patch: add by sun.wang begin */
+		// The buttons report their own progress, so they carry no value of
+		// their own and take no part in the form.
+		o = s.option(form.Button, '_wallpaper_refresh', _('Wallpaper'),
+			_('Ask the router for another wallpaper, or download the current one again.'));
+		// patch: add by sun.wang begin
+		// The buttons serve whichever background leads the page, so they show
+		// in picture mode and in video mode alike.
+		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
+		o.retain = true;
+		// patch: add by sun.wang end
+		o.renderWidget = function(section_id, option_index, cfgvalue) {
+			return wallpaperRefresh();
+		};
+		/* patch: add by sun.wang end */
 
 		o = s.option(form.ListValue, 'mode', _('Theme mode'));
 		o.value('normal', _('Follow system'));
@@ -278,6 +731,104 @@ return view.extend({
 		o.depends('dark_glass_mode', 'custom');
 		o.retain = true;
 
+
+		/* patch: add by sun.wang begin */
+		// The settings that rarely need changing are folded away. The rows
+		// stay where the page put them, so the form keeps saving the way it
+		// always did; only the folding is added on top.
+		o = s.option(form.Button, '_advanced_toggle', _('Advanced settings'),
+			_('Settings for the wallpaper service that rarely need changing.'));
+		o.renderWidget = function(section_id, option_index, cfgvalue) {
+			var button = E('button', {
+				'class': 'cbi-button cbi-button-neutral argon-advanced-toggle',
+				'type': 'button',
+				'click': function() {
+					var map = document.querySelector('.cbi-map');
+
+					if (!map)
+						return;
+					var hidden = map.classList.toggle('argon-advanced-collapsed');
+
+					try {
+						window.localStorage.setItem('argon-advanced-folded', hidden ? '1' : '0');
+					} catch (e) {}
+					button.textContent = hidden ? _('Show advanced settings') : _('Hide advanced settings');
+				}
+			}, _('Show advanced settings'));
+
+			// The rows are only known once the page has drawn them.
+			window.setTimeout(function() {
+				var map = document.querySelector('.cbi-map');
+
+				if (!map)
+					return;
+				var folded = '1';
+				try {
+					folded = window.localStorage.getItem('argon-advanced-folded') || '1';
+				} catch (e) {}
+				if (folded == '1')
+					map.classList.add('argon-advanced-collapsed');
+				button.textContent = folded == '1' ? _('Show advanced settings') : _('Hide advanced settings');
+			}, 0);
+
+			return button;
+		};
+
+		// A marker on the field lets the folding reach the row that holds
+		// it, without the page having to move any row.
+		function markAdvanced(option) {
+			var original = option.renderWidget;
+
+			option.renderWidget = function(section_id, option_index, cfgvalue) {
+				var node = original.call(this, section_id, option_index, cfgvalue);
+
+				if (node && node.setAttribute)
+					return E('div', { 'class': 'argon-advanced-item' }, [ node ]);
+				return node;
+			};
+		}
+
+		o = s.option(form.Value, 'get_timeout', _('Download timeout'),
+			_('Seconds a wallpaper download may take.'));
+		o.placeholder = '20';
+		o.datatype = 'range(1,600)';
+		o.rmempty = true;
+		markAdvanced(o);
+
+		o = s.option(form.Value, 'reso_x', _('Wallpaper width'));
+		o.placeholder = '2560';
+		o.datatype = 'range(16,7680)';
+		o.rmempty = true;
+		markAdvanced(o);
+
+		o = s.option(form.Value, 'reso_y', _('Wallpaper height'));
+		o.placeholder = '1440';
+		o.datatype = 'range(16,7680)';
+		o.rmempty = true;
+		markAdvanced(o);
+
+		o = s.option(form.Value, 'refresh_cooldown', _('Refresh cooldown'),
+			_('Seconds between two manual wallpaper refreshes.'));
+		o.placeholder = '20';
+		o.datatype = 'range(1,3600)';
+		o.rmempty = true;
+		markAdvanced(o);
+
+		o = s.option(form.ListValue, 'wallpaper_delivery', _('Wallpaper delivery'),
+			_('Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source.'));
+		o.value('router', _('Router stores it'));
+		o.value('browser', _('Browser fetches it'));
+		o.value('auto', _('Follow the storage'));
+		// patch: add by sun.wang begin
+		o.depends('bg_type', 'wallpaper');
+		o.retain = true;
+		// patch: add by sun.wang end
+		o.default = 'router';
+		o.rmempty = true;
+		markAdvanced(o);
+
+		/* patch: add by sun.wang end */
+
 		o = s.option(form.Button, '_save', _('Save settings'));
 		o.inputstyle = 'apply';
 		o.inputtitle = _('Save current settings');
@@ -314,6 +865,10 @@ return view.extend({
 				return callRenameArgon(res.name).then(function(ret) {
 					if (ret.result === 0)
 						return location.reload();
+					/* patch: modify by sun.wang begin */
+					if (ret.result === 2)
+						throw new Error(_('The file is too large to upload.'));
+					/* patch: modify by sun.wang end */
 					throw new Error(_('Failed to upload file: %s.').format(res.name));
 				});
 			})

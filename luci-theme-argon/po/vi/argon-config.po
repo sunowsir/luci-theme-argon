@@ -26,6 +26,10 @@ msgstr "Mã màu HEX (mặc định: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "Mã màu HEX (mặc định: #5e72e4)."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
+msgstr "Một video từ nguồn trực tuyến dùng làm nền. Nó được tách riêng khỏi hình ảnh vì lớn hơn nhiều."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Thao tác"
@@ -38,9 +42,21 @@ msgstr "Hiệu ứng kính trang quản trị"
 msgid "Admin page wallpaper"
 msgstr "Hình nền trang quản trị"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Advanced settings"
+msgstr "Cài đặt nâng cao"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another refresh is still running."
+msgstr "Một lần làm mới khác vẫn đang chạy."
+
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Một bản cập nhật khác đang chạy. Vui lòng thử lại sau."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Another wallpaper"
+msgstr "Hình nền khác"
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -54,9 +70,17 @@ msgstr "Cấu hình Argon"
 msgid "Argon theme configuration"
 msgstr "Cấu hình giao diện Argon"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Ask the router for another wallpaper, or download the current one again."
+msgstr "Yêu cầu bộ định tuyến một hình nền khác, hoặc tải lại hình nền hiện tại."
+
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Thự động"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Automatic installation is unavailable. Download the package to update manually."
+msgstr "Không thể cài đặt tự động. Hãy tải gói để cập nhật thủ công."
 
 #: htdocs/luci-static/resources/view/argon-config.js:208
 msgid "Automatically generate dark colors from the primary color, or choose a custom dark color."
@@ -70,6 +94,10 @@ msgstr "Danh sách tệp nền"
 msgid "Bing"
 msgstr "Bing"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Browser fetches it"
+msgstr "Trình duyệt tự tải"
+
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Browser icon"
 msgstr "Biểu tượng trình duyệt"
@@ -77,6 +105,10 @@ msgstr "Biểu tượng trình duyệt"
 #: htdocs/luci-static/resources/view/argon-config.js:154
 msgid "Built-in"
 msgstr "Tích hợp sẵn"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Cancel"
+msgstr "Hủy"
 
 #: htdocs/luci-static/resources/view/argon-config.js:122
 msgid "Centered card"
@@ -86,9 +118,25 @@ msgstr "Thẻ ở giữa"
 msgid "Changes apply immediately. Reload open pages to update their icons."
 msgstr "Thay đổi có hiệu lực ngay. Tải lại các trang đang mở để cập nhật biểu tượng."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Check for updates"
+msgstr "Kiểm tra cập nhật"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Checking for updates..."
+msgstr "Đang kiểm tra cập nhật..."
+
 #: htdocs/luci-static/resources/view/argon-config.js:121
 msgid "Classic sidebar"
 msgstr "Thanh bên cổ điển"
+
+#: ucode/template/themes/argon/header.ut:46
+msgid "Close"
+msgstr "Đóng"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Current version"
+msgstr "Phiên bản hiện tại"
 
 #: htdocs/luci-static/resources/view/argon-config.js:210
 #: htdocs/luci-static/resources/view/argon-config.js:229
@@ -120,6 +168,38 @@ msgstr "Xóa"
 #: htdocs/luci-static/resources/argon-sshkeys.js:34
 msgid "Delete key"
 msgstr "Xóa chìa khóa"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Delivery: %s"
+msgstr "Cách chuyển: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Detailed"
+msgstr "Chi tiết"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download again"
+msgstr "Tải lại"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download failed. Check the router's connection to GitHub and try again."
+msgstr "Tải xuống thất bại. Hãy kiểm tra kết nối của bộ định tuyến tới GitHub rồi thử lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Download package"
+msgstr "Tải gói"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Download timeout"
+msgstr "Thời gian chờ tải xuống"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Downloading the update..."
+msgstr "Đang tải bản cập nhật..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Errors only"
+msgstr "Chỉ lỗi"
 
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "Expecting: %s"
@@ -158,6 +238,10 @@ msgstr "Theo chế độ sáng"
 msgid "Follow system"
 msgstr "Theo hệ thống"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Follow the storage"
+msgstr "Theo loại bộ nhớ"
+
 #: ucode/template/themes/argon/header.ut:70
 msgid "Go to password configuration..."
 msgstr "Tới trang cài đặt mật khẩu..."
@@ -173,6 +257,26 @@ msgstr "Cấp quyền truy cập UCI cho luci-theme-argon"
 #: htdocs/luci-static/resources/view/argon-config.js:114
 msgid "Here you can set the blur and transparency of the login page of argon theme, and manage the background pictures and videos."
 msgstr "Tại đây, bạn có thể thiết lập độ mờ và độ trong suốt của trang đăng nhập giao diện Argon, đồng thời quản lý hình ảnh và video nền."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Hide advanced settings"
+msgstr "Ẩn cài đặt nâng cao"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "How much the wallpaper service reports to the system log."
+msgstr "Mức độ dịch vụ hình nền ghi vào nhật ký hệ thống."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation failed. See the installation log for details."
+msgstr "Cài đặt thất bại. Xem nhật ký cài đặt để biết chi tiết."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installation log"
+msgstr "Nhật ký cài đặt"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Installing the update. Please wait..."
+msgstr "Đang cài đặt bản cập nhật. Vui lòng đợi..."
 
 #: htdocs/luci-static/resources/argon/branding.js:60
 msgid "Invalid PNG image or dimensions."
@@ -191,6 +295,18 @@ msgstr "Yêu cầu JavaScript!"
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Giá trị càng lớn thì càng mờ (đề xuất: rõ nét: 1 hoặc làm mờ: 10)."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Last checked: %s"
+msgstr "Lần kiểm tra gần nhất: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Last refresh: %s"
+msgstr "Lần làm mới gần nhất: %s"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Latest stable version"
+msgstr "Phiên bản ổn định mới nhất"
+
 #: htdocs/luci-static/resources/argon-appearance.js:43
 #: htdocs/luci-static/resources/view/argon-config.js:169
 msgid "Light mode"
@@ -199,6 +315,10 @@ msgstr "Chế độ sáng"
 #: ucode/template/themes/argon/login_form.ut:55
 msgid "Log in"
 msgstr "Đăng nhập"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Log level"
+msgstr "Mức độ ghi nhật ký"
 
 #: htdocs/luci-static/resources/argon/branding.js:24
 msgid "Login logo"
@@ -224,6 +344,15 @@ msgstr "Ngày sửa đổi"
 msgid "Mute background video"
 msgstr "Tắt tiếng video nền"
 
+#: ucode/template/themes/argon/header.ut:43
+msgid "Navigation"
+msgstr "Điều hướng"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Next automatic refresh in %d seconds"
+msgstr "Lần tự động làm mới tiếp theo sau %d giây"
+
 #: htdocs/luci-static/resources/view/argon-config.js:340
 msgid "No files found."
 msgstr "Không tìm thấy tệp nào."
@@ -232,14 +361,95 @@ msgstr "Không tìm thấy tệp nào."
 msgid "No password set!"
 msgstr "Chưa được cài đặt mật khẩu!"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "No release notes were published."
+msgstr "Không có ghi chú cho bản phát hành này."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "None"
+msgstr "Không có"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Normal"
+msgstr "Thường"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not checked yet."
+msgstr "Chưa kiểm tra."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Not enough free space to install the update."
+msgstr "Không đủ dung lượng trống để cài đặt bản cập nhật."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Online video"
+msgstr "Video trực tuyến"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Cần khi dùng Pexels, cho ảnh hoặc video. Một chìa khóa bao trùm cả hai."
+
+
+
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Video từ nguồn trực tuyến, được dùng làm nền thay cho ảnh."
+
+
+
+msgid "Video refreshed: %s"
+msgstr "Đã làm mới video: %s"
+
+
+
+msgid "Video: %s"
+msgstr "Video: %s"
+
+
+
+msgid "Download video again"
+msgstr "Tải video lại"
+
+
+
+msgid "Another video"
+msgstr "Video khác"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Refreshed: %s"
+msgstr "Đã làm mới: %s"
+
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Chưa có video nào được lưu. Hãy lưu cấu hình để tải về một video."
+
+msgid "Background type"
+msgstr "Loại nền"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Điều mà trang đăng nhập hiển thị phía sau bảng của nó: không gì, một hình ảnh hoặc một video."
+
+
+
+
+
+
+
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
 msgstr "Ảnh PNG, mỗi cạnh 16–1024 pixel, tối đa 1 MiB. Biểu tượng trình duyệt phải có dạng hình vuông."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Package verification failed. Check for updates and try again."
+msgstr "Xác minh gói thất bại. Hãy kiểm tra cập nhật rồi thử lại."
 
 #: ucode/template/themes/argon/login_form.ut:27
 #: ucode/template/themes/argon/login_form.ut:28
 msgid "Password"
 msgstr "Mật khẩu"
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Pause background video"
+msgstr "Tạm dừng video nền"
 
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:163
@@ -247,11 +457,27 @@ msgid "Pexels"
 msgstr "Pexels"
 # patch: modify by sun.wang end
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pexels API access key"
+msgstr "Khóa truy cập API Pexels"
+
 # patch: modify by sun.wang begin
 #: htdocs/luci-static/resources/view/argon-config.js:164
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: ucode/template/themes/argon/login_background.ut
+msgid "Play background video"
+msgstr "Phát video nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Please wait %d seconds before asking again."
+msgstr "Vui lòng đợi %d giây trước khi thử lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Preparing the update..."
+msgstr "Đang chuẩn bị cập nhật..."
 
 #: htdocs/luci-static/resources/view/argon-config.js:190
 msgid "Primary color"
@@ -261,6 +487,10 @@ msgstr "Màu chính"
 msgid "Public key"
 msgstr "Khóa công khai"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Quiet"
+msgstr "Yên lặng"
+
 #: htdocs/luci-static/resources/argon-appearance.js:67
 msgid "Read-only"
 msgstr "Chỉ đọc"
@@ -268,6 +498,26 @@ msgstr "Chỉ đọc"
 #: htdocs/luci-static/resources/argon-overview.js:34
 msgid "Received bytes"
 msgstr "Số byte đã nhận"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Refresh cooldown"
+msgstr "Khoảng nghỉ giữa các lần làm mới"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release information has changed or expired. Check for updates again."
+msgstr "Thông tin phiên bản đã thay đổi hoặc hết hạn. Hãy kiểm tra cập nhật lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Release notes"
+msgstr "Ghi chú phát hành"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Reload page"
+msgstr "Tải lại trang"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pexels wallpapers."
+msgstr "Bắt buộc khi dùng hình nền Pexels."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -277,6 +527,10 @@ msgstr "Bắt buộc khi sử dụng hình nền Unsplash."
 msgid "Restore default"
 msgstr "Khôi phục mặc định"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Router stores it"
+msgstr "Bộ định tuyến lưu"
+
 #: htdocs/luci-static/resources/view/argon-config.js:263
 msgid "Save current settings"
 msgstr "Lưu cài đặt hiện tại"
@@ -285,13 +539,81 @@ msgstr "Lưu cài đặt hiện tại"
 msgid "Save settings"
 msgstr "Lưu cài đặt"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Save the settings to use the new source."
+msgstr "Hãy lưu cài đặt để dùng nguồn mới."
+
 #: htdocs/luci-static/resources/argon-appearance.js:137
 msgid "Saving theme mode…"
 msgstr "Đang lưu chế độ giao diện…"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds a wallpaper download may take."
+msgstr "Số giây tối đa cho một lần tải hình nền xuống."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Seconds between two manual wallpaper refreshes."
+msgstr "Số giây giữa hai lần làm mới thủ công."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Settings for the wallpaper service that rarely need changing."
+msgstr "Các cài đặt của dịch vụ hình nền ít khi cần thay đổi."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Show advanced settings"
+msgstr "Hiện cài đặt nâng cao"
+
 #: htdocs/luci-static/resources/view/argon-config.js:314
 msgid "Size"
 msgstr "Kích thước"
+
+#: ucode/template/themes/argon/header.ut
+msgid "Skip to content"
+msgstr "Chuyển đến nội dung"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Source: %s"
+msgstr "Nguồn: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The built-in wallpaper is in use."
+msgstr "Đang dùng hình nền tích hợp."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The file is too large to upload."
+msgstr "Tệp quá lớn để tải lên."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version has changed. Check for updates again."
+msgstr "Phiên bản đã cài đặt đã thay đổi. Hãy kiểm tra cập nhật lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The installed version is newer than the latest stable release."
+msgstr "Phiên bản đã cài đặt mới hơn bản ổn định mới nhất."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The refresh is taking longer than usual."
+msgstr "Quá trình làm mới lâu hơn bình thường."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
+msgstr "Giao diện sẽ được cập nhật bằng trình quản lý gói hệ thống. Cấu hình Argon của bạn sẽ được giữ lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "The update was interrupted. Check the installed version before trying again."
+msgstr "Cập nhật đã bị gián đoạn. Hãy kiểm tra phiên bản đã cài trước khi thử lại."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper could not be refreshed."
+msgstr "Không thể làm mới hình nền."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper service did not answer."
+msgstr "Dịch vụ hình nền không phản hồi."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The wallpaper was updated."
+msgstr "Hình nền đã được cập nhật."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -308,9 +630,17 @@ msgstr "Chế độ giao diện"
 msgid "Theme mode saved."
 msgstr "Đã lưu chế độ giao diện."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Theme updates"
+msgstr "Cập nhật giao diện"
+
 #: ucode/template/themes/argon/header.ut:68
 msgid "There is no password set on this router. Please configure a root password to protect the web interface."
 msgstr "Không có mật khẩu nào được đặt trên thiết bị. Vui lòng định cấu hình mật khẩu gốc để bảo vệ giao diện web."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This source needs an API access key. Save it first."
+msgstr "Nguồn này cần khóa truy cập API. Hãy lưu trước."
 
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
@@ -320,13 +650,29 @@ msgstr "Hiện hoặc ẩn menu điều hướng"
 msgid "Transmitted bytes"
 msgstr "Số byte đã gửi"
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Try again after %s."
+msgstr "Thử lại sau %s."
+
 #: htdocs/luci-static/resources/view/argon-config.js:171
 msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
 msgstr "Tắt tùy chọn này cũng sẽ ẩn hình nền trang quản trị và khôi phục giao diện quản trị mặc định."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to check for updates. Check the router's network connection and try again."
+msgstr "Không thể kiểm tra bản cập nhật. Hãy kiểm tra kết nối mạng của bộ định tuyến rồi thử lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to compare this version. View the release for details."
+msgstr "Không thể so sánh phiên bản này. Xem bản phát hành để biết chi tiết."
+
 #: htdocs/luci-static/resources/argon/branding.js:110
 msgid "Unable to load custom branding. Reload this page or reinstall the theme."
 msgstr "Không thể tải biểu tượng tùy chỉnh. Hãy tải lại trang này hoặc cài đặt lại giao diện."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to read update progress. Reconnecting..."
+msgstr "Không thể đọc tiến trình cập nhật. Đang kết nối lại..."
 
 #: htdocs/luci-static/resources/argon/branding.js:64
 msgid "Unable to save custom branding."
@@ -336,6 +682,14 @@ msgstr "Không thể lưu biểu tượng tùy chỉnh."
 msgid "Unable to save theme mode. Please try again."
 msgstr "Không thể lưu chế độ giao diện. Vui lòng thử lại."
 
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unable to start the update. Check for updates and try again."
+msgstr "Không thể bắt đầu cập nhật. Hãy kiểm tra cập nhật rồi thử lại."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Unknown version"
+msgstr "Phiên bản không xác định"
+
 #: htdocs/luci-static/resources/view/argon-config.js:156
 msgid "Unsplash"
 msgstr "Unsplash"
@@ -343,6 +697,22 @@ msgstr "Unsplash"
 #: htdocs/luci-static/resources/view/argon-config.js:161
 msgid "Unsplash API access key"
 msgstr "Khóa truy cập API Unsplash"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update Argon to %s?"
+msgstr "Cập nhật Argon lên %s?"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update available."
+msgstr "Có bản cập nhật."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update installed. Reload the page to use the new version."
+msgstr "Đã cài đặt bản cập nhật. Hãy tải lại trang để dùng phiên bản mới."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Update now"
+msgstr "Cập nhật ngay"
 
 #: htdocs/luci-static/resources/argon/branding.js:97
 msgid "Upload PNG..."
@@ -373,11 +743,53 @@ msgstr "Dùng cùng độ đục và độ nhòe ở cả hai chế độ hoặc
 msgid "Username"
 msgstr "Tên người dùng"
 
-# patch: delete by sun.wang
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Verifying the package..."
+msgstr "Đang xác minh gói..."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video search"
+msgstr "Tìm kiếm video"
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "View release"
+msgstr "Xem bản phát hành"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper delivery"
+msgstr "Cách chuyển hình nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper height"
+msgstr "Chiều cao hình nền"
 
 #: htdocs/luci-static/resources/view/argon-config.js:153
 msgid "Wallpaper source"
 msgstr "Nguồn hình nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Wallpaper width"
+msgstr "Chiều rộng hình nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Warnings and errors"
+msgstr "Cảnh báo và lỗi"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "What the online video should show."
+msgstr "Video trực tuyến nên hiển thị nội dung gì."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source."
+msgstr "Hình ảnh đến từ đâu: bộ định tuyến lưu và phục vụ, hoặc trình duyệt tự tải từ nguồn."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Working..."
+msgstr "Đang xử lý…"
 
 #: htdocs/luci-static/resources/view/argon-config.js:279
 msgid "You can upload files such as gif/jpg/mp4/png/webm/webp files, to change the login page background."
@@ -386,6 +798,10 @@ msgstr "Bạn có thể tải lên các tệp định dạng gif/jpg/mp4/png/web
 #: ucode/template/themes/argon/header.ut:78
 msgid "You must enable JavaScript in your browser or LuCI will not work properly."
 msgstr "Bạn phải kích hoạt JavaScript ở trình duyệt của bạn hoặc LuCI sẽ không hoạt động tốt."
+
+#: htdocs/luci-static/resources/argon/updates.js
+msgid "Your theme is up to date."
+msgstr "Giao diện đã được cập nhật."
 
 #: htdocs/luci-static/resources/view/argon-config.js:253
 msgid "[Dark mode] Frosted Glass Radius"
@@ -402,179 +818,3 @@ msgstr "[Chế độ tối] Độ trong suốt"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "mã màu HEX hợp lệ"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release notes"
-msgstr "Ghi chú phát hành"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "View release"
-msgstr "Xem bản phát hành"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download package"
-msgstr "Tải gói"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Check for updates"
-msgstr "Kiểm tra cập nhật"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Current version"
-msgstr "Phiên bản hiện tại"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Latest stable version"
-msgstr "Phiên bản ổn định mới nhất"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unknown version"
-msgstr "Phiên bản không xác định"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not checked yet."
-msgstr "Chưa kiểm tra."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Checking for updates..."
-msgstr "Đang kiểm tra cập nhật..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Last checked: %s"
-msgstr "Lần kiểm tra gần nhất: %s"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "No release notes were published."
-msgstr "Không có ghi chú cho bản phát hành này."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to check for updates. Check the router's network connection and try again."
-msgstr "Không thể kiểm tra bản cập nhật. Hãy kiểm tra kết nối mạng của bộ định tuyến rồi thử lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to compare this version. View the release for details."
-msgstr "Không thể so sánh phiên bản này. Xem bản phát hành để biết chi tiết."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update available."
-msgstr "Có bản cập nhật."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Your theme is up to date."
-msgstr "Giao diện đã được cập nhật."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version is newer than the latest stable release."
-msgstr "Phiên bản đã cài đặt mới hơn bản ổn định mới nhất."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Theme updates"
-msgstr "Cập nhật giao diện"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update now"
-msgstr "Cập nhật ngay"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Reload page"
-msgstr "Tải lại trang"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Automatic installation is unavailable. Download the package to update manually."
-msgstr "Không thể cài đặt tự động. Hãy tải gói để cập nhật thủ công."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation log"
-msgstr "Nhật ký cài đặt"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Preparing the update..."
-msgstr "Đang chuẩn bị cập nhật..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Downloading the update..."
-msgstr "Đang tải bản cập nhật..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Verifying the package..."
-msgstr "Đang xác minh gói..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installing the update. Please wait..."
-msgstr "Đang cài đặt bản cập nhật. Vui lòng đợi..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update installed. Reload the page to use the new version."
-msgstr "Đã cài đặt bản cập nhật. Hãy tải lại trang để dùng phiên bản mới."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Download failed. Check the router's connection to GitHub and try again."
-msgstr "Tải xuống thất bại. Hãy kiểm tra kết nối của bộ định tuyến tới GitHub rồi thử lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Package verification failed. Check for updates and try again."
-msgstr "Xác minh gói thất bại. Hãy kiểm tra cập nhật rồi thử lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Not enough free space to install the update."
-msgstr "Không đủ dung lượng trống để cài đặt bản cập nhật."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The installed version has changed. Check for updates again."
-msgstr "Phiên bản đã cài đặt đã thay đổi. Hãy kiểm tra cập nhật lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Release information has changed or expired. Check for updates again."
-msgstr "Thông tin phiên bản đã thay đổi hoặc hết hạn. Hãy kiểm tra cập nhật lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The update was interrupted. Check the installed version before trying again."
-msgstr "Cập nhật đã bị gián đoạn. Hãy kiểm tra phiên bản đã cài trước khi thử lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Installation failed. See the installation log for details."
-msgstr "Cài đặt thất bại. Xem nhật ký cài đặt để biết chi tiết."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to read update progress. Reconnecting..."
-msgstr "Không thể đọc tiến trình cập nhật. Đang kết nối lại..."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Unable to start the update. Check for updates and try again."
-msgstr "Không thể bắt đầu cập nhật. Hãy kiểm tra cập nhật rồi thử lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Update Argon to %s?"
-msgstr "Cập nhật Argon lên %s?"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
-msgstr "Giao diện sẽ được cập nhật bằng trình quản lý gói hệ thống. Cấu hình Argon của bạn sẽ được giữ lại."
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Cancel"
-msgstr "Hủy"
-
-#: htdocs/luci-static/resources/argon/updates.js
-msgid "Try again after %s."
-msgstr "Thử lại sau %s."
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Play background video"
-msgstr "Phát video nền"
-
-#: ucode/template/themes/argon/login_background.ut
-msgid "Pause background video"
-msgstr "Tạm dừng video nền"
-
-#: ucode/template/themes/argon/header.ut
-msgid "Skip to content"
-msgstr "Chuyển đến nội dung"
-
-#: ucode/template/themes/argon/header.ut:46
-msgid "Close"
-msgstr "Đóng"
-
-#: ucode/template/themes/argon/header.ut:43
-msgid "Navigation"
-msgstr "Điều hướng"

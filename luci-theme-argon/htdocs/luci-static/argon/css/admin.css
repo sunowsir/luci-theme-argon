@@ -3753,6 +3753,29 @@ pre.command-output {
   object-fit: contain;
   flex-shrink: 0;
 }
+[data-page="admin-system-argon-config"] .argon-wallpaper-refresh {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--control-gap);
+}
+[data-page="admin-system-argon-config"] .argon-wallpaper-status {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+[data-page="admin-system-argon-config"] .argon-advanced > summary {
+  cursor: pointer;
+  padding: var(--section-inset);
+  font-weight: 500;
+}
+[data-page="admin-system-argon-config"] .argon-advanced > .cbi-section,
+[data-page="admin-system-argon-config"] .argon-advanced > .cbi-value {
+  padding-top: 0;
+}
+[data-page="admin-system-argon-config"] .cbi-map.argon-advanced-collapsed .cbi-value:has(.argon-advanced-item) {
+  display: none;
+}
 [data-page="admin-system-package-manager"] #view > #packages,
 [data-page="admin-system-opkg"] #view > #packages {
   min-width: 0;

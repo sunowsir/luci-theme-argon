@@ -22,7 +22,8 @@
 				"luci.argon": [ "remove", "rename" ],
 				"luci.argon_update": [ "start" ],
 				"luci.argon_appearance": [ "set" ],
-				"luci.argon_branding": [ "set", "reset" ]
+				"luci.argon_branding": [ "set", "reset" ],
+				"luci.argon_wallpaper": [ "next", "redownload", "status" ]
 			},
 			"uci": [ "argon" ]
 		}
