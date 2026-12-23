@@ -96,7 +96,7 @@
 		if (bgType != 'video')
 			return null;
 		const source = cfg.get_first('argon', 'global', 'video_source') ?? 'none';
-		if (source != 'pexels')
+		if (source == 'none')
 			return null;
 		// patch: add by sun.wang end
 
@@ -151,7 +151,7 @@
 		<video class="main-bg" loop muted playsinline autoplay id="video" poster="{{ media }}/img/bg1.webp"
 			{% if (onlineVideo): %}onerror="const fallback = document.getElementById('argon-local-background');
 			if (fallback) this.parentNode.replaceWith(document.importNode(fallback.content, true));"{% endif %}>
-			<source src="{{ entityencode(video.url, true) }}" type="{{ video.mime }}">
+			<source src="{{ entityencode(video.url, true) }}?t={{ time() }}" type="{{ video.mime }}">
 		</video>
 	</div>
 	<!-- patch: modify by sun.wang end -->

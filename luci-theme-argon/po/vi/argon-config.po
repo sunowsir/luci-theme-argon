@@ -26,10 +26,6 @@ msgstr "Mã màu HEX (mặc định: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "Mã màu HEX (mặc định: #5e72e4)."
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
-msgstr "Một video từ nguồn trực tuyến dùng làm nền. Nó được tách riêng khỏi hình ảnh vì lớn hơn nhiều."
-
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Thao tác"
@@ -348,7 +344,6 @@ msgstr "Tắt tiếng video nền"
 msgid "Navigation"
 msgstr "Điều hướng"
 
-
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Next automatic refresh in %d seconds"
 msgstr "Lần tự động làm mới tiếp theo sau %d giây"
@@ -388,27 +383,17 @@ msgstr "Video trực tuyến"
 msgid "Required when using Pexels, for pictures or for the video. One key covers both."
 msgstr "Cần khi dùng Pexels, cho ảnh hoặc video. Một chìa khóa bao trùm cả hai."
 
-
-
 msgid "A video from an online source, used as the background instead of the picture."
 msgstr "Video từ nguồn trực tuyến, được dùng làm nền thay cho ảnh."
-
-
 
 msgid "Video refreshed: %s"
 msgstr "Đã làm mới video: %s"
 
-
-
 msgid "Video: %s"
 msgstr "Video: %s"
 
-
-
 msgid "Download video again"
 msgstr "Tải video lại"
-
-
 
 msgid "Another video"
 msgstr "Video khác"
@@ -427,12 +412,6 @@ msgstr "Loại nền"
 
 msgid "What the login page shows behind its panel: nothing, a picture, or a video."
 msgstr "Điều mà trang đăng nhập hiển thị phía sau bảng của nó: không gì, một hình ảnh hoặc một video."
-
-
-
-
-
-
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -514,10 +493,6 @@ msgstr "Ghi chú phát hành"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "Tải lại trang"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pexels wallpapers."
-msgstr "Bắt buộc khi dùng hình nền Pexels."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -818,3 +793,45 @@ msgstr "[Chế độ tối] Độ trong suốt"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "mã màu HEX hợp lệ"
+
+# patch: add by sun.wang begin
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "URL trực tiếp"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "URL video trực tiếp"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Khóa API Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Cần khi dùng video Pixabay. Khóa miễn phí, đăng ký trên trang là có."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "Địa chỉ của một tệp video. Bộ định tuyến tự tải về, trình duyệt không hỏi thẳng nguồn."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "Nguồn video này cần khóa API. Hãy lưu trước."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "unknown"
+msgstr "không rõ"

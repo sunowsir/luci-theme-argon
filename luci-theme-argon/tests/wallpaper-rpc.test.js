@@ -30,6 +30,11 @@ function fixture(t) {
 	/* patch: modify by sun.wang begin */
 	const state = path.join(dir, 'state');
 	const rate = path.join(dir, 'rate');
+	/* patch: add by sun.wang begin */
+	const videoCache = path.join(dir, 'argon_video.url');
+	const videoLock = path.join(dir, 'argon_video.lock');
+	const videoMime = path.join(dir, 'argon_video.mime');
+	/* patch: add by sun.wang end */
 	/* patch: modify by sun.wang end */
 
 	fs.writeFileSync(path.join(bin, 'uci'), `#!/bin/sh
@@ -43,6 +48,15 @@ case "$*" in
 	*pexels_api_key) printf '%s\\n' "$PEXELS_KEY" ;;
 	*unsplash_api_key) printf '%s\\n' "$UNSPLASH_KEY" ;;
 	*use_api_key|*legacy_wallpaper_api_key) : ;;
+	# patch: add by sun.wang begin
+	# The video slot is configured the same way as the picture slot.
+	*bg_type) printf '%s\\n' "$BG_TYPE" ;;
+	*video_source) printf '%s\\n' "$VIDEO_SOURCE" ;;
+	*video_query) printf '%s\\n' "$VIDEO_QUERY" ;;
+	*video_url) printf '%s\\n' "$VIDEO_URL" ;;
+	*pixabay_api_key) printf '%s\\n' "$PIXABAY_KEY" ;;
+	*video_refresh) printf '3600\\n' ;;
+	# patch: add by sun.wang end
 	# patch: modify by sun.wang begin
 	# A long cooldown keeps the refusal deterministic for the suite.
 	*refresh_cooldown) printf '3600\\n' ;;
@@ -54,16 +68,89 @@ case "$*" in
 esac
 `, { mode: 0o755 });
 
+	/* patch: modify by sun.wang begin */
+	// The path expressions ask for every match of a list, so the stub walks
+	// a whole wildcard instead of a single branch and prints one line per
+	// answer, the way the router's own jsonfilter does.
 	fs.writeFileSync(path.join(bin, 'jsonfilter'), `#!/usr/bin/env python3
-import json,re,sys
+import json,sys
+expr=sys.argv[-1]
+steps=[]
+i=0
+n=len(expr)
+while i<n:
+    c=expr[i]
+    if c=='[':
+        j=expr.find(']',i)
+        if j<0:
+            break
+        inner=expr[i+1:j]
+        if inner=='*':
+            steps.append(('w',None))
+        elif len(inner)>1 and inner[0]=='"' and inner[-1]=='"':
+            steps.append(('k',inner[1:-1]))
+        elif len(inner)>1 and inner[0]=="'" and inner[-1]=="'":
+            steps.append(('k',inner[1:-1]))
+        elif inner.isdigit():
+            steps.append(('i',int(inner)))
+        else:
+            steps.append(('k',inner))
+        i=j+1
+    elif c=='.':
+        j=i+1
+        while j<n and (expr[j].isalnum() or expr[j]=='_'):
+            j+=1
+        steps.append(('k',expr[i+1:j]))
+        i=j
+    elif c=='@':
+        i+=1
+    elif c.isalpha() or c=='_':
+        j=i
+        while j<n and (expr[j].isalnum() or expr[j]=='_'):
+            j+=1
+        steps.append(('k',expr[i:j]))
+        i=j
+    else:
+        # A stray quote is not a path step. The router's jsonfilter answers
+        # with nothing for such an expression, so the stub must not be more
+        # forgiving than the program it stands in for.
+        sys.exit(1)
+def walk(v,s):
+    if not s:
+        yield v
+        return
+    kind,key=s[0]
+    rest=s[1:]
+    if kind=='w':
+        if isinstance(v,list):
+            for e in v:
+                for r in walk(e,rest):
+                    yield r
+    elif kind=='i':
+        if isinstance(v,list) and -len(v)<=key<len(v):
+            for r in walk(v[key],rest):
+                yield r
+    elif isinstance(v,dict) and key in v:
+        for r in walk(v[key],rest):
+            yield r
 try:
-    value=json.load(sys.stdin)
-    for key in re.findall(r'[a-zA-Z_]+|[0-9]+',sys.argv[-1]):
-        value=value[int(key)] if isinstance(value,list) else value[key]
-    print(value)
-except (ValueError,KeyError,IndexError,TypeError):
+    data=json.load(sys.stdin)
+    out=list(walk(data,steps))
+    if not out:
+        sys.exit(1)
+    for o in out:
+        if isinstance(o,(dict,list)):
+            print(json.dumps(o))
+        elif o is None:
+            print('')
+        elif isinstance(o,bool):
+            print('true' if o else 'false')
+        else:
+            print(o)
+except Exception:
     sys.exit(1)
 `, { mode: 0o755 });
+	/* patch: modify by sun.wang end */
 
 	fs.writeFileSync(path.join(bin, 'curl'), `#!/bin/sh
 printf '%s\\n' "$0 $*" >> "$REQUESTS"
@@ -97,6 +184,37 @@ case "$url" in
 		*) printf '{"images":[{"url":"/th?id=Fixture_UHD.jpg&w=3840&h=2160&rs=1"}]}\\n' ;;
 		esac ;;
 		# patch: modify by sun.wang end
+	# patch: add by sun.wang begin
+	# The free sources answer with a fixed fixture: a NASA search whose ids
+	# carry spaces, a Mixkit page whose markup holds the clip files, and a
+	# Pixabay body handed in by the test. Size probes report a length per
+	# rendition, most of them deliberately too large to store.
+	*images-api.nasa.gov/search*)
+		printf '{"collection":{"items":[{"data":[{"nasa_id":"Seeing Earth as Only NASA Can"}]}]}}\\n' ;;
+	*images-assets.nasa.gov/video*)
+		# Only a size probe (a request without an output file) is answered with
+		# headers; a real download must keep its stdout free for the script.
+		if [ -z "$out" ]; then
+		case "$url" in
+		*~medium.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 65000000\\r\\n\\r\\n' ;;
+		*~small.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 42000000\\r\\n\\r\\n' ;;
+		*~preview.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 17800000\\r\\n\\r\\n' ;;
+		*~mobile.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 9500000\\r\\n\\r\\n' ;;
+		esac
+		fi ;;
+	*mixkit.co/free-stock-video/search*)
+		printf '<html><a href="https://assets.mixkit.co/videos/12345/12345-1080.mp4">a</a><a href="https://assets.mixkit.co/videos/12345/12345-720.mp4">b</a></html>\\n' ;;
+	*assets.mixkit.co/videos*)
+		if [ -z "$out" ]; then
+		case "$url" in
+		*-1080.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 90000000\\r\\n\\r\\n' ;;
+		*-720.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 6708180\\r\\n\\r\\n' ;;
+		*-480.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 4100000\\r\\n\\r\\n' ;;
+		*-360.mp4*) printf 'HTTP/2 200\\r\\ncontent-length: 2200000\\r\\n\\r\\n' ;;
+		esac
+		fi ;;
+	*pixabay.com/api/videos*) printf '%s' "$FETCH_PAYLOAD" ;;
+	# patch: add by sun.wang end
 	*api.pexels.com*|*api.unsplash.com*) printf '%s' "$FETCH_PAYLOAD" ;;
 esac
 # patch: modify by sun.wang begin
@@ -111,7 +229,12 @@ if [ -n "$out" ]; then
 	case "$FETCH_MODE" in
 	tiny) printf '\\377\\330\\377' > "$out" ;;
 	bogus) { printf '<html>'; head -c 12000 /dev/zero; } > "$out" ;;
-	*) { printf '\\377\\330\\377'; head -c 12000 /dev/zero; printf '%s' "$n"; } > "$out" ;;
+	*) case "$out" in
+	   # A video target needs video magic bytes, not the JPEG header the
+	   # picture check expects; the same stub serves both slots.
+	   *.mp4*|*.webm*) { printf '\\000\\000\\002\\000ftypisom'; head -c 12000 /dev/zero; printf '%s' "$n"; } > "$out" ;;
+	   *) { printf '\\377\\330\\377'; head -c 12000 /dev/zero; printf '%s' "$n"; } > "$out" ;;
+	   esac ;;
 	esac
 fi
 [ -z "$write_out" ] || printf '%s %s' "\${FETCH_TYPE:-image/jpeg}" "$(wc -c < "$out" 2>/dev/null || echo 0)"
@@ -140,7 +263,15 @@ json_cleanup() { json_fields=''; }
 		.replace('WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"', `WRLOCK="${cacheDir}/argon_\${WEB_PIC_SRC}.lock"`)
 		/* patch: modify by sun.wang begin */
 		.replace("STATE_FILE='/var/run/argon_wallpaper.state'", `STATE_FILE='${state}'`)
-		.replace("RATE_FILE='/var/run/argon_wallpaper.ratelimit'", `RATE_FILE='${rate}'`);
+		.replace("RATE_FILE='/var/run/argon_wallpaper.ratelimit'", `RATE_FILE='${rate}'`)
+		/* patch: add by sun.wang begin */
+		// The video slot keeps its own files under /var/run and drops the clip
+		// next to the picture, so all of it has to stay inside the fixture.
+		.replace("VIDEO_CACHE='/var/run/argon_video.url'", `VIDEO_CACHE='${videoCache}'`)
+		.replace("VIDEO_LOCK='/var/lock/argon_video.lock'", `VIDEO_LOCK='${videoLock}'`)
+		.replace("VIDEO_MIME_CACHE='/var/run/argon_video.mime'", `VIDEO_MIME_CACHE='${videoMime}'`)
+		.replace(/\/www\/luci-static\/argon\/img\/bg/g, path.join(dir, 'bg'));
+	/* patch: add by sun.wang end */
 	/* patch: modify by sun.wang end */
 	fs.writeFileSync(script, source);
 
@@ -172,7 +303,23 @@ json_cleanup() { json_fields=''; }
 				env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH,
 					WALLPAPER_SOURCE: 'picsum' }
 			}));
+		},
+
+		/* patch: add by sun.wang begin */
+		videoCache, videoMime,
+		// The video slot is driven by its own settings, so the environment has
+		// to carry them separately from the picture slot.
+		video(source, { query = 'earth', url = '', key = '', pexelsKey = '', payload = '', method = 'get_video_url' } = {}) {
+			return JSON.parse(execFileSync('sh', [script, 'call', method], {
+				input: '{}\n', encoding: 'utf8', timeout: 5000,
+				env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH,
+					REQUESTS: requests, COUNTER: counter, PICSUM_URL: PICSUM_URL,
+					BG_TYPE: 'video', VIDEO_SOURCE: source, VIDEO_QUERY: query,
+					VIDEO_URL: url, PIXABAY_KEY: key, PEXELS_KEY: pexelsKey,
+					FETCH_MODE: '', FETCH_PAYLOAD: payload }
+			}));
 		}
+		/* patch: add by sun.wang end */
 		/* patch: add by sun.wang end */
 	};
 }
@@ -253,6 +400,9 @@ test('the status of a service that never ran is idle', t => {
 	// The page asks whether the source it is about to choose can answer, and
 	// only the saved key reaches the router, so the router reports it.
 	assert.equal(state.key_ready, 1);
+	// A background that is not a video has no video to wait for, so the page
+	// is never told to fetch one.
+	assert.equal(state.video_stale, 0);
 });
 /* patch: add by sun.wang end */
 
@@ -427,5 +577,156 @@ test('a reply that is not a picture is rejected and the stored picture survives'
 	forceDownload(f, 'picsum');
 	f.call('picsum', '', 'bogus');
 	assert.deepEqual(fs.readFileSync(f.picture), before);
+});
+/* patch: add by sun.wang end */
+
+/* patch: add by sun.wang begin */
+// The video worker runs detached from the call that starts it, so a test has
+// to wait for the stored result rather than read the answer of the call.
+async function waitVideo(file, ms = 20000) {
+	for (let i = 0; i < ms / 100; i++) {
+		if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').trim()) return true;
+		await delay(100);
+	}
+	return false;
+}
+
+test('NASA walks down its renditions until one fits the byte ceiling', async t => {
+	const f = fixture(t);
+	f.video('nasa');
+	assert.ok(await waitVideo(f.videoCache), 'the NASA video was never stored');
+	const requests = f.requests().join('\n');
+	// A clip id is a title, so it carries spaces. Sent raw, the request fails
+	// without any answer at all; escaped, it is served.
+	assert.ok(requests.includes('Seeing%20Earth%20as%20Only%20NASA%20Can'),
+		'the clip id reached the server without escaping');
+	assert.ok(!requests.includes('/video/Seeing Earth'), 'a raw space was sent in the address');
+	// medium, small and preview all sit far above the ceiling, so mobile is
+	// the only size that can be stored; it must be asked before giving up.
+	assert.ok(requests.includes('~medium.mp4'), 'the largest rendition was never probed');
+	assert.ok(requests.includes('~mobile.mp4'), 'the smallest rendition was never probed');
+	assert.equal(fs.readFileSync(f.videoCache, 'utf8').trim(), '/luci-static/argon/img/bg.mp4');
+	assert.equal(fs.readFileSync(f.videoMime, 'utf8').trim(), 'video/mp4');
+});
+
+test('Mixkit takes the largest clip size that still fits', async t => {
+	const f = fixture(t);
+	f.video('mixkit', { query: 'nature' });
+	assert.ok(await waitVideo(f.videoCache), 'the Mixkit video was never stored');
+	const requests = f.requests().join('\n');
+	assert.ok(requests.includes('12345-1080.mp4'), '1080p was never asked for');
+	assert.ok(requests.includes('12345-720.mp4'), 'the size that fits was not stored');
+});
+
+test('Pixabay without its key answers with no video instead of an error', t => {
+	const f = fixture(t);
+	assert.deepEqual(f.video('pixabay', { key: '' }), { url: '', mime: '' });
+	// A switched-off source is the same shape of answer, so the page needs no
+	// second branch for it.
+	assert.deepEqual(f.video('none'), { url: '', mime: '' });
+});
+
+test('a video the operator names is fetched by the router', async t => {
+	const f = fixture(t);
+	f.video('custom', { url: 'https://assets.mixkit.co/videos/99/99-360.mp4' });
+	assert.ok(await waitVideo(f.videoCache), 'the direct video was never stored');
+});
+
+test('the video refresh is reachable over ubus', t => {
+	const f = fixture(t);
+	// The method has to be listed in the script's own method table, or rpcd
+	// answers 'Method not found' and the button on the page does nothing.
+	const source = fs.readFileSync(
+		path.join(__dirname, '../root/usr/libexec/rpcd/luci.argon_wallpaper'), 'utf8');
+	assert.match(source, /json_add_object "video_refresh"/);
+	const answer = f.video('nasa', { method: 'video_refresh' });
+	assert.equal(answer.result, 0);
+	assert.equal(answer.state, 'running');
+});
+
+/* patch: add by sun.wang begin */
+// A saved source, search term or key makes the stored clip belong to the
+// settings that are gone now, so the page has to be told. Without the word
+// the new setting shows only after something else asks for a refresh, and
+// the background keeps showing the previous video.
+test('a stored video that no longer matches the settings is reported stale', t => {
+	const f = fixture(t);
+	// Nothing has been stored yet, so a video background starts out stale.
+	assert.equal(f.video('pexels', { method: 'status', pexelsKey: 'key' }).video_stale, 1);
+
+	// A clip stored for these very settings answers for itself.
+	fs.writeFileSync(f.videoCache, '/luci-static/argon/img/bg.mp4\n');
+	fs.writeFileSync(f.videoCache + '.sig', 'pexels\nearth\n\nkey\nnokey\n');
+	assert.equal(f.video('pexels', { method: 'status', pexelsKey: 'key' }).video_stale, 0);
+
+	// Another provider behind the same file makes it stale at once.
+	assert.equal(f.video('pixabay', { method: 'status', pexelsKey: 'key' }).video_stale, 1);
+
+	// So does a search term that has moved on.
+	assert.equal(f.video('pexels', { query: 'sky', method: 'status', pexelsKey: 'key' }).video_stale, 1);
+
+	// And a source that is switched off leaves the page with nothing to ask.
+	assert.equal(f.video('none', { method: 'status', pexelsKey: 'key' }).video_stale, 0);
+});
+/* patch: add by sun.wang end */
+
+/* patch: add by sun.wang begin */
+// A request for another video has to answer with another clip. Both API
+// sources return the same five clips for the same search term, so a picker
+// with a fixed rule stores one clip forever and the button on the page
+// changes nothing. A clip is drawn at random now, and the test asks for a
+// video often enough that one clip cannot be the answer every time.
+async function clipsPicked(f, source, { key = '', pexelsKey = '', payload = '', marker, rounds = 12 }) {
+	const seen = new Set();
+	for (let round = 0; round < rounds; round++) {
+		fs.rmSync(f.videoCache, { force: true });
+		f.video(source, { key, pexelsKey, payload });
+		assert.ok(await waitVideo(f.videoCache), 'no clip was stored in round ' + (round + 1));
+		const line = f.requests().filter(r => r.includes(marker)).at(-1) || '';
+		const id = (line.match(/\/(\d+)[^/]*\.mp4/) || [])[1];
+		if (id) seen.add(id);
+		// The worker gives up its lock only when it exits, so the next
+		// round must not start while the last one is still on foot.
+		await delay(150);
+	}
+	return seen;
+}
+
+test('another Pexels video answers with a different clip', async t => {
+	const f = fixture(t);
+	const body = JSON.stringify({
+		videos: [101, 102, 103, 104, 105].map(id => ({
+			id,
+			video_files: [{
+				id,
+				link: 'https://videos.pexels.com/video-files/' + id + '/' + id + '-sd.mp4',
+				size: 900000,
+				file_type: 'video/mp4',
+			}],
+		})),
+	});
+	const seen = await clipsPicked(f, 'pexels', {
+		pexelsKey: 'fixture-key', payload: body,
+		marker: 'videos.pexels.com/video-files/',
+	});
+	assert.ok(seen.size > 1, 'one Pexels clip was served every time: ' + [...seen]);
+});
+
+test('another Pixabay video answers with a different clip', async t => {
+	const f = fixture(t);
+	const body = JSON.stringify({
+		hits: [201, 202, 203, 204, 205].map(id => ({
+			pageURL: 'https://pixabay.com/videos/' + id + '/',
+			videos: {
+				tiny: { url: 'https://cdn.pixabay.com/video/' + id + '-tiny.mp4', size: 300000 },
+				small: { url: 'https://cdn.pixabay.com/video/' + id + '-small.mp4', size: 700000 },
+			},
+		})),
+	});
+	const seen = await clipsPicked(f, 'pixabay', {
+		key: 'fixture-key', payload: body,
+		marker: 'cdn.pixabay.com/video/',
+	});
+	assert.ok(seen.size > 1, 'one Pixabay clip was served every time: ' + [...seen]);
 });
 /* patch: add by sun.wang end */

@@ -13,7 +13,7 @@ String.prototype.format = function(...values) {
 String.format = format => format;
 
 function fixture(options = {}) {
-	const state = { notifications: [], reloads: 0, cleanups: [], events: [], nodes: {}, ...options };
+	const state = { notifications: [], reloads: 0, cleanups: [], events: [], rpcCalls: [], timers: [], nodes: {}, ...options };
 	const E = (tag, attrs, children) => {
 		const node = Object.assign(new EventTarget(), {
 			tag, attrs, children,
@@ -95,8 +95,11 @@ function fixture(options = {}) {
 		return this.loadedValue ?? state.settings?.[this.name];
 	};
 	const rpc = { declare(spec) { return () => {
+		state.rpcCalls.push(spec.method);
 		if (state[spec.method + 'Error'])
 			return Promise.reject(state[spec.method + 'Error']);
+		if (state[spec.method + 'Reply'] !== undefined)
+			return Promise.resolve(state[spec.method + 'Reply']);
 		return Promise.resolve(spec.method === 'avail' ? { avail: 100 } : { result: state[spec.method + 'Result'] || 0 });
 	} } };
 	const fileApi = {
@@ -105,10 +108,26 @@ function fixture(options = {}) {
 	};
 	const L = { dom: { callClassMethod(node, method, value) { assert.equal(method, 'setValue'); node.value = value; } }, bind: (fn, context) => fn.bind(context), resolveDefault: (promise, value) => Promise.resolve(promise).catch(() => value), resource: name => '/luci-static/resources/' + name };
 	state.window = new EventTarget();
+	// Timers are collected instead of fired, so a test can decide when the
+	// work behind one is allowed to happen.
+	state.window.setTimeout = function(fn) { state.timers.push(fn); return state.timers.length; };
+	state.window.clearTimeout = function() {};
+	// A form select answers with its value and remembers the marker the page
+	// puts on it, which is all the widget asks of a real element.
+	state.select = function(value) {
+		return { value, attrs: {}, hasAttribute(key) { return key in this.attrs; },
+			setAttribute(key, mark) { this.attrs[key] = mark; }, addEventListener() {} };
+	};
 	state.view = new Function('form', 'fs', 'rpc', 'uci', 'ui', 'view', 'L', 'E', '_', 'cbi_update_table', 'location', 'document', 'branding', 'window', 'updates', source)(
 		form, fileApi, rpc, { load: () => Promise.resolve(), get: (config, section, key) => state.settings?.[key] }, ui, { extend: value => value }, L, E,
 		value => value, (table, rows) => { state.rows = rows; }, { reload() { state.reloads++; } },
-		{ getElementById: id => state.nodes[id] },
+		{
+			getElementById: id => state.nodes[id],
+			// The page looks up its selects and the background player by
+			// selector, so the fixture answers from a test's own map.
+			querySelector: sel => (state.selects && sel in state.selects) ? state.selects[sel] : null,
+			addEventListener() {}
+		},
 		{ load: () => Promise.resolve({ result: 0 }), render: () => E('div', {}, []) }, state.window,
 		{ load: () => Promise.resolve({ result: 0 }), render: () => E('div', {}, []) }
 	);
@@ -232,34 +251,66 @@ function isShown(dependency, values) {
 test('each API key field follows only the source that needs it', async () => {
 	const state = fixture();
 	await state.render();
-	const fields = ['unsplash_api_key', 'pexels_api_key', 'video_query', 'main_glass'];
+	const fields = ['unsplash_api_key', 'pexels_api_key', 'pixabay_api_key',
+		'video_query', 'video_url', 'main_glass'];
 	const cases = [
 		// picture mode with Unsplash: only Unsplash's own key shows
 		[{ bg_type: 'wallpaper', online_wallpaper: 'unsplash', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: true, pexels_api_key: false, video_query: false, main_glass: true }],
+			{ unsplash_api_key: true, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
 		// picture mode with Pexels: no stray Unsplash box beside it
 		[{ bg_type: 'wallpaper', online_wallpaper: 'pexels', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: true, video_query: false, main_glass: true }],
+			{ unsplash_api_key: false, pexels_api_key: true, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
 		// sources that need no key at all
 		[{ bg_type: 'wallpaper', online_wallpaper: 'bing', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
 		[{ bg_type: 'wallpaper', online_wallpaper: 'picsum', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
 		[{ bg_type: 'wallpaper', online_wallpaper: 'none', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: true }],
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
 		// video mode with a Pexels video: the shared key shows through the video
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'pexels', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: true, video_query: true, main_glass: false }],
+			{ unsplash_api_key: false, pexels_api_key: true, pixabay_api_key: false,
+				video_query: true, video_url: false, main_glass: false }],
 		// video mode without a Pexels video: nothing is asked for
 		[{ bg_type: 'video', online_wallpaper: 'unsplash', video_source: 'none', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: false }],
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: false }],
 		// no background at all
 		[{ bg_type: 'none', online_wallpaper: 'unsplash', video_source: 'pexels', main_background: '1' },
-			{ unsplash_api_key: false, pexels_api_key: false, video_query: false, main_glass: false }],
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: false }],
 		// the glass effect rides on the admin wallpaper, not beside it; the
 		// key of the chosen source still shows, since it is unrelated
 		[{ bg_type: 'wallpaper', online_wallpaper: 'pexels', video_source: 'none', main_background: '0' },
-			{ unsplash_api_key: false, pexels_api_key: true, video_query: false, main_glass: false }]
+			{ unsplash_api_key: false, pexels_api_key: true, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: false }],
+		/* patch: add by sun.wang begin */
+		// Pixabay keeps a key of its own, asked only while it fills the video
+		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'pixabay', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: true,
+				video_query: true, video_url: false, main_glass: false }],
+		// the two sources that search without a key still ask for a search word
+		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'mixkit', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: true, video_url: false, main_glass: false }],
+		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'nasa', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: true, video_url: false, main_glass: false }],
+		// a direct address replaces the search: no provider is asked at all
+		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'custom', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: true, main_glass: false }],
+		// a video source chosen while pictures are in use asks for nothing:
+		// both facts have to hold before any video field appears
+		[{ bg_type: 'wallpaper', online_wallpaper: 'picsum', video_source: 'pixabay', main_background: '1' },
+			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
+				video_query: false, video_url: false, main_glass: true }],
+		/* patch: add by sun.wang end */
 	];
 	for (const [values, want] of cases)
 		for (const name of fields)
@@ -372,3 +423,74 @@ test('header mode changes synchronize the form without replacing other unsaved s
  state.window.dispatchEvent(new CustomEvent('argon-appearance-saved', { detail: { mode: 'dark' } }));
  assert.equal(widget.value, 'normal');
 });
+
+/* patch: add by sun.wang begin */
+// The buttons answer through promises, so a test has to let the waiting work
+// run before it can read what the page ended up doing.
+function settled() {
+	return new Promise(resolve => setImmediate(resolve));
+}
+
+test('a save that leaves the stored video behind the settings asks for a new one', async () => {
+	const cases = [
+		// the video no longer matches the settings, so the router is asked
+		[{ result: 0, state: 'idle', video_stale: 1 }, true],
+		// the stored clip still describes what is set, so nothing is asked
+		[{ result: 0, state: 'idle', video_stale: 0 }, false],
+		// a refresh is already under way, and it must not be doubled
+		[{ result: 0, state: 'running', video_stale: 1 }, false]
+	];
+	for (const [status, asked] of cases) {
+		const state = fixture({ statusReply: status });
+		await state.render();
+		await state.button('_save').onclick();
+		assert.equal(state.rpcCalls.includes('video_refresh'), asked, JSON.stringify(status));
+	}
+});
+
+test('a refused video refresh is not reported as a broken save', async () => {
+	const state = fixture({
+		statusReply: { result: 0, state: 'idle', video_stale: 1 },
+		video_refreshReply: { result: 3, retry_at: 12 }
+	});
+	await state.render();
+	await state.button('_save').onclick();
+	assert.deepEqual(state.notifications, []);
+});
+
+test('asking for another video hands the player a fresh address', async () => {
+	const steps = [];
+	const source = { src: '/luci-static/argon/img/bg.mp4' };
+	const player = {
+		querySelector: () => source,
+		load() { steps.push('load'); },
+		play() { steps.push('play'); return Promise.resolve(); }
+	};
+	const state = fixture({
+		statusReply: { result: 0, state: 'done', video_url: '/luci-static/argon/img/bg.mp4',
+			video_source: 'pexels', video_updated_at: 1 }
+	});
+	await state.render();
+	state.selects = { 'select[id$="bg_type"]': state.select('video'),
+		'.argon-background-layer video.main-bg': player };
+	const widget = state.button('_wallpaper_refresh').renderWidget('global', 0, undefined);
+	widget.children[0].children[0].dispatchEvent(new Event('click'));
+	await settled();
+	assert.match(source.src, /^\/luci-static\/argon\/img\/bg\.mp4\?t=\d+$/);
+	assert.deepEqual(steps, ['load', 'play']);
+});
+
+test('asking for another wallpaper gives the picture a fresh address', async () => {
+	const image = { src: '/luci-static/argon/img/bg.jpg' };
+	const state = fixture({
+		statusReply: { result: 0, state: 'done', url: '/luci-static/argon/img/bg.jpg', source: 'picsum' }
+	});
+	await state.render();
+	state.selects = { 'select[id$="bg_type"]': state.select('wallpaper') };
+	state.nodes['main-bg'] = { querySelector: () => image };
+	const widget = state.button('_wallpaper_refresh').renderWidget('global', 0, undefined);
+	widget.children[0].children[0].dispatchEvent(new Event('click'));
+	await settled();
+	assert.match(image.src, /^\/luci-static\/argon\/img\/bg\.jpg\?t=\d+$/);
+});
+/* patch: add by sun.wang end */

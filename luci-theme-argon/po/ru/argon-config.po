@@ -26,10 +26,6 @@ msgstr "HEX-цвет (по умолчанию: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "HEX-цвет (по умолчанию: #5e72e4)."
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
-msgstr "Видео из сетевого источника в качестве фона. Оно хранится отдельно от картинки, потому что намного больше."
-
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Действие"
@@ -348,7 +344,6 @@ msgstr "Отключить звук фонового видео"
 msgid "Navigation"
 msgstr "Навигация"
 
-
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Next automatic refresh in %d seconds"
 msgstr "Следующее автообновление через %d с"
@@ -388,27 +383,17 @@ msgstr "Видео из сети"
 msgid "Required when using Pexels, for pictures or for the video. One key covers both."
 msgstr "Требуется при использовании Pexels, для изображений или для видео. Один ключ покрывает оба."
 
-
-
 msgid "A video from an online source, used as the background instead of the picture."
 msgstr "Видео из онлайн-источника, используется в качестве фона вместо изображения."
-
-
 
 msgid "Video refreshed: %s"
 msgstr "Видео обновлено: %s"
 
-
-
 msgid "Video: %s"
 msgstr "Видео: %s"
 
-
-
 msgid "Download video again"
 msgstr "Скачать видео снова"
-
-
 
 msgid "Another video"
 msgstr "Другое видео"
@@ -427,12 +412,6 @@ msgstr "Тип фона"
 
 msgid "What the login page shows behind its panel: nothing, a picture, or a video."
 msgstr "Что страница входа показывает за своей панелью: ничего, изображение или видео."
-
-
-
-
-
-
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -514,10 +493,6 @@ msgstr "Примечания к выпуску"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "Перезагрузить страницу"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pexels wallpapers."
-msgstr "Нужен при использовании обоев Pexels."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -818,3 +793,45 @@ msgstr "[Тёмная тема] Прозрачность"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "корректное значение HEX-цвета"
+
+# patch: add by sun.wang begin
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "Прямая ссылка"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "Прямой URL видео"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Ключ API Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Нужен при использовании видео Pixabay. Бесплатный ключ выдаётся после регистрации на сайте."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "Адрес одного видеофайла. Роутер скачивает его сам, браузер к источнику не обращается."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "Этому источнику видео нужен ключ API. Сначала сохраните его."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "unknown"
+msgstr "неизвестно"

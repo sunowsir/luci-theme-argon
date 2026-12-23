@@ -49,11 +49,15 @@ msgstr ""
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Another wallpaper"
+msgstr ""
+
+# patch: add by sun.wang begin
 msgid "Another video"
 msgstr ""
 
 msgid "Video"
 msgstr ""
+
 msgid "Refreshed: %s"
 msgstr ""
 
@@ -66,11 +70,9 @@ msgstr ""
 msgid "Background type"
 msgstr ""
 
-
 msgid "Download video again"
 msgstr ""
-
-msgstr ""
+# patch: add by sun.wang end
 
 #: htdocs/luci-static/resources/view/argon-config.js:125
 msgid "Applies the next time you open the login page."
@@ -365,7 +367,6 @@ msgstr ""
 #: ucode/template/themes/argon/header.ut:43
 msgid "Navigation"
 msgstr ""
-
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Next automatic refresh in %d seconds"
@@ -726,12 +727,13 @@ msgstr ""
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video search"
 msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video: %s"
 msgstr ""
 
 msgid "Video refreshed: %s"
 msgstr ""
-
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "View release"
@@ -803,3 +805,45 @@ msgstr ""
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr ""
+
+# patch: add by sun.wang begin
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "unknown"
+msgstr ""
+# patch: add by sun.wang end

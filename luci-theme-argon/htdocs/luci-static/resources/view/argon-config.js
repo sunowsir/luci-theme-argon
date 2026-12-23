@@ -144,6 +144,27 @@ function wallpaperRefresh() {
 		return new Date(stamp * 1000).toLocaleTimeString();
 	}
 
+	// patch: add by sun.wang begin
+	// The providers are proper nouns, so the status line can name one of them
+	// without a lookup. Only the direct URL needs a word of its own.
+	function videoName(source) {
+		switch (source) {
+		case 'pexels':
+			return 'Pexels';
+		case 'pixabay':
+			return 'Pixabay';
+		case 'mixkit':
+			return 'Mixkit';
+		case 'nasa':
+			return 'NASA';
+		case 'custom':
+			return _('Direct URL');
+		default:
+			return source || _('unknown');
+		}
+	}
+	// patch: add by sun.wang end
+
 	// The stored picture keeps the same path, so the browser needs a fresh
 	// URL to leave its own copy behind.
 	function applyPicture(url) {
@@ -159,6 +180,26 @@ function wallpaperRefresh() {
 		image.src = base.split('?')[0] + '?t=' + Date.now();
 	}
 
+	// patch: add by sun.wang begin
+	// The video is stored on the router under one path, so the page has to
+	// hand the player a fresh address and make it load again; without this
+	// the background keeps playing the copy the browser already has.
+	function applyVideo(url) {
+		var video = document.querySelector('.argon-background-layer video.main-bg');
+		var source = video ? video.querySelector('source') : null;
+
+		if (!video || !source || !url)
+			return;
+
+		source.src = url.split('?')[0] + '?t=' + Date.now();
+		video.load();
+
+		var attempt = video.play();
+		if (attempt && attempt.catch)
+			attempt.catch(function() {});
+	}
+	// patch: add by sun.wang end
+
 	// The buttons follow the settings the router actually runs on, so the
 	// saved source and its key decide, not the pending form.
 	function updateAvailability() {
@@ -169,8 +210,19 @@ function wallpaperRefresh() {
 			if (selectedBgType() == 'video') {
 				if (state.video_url) {
 					setEnabled(true);
-					status.textContent = _('Video: Pexels · ' + _('Refreshed: %s'))
-						.format(describeTime(state.video_updated_at));
+					// patch: modify by sun.wang begin
+					// The line names the provider that is actually in use,
+					// which is no longer always the one Pexels.
+					status.textContent = _('Video: %s').format(videoName(state.video_source)) +
+						' · ' + _('Refreshed: %s').format(describeTime(state.video_updated_at));
+					// patch: modify by sun.wang end
+				} else if (!state.video_key_ready) {
+					// patch: add by sun.wang begin
+					// A provider that needs a key says so, instead of the
+					// page claiming there is simply no video yet.
+					setEnabled(false);
+					status.textContent = _('This video source needs an API access key. Save it first.');
+					// patch: add by sun.wang end
 				} else {
 					setEnabled(false);
 					status.textContent = _('No video is stored yet. Save the settings to download one.');
@@ -233,7 +285,15 @@ function wallpaperRefresh() {
 
 			if (state.state === 'done') {
 				status.textContent = _('The wallpaper was updated.');
-				applyPicture(state.url);
+				// patch: add by sun.wang begin
+				// In video mode the answer is a video, so the player is the
+				// thing to refresh; the picture line of the reply belongs to
+				// a background that is not on screen.
+				if (selectedBgType() == 'video')
+					applyVideo(state.video_url);
+				else
+					applyPicture(state.url);
+				// patch: add by sun.wang end
 				updateAvailability();
 				return;
 			}
@@ -249,8 +309,8 @@ function wallpaperRefresh() {
 		}).catch(function() {
 			stopPolling();
 			busy = false;
+			setEnabled(true);
 			status.textContent = _('The wallpaper service did not answer.');
-			updateAvailability();
 		});
 	}
 
@@ -266,24 +326,29 @@ function wallpaperRefresh() {
 		call().then(function(result) {
 			if (result.result === 3) {
 				busy = false;
+				setEnabled(true);
 				status.textContent = _('Please wait %d seconds before asking again.')
 					.format(result.retry_at || 0);
-				updateAvailability();
 				return;
 			}
 
 			if (result.result !== 0) {
 				busy = false;
+				setEnabled(true);
 				status.textContent = _('The wallpaper could not be refreshed.');
-				updateAvailability();
 				return;
 			}
 
 			poll();
 		}).catch(function() {
+			// patch: modify by sun.wang begin
+			// The answer is the only thing the user gets from a click, so a
+			// refused or failed call must not be papered over by the status
+			// line that follows it.
 			busy = false;
+			setEnabled(true);
 			status.textContent = _('The wallpaper service did not answer.');
-			updateAvailability();
+			// patch: modify by sun.wang end
 		});
 	}
 
@@ -322,7 +387,7 @@ function wallpaperRefresh() {
 		var onFieldChange = function(ev) {
 			var node = ev.target;
 
-			if (!node || !node.id || !/(^|[._])(online_wallpaper|pexels_api_key|bg_type)$/.test(node.id))
+			if (!node || !node.id || !/(^|[._])(online_wallpaper|pexels_api_key|pixabay_api_key|video_source|video_url|bg_type)$/.test(node.id))
 				return;
 			// The dependent fields are redrawn after the change, so the
 			// answer is read a moment later.
@@ -363,9 +428,15 @@ function wallpaperRefresh() {
 		// patch: add by sun.wang end
 
 		if (selectedBgType() == 'video') {
-			parts.push(_('Video: %s').format('Pexels'));
-			if (state.video_url)
+			// patch: modify by sun.wang begin
+			// The provider is named from the state, not hardcoded, and a
+			// source that still needs its key is reported as such.
+			parts.push(_('Video: %s').format(videoName(state.video_source)));
+			if (!state.video_key_ready)
+				parts.push(_('This video source needs an API access key. Save it first.'));
+			else if (state.video_url)
 				parts.push(_('Video refreshed: %s').format(describeTime(state.video_updated_at)));
+			// patch: modify by sun.wang end
 		} else {
 			if (state.source && state.source !== 'none')
 				parts.push(_('Source: %s').format(state.source));
@@ -546,18 +617,53 @@ return view.extend({
 		o = s.option(form.ListValue, 'video_source', _('Online video'),
 			_('A video from an online source, used as the background instead of the picture.'));
 		o.value('none', _('None'));
+		// patch: modify by sun.wang begin
+		// Five providers answer for a video now. Mixkit and NASA need no key
+		// at all, Pixabay keeps a key of its own, and a direct URL is left for
+		// any file the router can reach.
 		o.value('pexels', _('Pexels'));
+		o.value('pixabay', _('Pixabay'));
+		o.value('mixkit', _('Mixkit'));
+		o.value('nasa', _('NASA'));
+		o.value('custom', _('Direct URL'));
+		// patch: modify by sun.wang end
 		o.depends('bg_type', 'video');
 		o.default = 'none';
 		o.rmempty = true;
 		o.retain = true;
 
+		/* patch: add by sun.wang begin */
+		o = s.option(form.Value, 'pixabay_api_key', _('Pixabay API access key'),
+			_('Required when using Pixabay videos. A free key, obtained by registering on the site.'));
+		o.password = true;
+		// Both facts must hold: the video is what fills the page, and the
+		// video comes from Pixabay.  Separate calls would OR them apart.
+		o.depends({ bg_type: 'video', video_source: 'pixabay' });
+		o.rmempty = true;
+		o.retain = true;
+		/* patch: add by sun.wang end */
+
+		/* patch: add by sun.wang begin */
+		o = s.option(form.Value, 'video_url', _('Direct video URL'),
+			_('The address of one video file. The router downloads it, so the browser never asks the source.'));
+		o.placeholder = 'https://example.com/clip.mp4';
+		o.depends({ bg_type: 'video', video_source: 'custom' });
+		o.rmempty = true;
+		o.retain = true;
+		/* patch: add by sun.wang end */
+
 		o = s.option(form.Value, 'video_query', _('Video search'),
 			_('What the online video should show.'));
 		o.placeholder = 'nature';
 		// Both facts must hold: the video is what fills the page, and the
-		// video comes from Pexels.  Separate calls would OR them apart.
+		// video comes from a provider that searches.  Separate calls would
+		// OR them apart, so each provider gets one paired entry.
+		// patch: modify by sun.wang begin
 		o.depends({ bg_type: 'video', video_source: 'pexels' });
+		o.depends({ bg_type: 'video', video_source: 'pixabay' });
+		o.depends({ bg_type: 'video', video_source: 'mixkit' });
+		o.depends({ bg_type: 'video', video_source: 'nasa' });
+		// patch: modify by sun.wang end
 		o.rmempty = true;
 		o.retain = true;
 		// patch: add by sun.wang end
@@ -837,6 +943,18 @@ return view.extend({
 				return Promise.resolve();
 			return this.map.save(null, true).then(function() {
 				return ui.changes.apply(true);
+			// patch: add by sun.wang begin
+			// A saved video source or search term leaves the stored clip
+			// behind the settings, so the page asks the router for a new one
+			// straight away.  The download runs without holding up the save,
+			// and the next load finds the video the settings describe.
+			}).then(function() {
+				return callWallpaperStatus().then(function(state) {
+					if (state.state === 'running' || !state.video_stale)
+						return;
+					return callVideoRefresh().catch(function() {});
+				}).catch(function() {});
+			// patch: add by sun.wang end
 			}).catch(function(e) {
 				ui.addNotification(null, E('p', e.message));
 			});

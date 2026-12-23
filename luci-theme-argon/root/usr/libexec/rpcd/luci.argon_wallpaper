@@ -79,6 +79,11 @@ if [ -z "$PEXELS_KEY" ]; then
 	[ -z "$PEXELS_KEY" ] || PEXELS_SHARED=1
 fi
 # patch: modify by sun.wang end
+# patch: add by sun.wang begin
+# Pixabay keeps a key of its own: it is a different provider with a
+# different registration, so a Pexels key can never stand in for it.
+PIXABAY_KEY="$(setting pixabay_api_key)"
+# patch: add by sun.wang end
 CURL_MAXTIME="$(setting get_timeout)"
 # patch: modify by sun.wang begin
 # The timeout reaches curl directly, so a rejected value falls back to the
@@ -115,12 +120,26 @@ CACHE_TTL=3600
 # picture: it is much larger, it changes far less often, and it is never
 # handed to the browser to fetch.
 VIDEO_SOURCE="$(setting video_source)"
+# patch: modify by sun.wang begin
+# Four providers answer for a video now. Two of them (Mixkit and NASA) need
+# no key at all, one (Pixabay) keeps a key of its own, and a direct URL lets
+# the operator point at any file the router can reach.
 case "$VIDEO_SOURCE" in
-none|pexels) ;;
+none|pexels|pixabay|mixkit|nasa|custom) ;;
 *) VIDEO_SOURCE='none' ;;
 esac
+# patch: modify by sun.wang end
 VIDEO_QUERY="$(setting video_query)"
 [ -n "$VIDEO_QUERY" ] || VIDEO_QUERY='nature'
+# patch: add by sun.wang begin
+# The file a direct URL points at. It is fetched by the router like any other
+# source, so the browser still only ever talks to the router.
+VIDEO_URL="$(setting video_url)"
+# Mixkit serves plain files from a CDN and its pages are open to crawlers,
+# but the site is a browser target: a request that looks like a command line
+# tool is not answered the same way.
+MIXKIT_AGENT='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+# patch: add by sun.wang end
 VIDEO_TTL="$(setting video_refresh)"
 case "$VIDEO_TTL" in
 ''|*[!0-9]*) VIDEO_TTL='86400' ;;
@@ -128,6 +147,7 @@ esac
 VIDEO_CACHE='/var/run/argon_video.url'
 VIDEO_LOCK='/var/lock/argon_video.lock'
 VIDEO_MIME_CACHE='/var/run/argon_video.mime'
+VIDEO_SIG="${VIDEO_CACHE}.sig"
 MAX_VIDEO_BYTES="$(setting max_video_bytes)"
 case "$MAX_VIDEO_BYTES" in
 ''|*[!0-9]*) MAX_VIDEO_BYTES='16777216' ;;
@@ -375,27 +395,65 @@ fetch_pic_url_picsum() {
 # The video is a background, so the smallest variant that fits is picked. A
 # large one would cost the browser a download of many megabytes on every
 # visit, and the source offers the same shot in smaller sizes.
-fetch_video_url() {
-	[ "$VIDEO_SOURCE" = pexels ] || return 1
+# patch: add by sun.wang begin
+# A search term travels inside a query string, so characters that would end
+# the term early have to be escaped before the URL is built. The router has
+# no general encoder, so the handful of cases a real term can hold are
+# covered here.
+encode_query() {
+	printf '%s' "$1" |
+		sed -e 's/%/%25/g' -e 's/&/%26/g' -e 's/#/%23/g' -e 's/?/%3F/g' -e 's/ /+/g'
+}
+
+# How large a file is, without fetching it. Every video source is asked this
+# before anything is downloaded, because a video that does not fit the byte
+# ceiling must not be pulled across the WAN at all. An empty answer means the
+# server did not report a length, which the caller treats as unknown.
+probe_size() {
+	curl -sI --max-time "$CURL_MAXTIME" -A "$MIXKIT_AGENT" "$1" 2>/dev/null |
+		grep -i '^content-length:' | head -n 1 | tr -d '\r' | awk '{ print $2 }'
+}
+# patch: add by sun.wang end
+fetch_video_url_pexels() {
 	[ -n "$PEXELS_KEY" ] || { log warn "no Pexels key configured for videos"; return 1; }
 
-	local result count idx files file_count file link size mime best_size best_link best_mime
+	local result count random_idx tried start files file_count file node link size mime best_size best_link best_mime fallback_link fallback_mime
 	result="$(curl -s --max-time "$CURL_MAXTIME" -H "Authorization: ${PEXELS_KEY}" \
-		"https://api.pexels.com/videos/search?query=${VIDEO_QUERY}&per_page=5&orientation=landscape")"
+		"https://api.pexels.com/videos/search?query=$(encode_query "$VIDEO_QUERY")&per_page=20&orientation=landscape")"
 
 	[ -n "$result" ] || return 1
 
 	count="$(printf '%s' "$result" | jsonfilter -qe '@["videos"][*]["id"]' | wc -l)"
 	[ "$count" -gt 0 ] || return 1
 
-	best_size=0
-	best_link=''
-	best_mime=''
-
-	idx=0
-	while [ "$idx" -lt "$count" ]; do
-		files='@["videos"]['"$idx"']["video_files"]'
+	# patch: modify by sun.wang begin
+	# The search answers with the same five clips every time, so a request
+	# for another video has to choose among them instead of always taking
+	# the one smallest file in the whole reply. A clip is drawn at random
+	# and the smallest copy of it that fits the byte ceiling is stored; a
+	# clip whose files are all out of range sends the draw on to another
+	# one until every clip has been tried. The drawing comes from the
+	# entropy pool, because a seed taken from the clock repeats itself when
+	# two requests land inside the same second.
+	#
+	# A draw that lands on the clip already on screen is kept aside and the
+	# drawing continues, so "another video" does not answer with the same
+	# picture one time in five. Only when every draw repeats it does the
+	# stored clip stand, which is all a five clip search can offer.
+	tried=0
+	start="$(random_below "$count")"
+	while [ "$tried" -lt "$count" ]; do
+		# The walk covers every clip exactly once, starting from a random
+		# one. Drawing each index afresh left the usable clips unvisited
+		# about a third of the time, and the search then looked empty when
+		# it was not.
+		random_idx=$(( (start + tried) % count ))
+		files='@["videos"]['"$random_idx"']["video_files"]'
 		file_count="$(printf '%s' "$result" | jsonfilter -qe "${files}[*][\"id\"]" | wc -l)"
+
+		best_size=0
+		best_link=''
+		best_mime=''
 
 		file=0
 		while [ "$file" -lt "$file_count" ]; do
@@ -424,12 +482,256 @@ fetch_video_url() {
 			file=$(( file + 1 ))
 		done
 
-		idx=$(( idx + 1 ))
+		if [ -n "$best_link" ]; then
+			if [ "$best_link" != "${AVOID_LINK:-}" ]; then
+				printf '%s %s' "$best_link" "$best_mime"
+				return 0
+			fi
+			[ -n "$fallback_link" ] || {
+				fallback_link="$best_link"
+				fallback_mime="$best_mime"
+			}
+		fi
+		tried=$(( tried + 1 ))
+	done
+	# patch: modify by sun.wang end
+
+	[ -n "$fallback_link" ] && {
+		printf '%s %s' "$fallback_link" "$fallback_mime"
+		return 0
+	}
+	log warn "the Pexels search offered no clip within the size limit"
+	return 1
+}
+
+# patch: add by sun.wang begin
+# Pixabay answers with one object per clip and a fixed set of sizes. The
+# documentation promises tiny, small and medium for every clip and adds a
+# 4K large version where it exists. The largest copy that still fits the
+# byte ceiling wins: the picture is a background on a wide screen, and a
+# 640 wide copy of it would only ever look soft.
+fetch_video_url_pixabay() {
+	[ -n "$PIXABAY_KEY" ] || { log warn "no Pixabay key configured for videos"; return 1; }
+
+	local result count random_idx tried start rend node link size best_link best_size fallback_link
+
+	result="$(curl -s --max-time "$CURL_MAXTIME" \
+		"https://pixabay.com/api/videos/?key=${PIXABAY_KEY}&q=$(encode_query "$VIDEO_QUERY")&per_page=20&order=popular&safesearch=true")"
+	[ -n "$result" ] || return 1
+
+	count="$(printf '%s' "$result" | jsonfilter -qe '@["hits"][*]["pageURL"]' | wc -l)"
+	[ "$count" -gt 0 ] || return 1
+
+	# The search answers with the same five clips every time, so a request
+	# for another video draws one of them at random and takes the largest
+	# rendition of it that still fits the byte ceiling. A clip whose copies
+	# are all out of range sends the draw on to another one until every
+	# clip has been tried.
+	tried=0
+	start="$(random_below "$count")"
+	while [ "$tried" -lt "$count" ]; do
+		# Every clip is visited exactly once, from a random starting point:
+		# a fresh draw per round left the clips that do fit the ceiling
+		# unvisited about a third of the time, and Pixabay then looked
+		# broken when only the search result was sparse.
+		random_idx=$(( (start + tried) % count ))
+		printf '%s' "$result" |
+			jsonfilter -qe "@[\"hits\"][$random_idx][\"pageURL\"]" >/dev/null 2>&1 || {
+			tried=$(( tried + 1 ))
+			continue
+		}
+
+		best_link=''
+		best_size=0
+
+		for rend in tiny small medium large; do
+			node="@['hits'][$random_idx]['videos']['$rend']"
+			link="$(printf '%s' "$result" | jsonfilter -qe "${node}['url']")"
+			size="$(printf '%s' "$result" | jsonfilter -qe "${node}['size']")"
+			case "$size" in
+			''|*[!0-9]*) size=0 ;;
+			esac
+			case "$link" in
+			https://cdn.pixabay.com/*) ;;
+			*) link='' ;;
+			esac
+			[ -n "$link" ] || continue
+			[ "$size" -ge 102400 ] || continue
+			[ "$size" -le "$MAX_VIDEO_BYTES" ] || continue
+			if [ "$size" -gt "$best_size" ]; then
+				best_size="$size"
+				best_link="$link"
+			fi
+		done
+
+		[ -n "$best_link" ] && [ "$best_link" != "${AVOID_LINK:-}" ] && { printf '%s %s' "$best_link" 'video/mp4'; return 0; }
+		[ -n "$best_link" ] && [ -z "$fallback_link" ] && fallback_link="$best_link"
+		tried=$(( tried + 1 ))
 	done
 
-	[ -n "$best_link" ] || return 1
-	printf '%s %s' "$best_link" "$best_mime"
+	# Every clip turned out to be the one already on screen. The page still
+	# deserves an answer, so the previous clip is returned rather than none.
+	[ -n "$fallback_link" ] && { printf '%s %s' "$fallback_link" 'video/mp4'; return 0; }
+	return 1
 }
+
+# Mixkit publishes no API, but its licence is free and its robots file opens
+# the site to crawlers. The search page is fetched and the clip files are
+# read out of the markup: they sit on a CDN under a stable name, one per
+# size. 1080p is asked for first and the smaller sizes are only taken when
+# the bigger one does not exist or would not fit.
+fetch_video_url_mixkit() {
+	local page ids id count link size res tried start limit fallback_link
+
+	page="$(curl -s --max-time "$CURL_MAXTIME" -A "$MIXKIT_AGENT" \
+		"https://mixkit.co/free-stock-video/search/?q=$(encode_query "$VIDEO_QUERY")")"
+	[ -n "$page" ] || return 1
+
+	ids="$(printf '%s' "$page" |
+		grep -o 'assets\.mixkit\.co/videos/[0-9][0-9]*/[0-9][0-9]*-[0-9]*\.mp4' |
+		sed 's|.*/videos/||; s|/.*||' | sort -u)"
+	[ -n "$ids" ] || { log warn "the Mixkit page holds no clip files"; return 1; }
+
+	count="$(printf '%s\n' "$ids" | grep -c .)"
+	# Four draws at random can visit one clip twice and leave the rest
+	# untried. The walk below covers distinct clips instead, starting from a
+	# random one, and stops after eight so the size probes stay bounded.
+	limit="$count"
+	[ "$limit" -gt 8 ] && limit=8
+	start="$(random_below "$count")"
+	tried=0
+	while [ "$tried" -lt "$limit" ]; do
+		id="$(printf '%s\n' "$ids" | sed -n "$(( (start + tried) % count + 1 ))p")"
+		[ -n "$id" ] || break
+		for res in 1080 720 480 360; do
+			link="https://assets.mixkit.co/videos/${id}/${id}-${res}.mp4"
+			size="$(probe_size "$link")"
+			case "$size" in
+			''|*[!0-9]*) continue ;;
+			esac
+			[ "$size" -ge 102400 ] || continue
+			[ "$size" -le "$MAX_VIDEO_BYTES" ] || continue
+			# The clip already on screen is the one to avoid, so another
+			# video really is another video. It is kept as the answer of
+			# last resort in case every other clip is out of range too.
+			if [ "$link" = "${AVOID_LINK:-}" ]; then
+				[ -n "$fallback_link" ] || fallback_link="$link"
+				break
+			fi
+			printf '%s %s' "$link" 'video/mp4'
+			return 0
+		done
+		tried=$(( tried + 1 ))
+	done
+
+	[ -n "$fallback_link" ] && { printf '%s %s' "$fallback_link" 'video/mp4'; return 0; }
+	log warn "no Mixkit clip of the requested size was found"
+	return 1
+}
+
+# NASA's library is open and needs no key at all. The search answers with one
+# item per clip, and the file names follow from the clip's own identifier.
+# The copies are asked for from the largest to the smallest, and the first
+# one that fits the byte ceiling is taken. The mobile copy is always worth a
+# try, because a full clip is often far larger than the ceiling.
+fetch_video_url_nasa() {
+	local result ids id count idx nid link size res tried enc start limit fallback_link
+
+	result="$(curl -s --max-time "$CURL_MAXTIME" \
+		"https://images-api.nasa.gov/search?q=$(encode_query "$VIDEO_QUERY")&media_type=video&page_size=10")"
+	[ -n "$result" ] || return 1
+
+	idx=0
+	ids=''
+	while [ "$idx" -lt 10 ]; do
+		nid="$(printf '%s' "$result" |
+			jsonfilter -qe "@[\"collection\"][\"items\"][$idx][\"data\"][0][\"nasa_id\"]")"
+		[ -n "$nid" ] || break
+		ids="$ids$nid
+"
+		idx=$(( idx + 1 ))
+	done
+	[ -n "$ids" ] || { log warn "the NASA search returned no clips"; return 1; }
+
+	count="$(printf '%s\n' "$ids" | grep -c .)"
+	# The same walk as Mixkit: distinct clips from a random starting point,
+	# capped at eight so the size probes stay bounded.
+	limit="$count"
+	[ "$limit" -gt 8 ] && limit=8
+	start="$(random_below "$count")"
+	tried=0
+	while [ "$tried" -lt "$limit" ]; do
+		id="$(printf '%s\n' "$ids" | sed -n "$(( (start + tried) % count + 1 ))p")"
+		[ -n "$id" ] || break
+		# Clip ids are titles, so they carry spaces that must be escaped
+		# before the address is built.
+		enc="$(printf '%s' "$id" |
+			sed -e 's/%/%25/g' -e 's/ /%20/g' -e 's/#/%23/g' -e 's/?/%3F/g')"
+		for res in medium small preview mobile; do
+			link="https://images-assets.nasa.gov/video/${enc}/${enc}~${res}.mp4"
+			size="$(probe_size "$link")"
+			case "$size" in
+			''|*[!0-9]*) continue ;;
+			esac
+			[ "$size" -ge 102400 ] || continue
+			[ "$size" -le "$MAX_VIDEO_BYTES" ] || continue
+			if [ "$link" = "${AVOID_LINK:-}" ]; then
+				[ -n "$fallback_link" ] || fallback_link="$link"
+				break
+			fi
+			printf '%s %s' "$link" 'video/mp4'
+			return 0
+		done
+		tried=$(( tried + 1 ))
+	done
+
+	[ -n "$fallback_link" ] && { printf '%s %s' "$fallback_link" 'video/mp4'; return 0; }
+	log warn "no NASA clip small enough to store was found"
+	return 1
+}
+
+# A file the operator names themselves. It is fetched by the router exactly
+# like a source answer, so the browser never learns the address.
+fetch_video_url_custom() {
+	local link size mime
+
+	link="$(printf '%s' "$VIDEO_URL" |
+		sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | tr -d '\r\n')"
+	case "$link" in
+	https://*) ;;
+	*) log warn "the direct video URL must start with https://"; return 1 ;;
+	esac
+
+	size="$(probe_size "$link")"
+	case "$size" in
+	''|*[!0-9]*) size=0 ;;
+	esac
+	if [ "$size" -gt "$MAX_VIDEO_BYTES" ]; then
+		log warn "the direct video is $size bytes, which is out of range"
+		return 1
+	fi
+
+	case "$link" in
+	*.webm*) mime='video/webm' ;;
+	*) mime='video/mp4' ;;
+	esac
+
+	printf '%s %s' "$link" "$mime"
+}
+
+# The slot in use decides which provider is asked. An unknown value fails
+# here instead of silently answering with nothing.
+fetch_video_url() {
+	case "$VIDEO_SOURCE" in
+	pexels) fetch_video_url_pexels ;;
+	pixabay) fetch_video_url_pixabay ;;
+	mixkit) fetch_video_url_mixkit ;;
+	nasa) fetch_video_url_nasa ;;
+	custom) fetch_video_url_custom ;;
+	*) return 1 ;;
+	esac
+}
+# patch: add by sun.wang end
 
 # The video is stored on the router, so the browser fetches it over the local
 # network instead of from the source.
@@ -498,6 +800,25 @@ download_video() {
 	printf '%s' "/luci-static/argon/img/bg.$ext"
 }
 
+# What the stored video was fetched for. A source, a search term or a direct
+# URL that changed since makes the stored file stale at once, so the new
+# settings take effect without waiting for the interval to pass.
+video_settings() {
+	printf '%s\n' "$VIDEO_SOURCE" "$VIDEO_QUERY" "$VIDEO_URL" \
+		"$([ -n "$PEXELS_KEY" ] && echo key || echo nokey)" \
+		"$([ -n "$PIXABAY_KEY" ] && echo key || echo nokey)"
+}
+
+video_current() {
+	local stamp
+	[ -s "$VIDEO_CACHE" ] || return 1
+	stamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
+	case "$stamp" in ''|*[!0-9]*) return 1 ;; esac
+	[ $(( $(date '+%s') - stamp )) -lt "$VIDEO_TTL" ] || return 1
+	[ "$(cat "$VIDEO_SIG" 2>/dev/null)" = "$(video_settings)" ] || return 1
+	return 0
+}
+
 # The online video has a schedule of its own, far apart from the picture,
 # because it is much larger and changes less often.
 refresh_video_cache() (
@@ -506,18 +827,18 @@ refresh_video_cache() (
 
 	[ "$VIDEO_SOURCE" = none ] && return 0
 
-	if [ -s "$VIDEO_CACHE" ]; then
-		stamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
-		case "$stamp" in
-		''|*[!0-9]*) stamp=0 ;;
-		esac
-		if [ "$stamp" -gt 0 ] && [ $(( $(date '+%s') - stamp )) -lt "$VIDEO_TTL" ]; then
-			log debug "the stored video is still fresh"
-			return 0
-		fi
+	# A request from the page ignores the interval, exactly as the picture's
+	# refresh does; an automatic run honours it.
+	local mode="${1:-auto}"
+	if [ "$mode" = auto ] && video_current; then
+		log debug "the stored video is still fresh"
+		return 0
 	fi
 
-	local info link mime target
+	local info link mime target AVOID_LINK
+	# The clip on screen now, so a request for another one can skip it.
+	AVOID_LINK="$(cat "${VIDEO_CACHE}.link" 2>/dev/null)"
+
 	info="$(fetch_video_url)" || { log warn "the video source returned no video"; return 1; }
 	link="${info%% *}"
 	mime="${info##* }"
@@ -526,6 +847,9 @@ refresh_video_cache() (
 	printf '%s\n' "$target" > "$VIDEO_CACHE.tmp" || return 1
 	mv -f "$VIDEO_CACHE.tmp" "$VIDEO_CACHE"
 	printf '%s\n' "$mime" > "$VIDEO_MIME_CACHE"
+	printf '%s\n' "$link" > "${VIDEO_CACHE}.link"
+	printf '%s\n' "$(video_settings)" > "$VIDEO_SIG.tmp" &&
+		mv -f "$VIDEO_SIG.tmp" "$VIDEO_SIG"
 )
 
 fetch_pic_url() {
@@ -725,6 +1049,8 @@ case "$1" in
 	json_close_object
 	json_add_object "get_video_url"
 	json_close_object
+	json_add_object "video_refresh"
+	json_close_object
 	# patch: add by sun.wang end
 	json_dump
 	json_cleanup
@@ -823,7 +1149,7 @@ case "$1" in
 		fi
 		state_write running ""
 		(trap '' HUP
-			refresh_video_cache
+			refresh_video_cache next
 			code=$?
 			case "$code" in
 			0) rate_mark; state_write done "" ;;
@@ -856,12 +1182,7 @@ case "$1" in
 
 		# A stale video is replaced in the background, so the page is never
 		# held up by a download.
-		stamp=0
-		[ -s "$VIDEO_CACHE" ] && stamp="$(date -r "$VIDEO_CACHE" '+%s' 2>/dev/null)"
-		case "$stamp" in
-		''|*[!0-9]*) stamp=0 ;;
-		esac
-		if [ "$stamp" -eq 0 ] || [ $(( $(date '+%s') - stamp )) -ge "$VIDEO_TTL" ]; then
+		if ! video_current; then
 			(trap '' HUP; refresh_video_cache) </dev/null >/dev/null 2>&1 &
 		fi
 
@@ -941,8 +1262,27 @@ case "$1" in
 			case "$vstamp" in ''|*[!0-9]*) vstamp=0 ;; esac
 			video_updated_at="$vstamp"
 		fi
+		# Which provider leads, and whether it can answer at all. The page
+		# words its line from these instead of assuming one provider.
+		case "$VIDEO_SOURCE" in
+		pexels) video_key_ready=$([ -n "$PEXELS_KEY" ] && echo 1 || echo 0) ;;
+		pixabay) video_key_ready=$([ -n "$PIXABAY_KEY" ] && echo 1 || echo 0) ;;
+		custom) video_key_ready=$([ -n "$VIDEO_URL" ] && echo 1 || echo 0) ;;
+		*) video_key_ready=1 ;;
+		esac
+		json_add_string "video_source" "$VIDEO_SOURCE"
+		json_add_int "video_key_ready" "$video_key_ready"
 		json_add_string "video_url" "$(cat "$VIDEO_CACHE" 2>/dev/null)"
 		json_add_int "video_updated_at" "$video_updated_at"
+		# A video background whose stored file no longer matches the settings
+		# has to be fetched again.  The page reads this after a save, so the
+		# new source or search term shows on the next load instead of leaving
+		# the previous video in place until something else asks for a refresh.
+		video_stale=0
+		if [ "$BG_TYPE" = video ] && [ "$VIDEO_SOURCE" != none ] && ! video_current; then
+			video_stale=1
+		fi
+		json_add_int "video_stale" "$video_stale"
 		# patch: add by sun.wang end
 		json_dump
 		json_cleanup

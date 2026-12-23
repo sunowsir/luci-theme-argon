@@ -26,10 +26,6 @@ msgstr "16 進数のカラーコード（既定値：#483d8b）。"
 msgid "A HEX color (default: #5e72e4)."
 msgstr "16 進数のカラーコード（既定値：#5e72e4）。"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
-msgstr "オンラインソースの動画を背景に使います。画像よりかなり大きいため、別に扱っています。"
-
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "操作"
@@ -348,7 +344,6 @@ msgstr "背景動画をミュート"
 msgid "Navigation"
 msgstr "ナビゲーション"
 
-
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Next automatic refresh in %d seconds"
 msgstr "次回の自動更新まで %d 秒"
@@ -388,27 +383,17 @@ msgstr "オンライン動画"
 msgid "Required when using Pexels, for pictures or for the video. One key covers both."
 msgstr "Pexels を使う場合は必要（画像または動画）。1つの鍵で両方が使えます。"
 
-
-
 msgid "A video from an online source, used as the background instead of the picture."
 msgstr "オンラインのソースの動画を、画像に代わって背景として使用します。"
-
-
 
 msgid "Video refreshed: %s"
 msgstr "動画を更新: %s"
 
-
-
 msgid "Video: %s"
 msgstr "動画: %s"
 
-
-
 msgid "Download video again"
 msgstr "動画を再ダウンロード"
-
-
 
 msgid "Another video"
 msgstr "別の動画"
@@ -427,12 +412,6 @@ msgstr "背景の種類"
 
 msgid "What the login page shows behind its panel: nothing, a picture, or a video."
 msgstr "ログイン画面のパネルの背後に表示するもの：何もない、画像、動画。"
-
-
-
-
-
-
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -514,10 +493,6 @@ msgstr "リリースノート"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "ページを再読み込み"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pexels wallpapers."
-msgstr "Pexels の壁紙を使う場合に必要です。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -818,3 +793,45 @@ msgstr "[ダークモード] 透明度"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "有効な 16 進数のカラーコード"
+
+# patch: add by sun.wang begin
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "直接 URL"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "直接動画 URL"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Pixabay API アクセスキー"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Pixabay の動画を使う場合に必要です。サイト登録で取得できる無料のキーです。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "単一の動画ファイルのアドレスです。ルーターがダウンロードするため、ブラウザは配信元に問い合わせません。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "この動画ソースには API アクセスキーが必要です。まず保存してください。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "unknown"
+msgstr "不明"

@@ -28,10 +28,6 @@ msgstr "十六進制顏色（預設 #483d8b）"
 msgid "A HEX color (default: #5e72e4)."
 msgstr "十六進制顏色（預設 #5e72e4）"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "A video from an online source, used as the background. It is kept apart from the picture because it is much larger."
-msgstr "來自線上來源、用作背景的影片。因為體積遠大於圖片，因此與圖片分開設定。"
-
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "動作"
@@ -350,7 +346,6 @@ msgstr "將背景影片靜音"
 msgid "Navigation"
 msgstr "導覽"
 
-
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Next automatic refresh in %d seconds"
 msgstr "下次自動更新還有 %d 秒"
@@ -390,27 +385,17 @@ msgstr "線上影片"
 msgid "Required when using Pexels, for pictures or for the video. One key covers both."
 msgstr "使用 Pexels 時需要，圖片與影片共用一把 key。"
 
-
-
 msgid "A video from an online source, used as the background instead of the picture."
 msgstr "一段來自網路來源的線上影片，作為背景使用，取代圖片。"
-
-
 
 msgid "Video refreshed: %s"
 msgstr "影片已更新：%s"
 
-
-
 msgid "Video: %s"
 msgstr "影片：%s"
 
-
-
 msgid "Download video again"
 msgstr "重新下載影片"
-
-
 
 msgid "Another video"
 msgstr "換一個影片"
@@ -429,12 +414,6 @@ msgstr "背景類型"
 
 msgid "What the login page shows behind its panel: nothing, a picture, or a video."
 msgstr "登入頁面板背後顯示什麼：無、圖片、或影片。"
-
-
-
-
-
-
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -516,10 +495,6 @@ msgstr "更新日誌"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "重新載入頁面"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pexels wallpapers."
-msgstr "使用 Pexels 桌布時必填。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -820,3 +795,45 @@ msgstr "[深色模式] 透明度"
 #: htdocs/luci-static/resources/view/argon-config.js:47
 msgid "valid HEX color value"
 msgstr "有效的十六進制顏色值"
+
+# patch: add by sun.wang begin
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "直鏈位址"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "影片直鏈位址"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Pixabay API 存取金鑰"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "使用 Pixabay 影片時需要。在官網免費註冊即可取得。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "單一影片檔案的位址。由路由器負責下載，瀏覽器不會直接存取該來源。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "該影片來源需要 API 存取金鑰，請先儲存金鑰。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "unknown"
+msgstr "未知"
