@@ -12,6 +12,8 @@ msgstr ""
 "X-Generator: Poedit 3.2.2\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# patch: add by sun.wang begin
+
 #: htdocs/luci-static/resources/view/argon-config.js:245
 msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
 msgstr "0 全透明 - 1 不透明（建議：黑色半透明 0.5）"
@@ -28,17 +30,20 @@ msgstr "十六進制顏色（預設 #483d8b）"
 msgid "A HEX color (default: #5e72e4)."
 msgstr "十六進制顏色（預設 #5e72e4）"
 
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "一段來自網路來源的線上影片，作為背景使用，取代圖片。"
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "動作"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Admin page background"
+msgstr "管理頁背景"
+
 #: htdocs/luci-static/resources/view/argon-config.js:170
 msgid "Admin page glass effect"
 msgstr "管理頁面毛玻璃"
-
-#: htdocs/luci-static/resources/view/argon-config.js:166
-msgid "Admin page wallpaper"
-msgstr "管理頁面背景圖"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Advanced settings"
@@ -51,6 +56,9 @@ msgstr "另一次更新仍在進行。"
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "有其他更新正在進行，請稍後重試。"
+
+msgid "Another video"
+msgstr "換一個影片"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Another wallpaper"
@@ -68,10 +76,6 @@ msgstr "Argon 設定"
 msgid "Argon theme configuration"
 msgstr "Argon 主題設定"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Ask the router for another wallpaper, or download the current one again."
-msgstr "讓路由器換一張桌布，或重新下載目前的桌布。"
-
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "自動"
@@ -87,6 +91,9 @@ msgstr "根據主色自動產生深色配色，也可以自訂深色主色。"
 #: htdocs/luci-static/resources/view/argon-config.js:343
 msgid "Background file list"
 msgstr "背景檔案清單"
+
+msgid "Background type"
+msgstr "背景類型"
 
 #: htdocs/luci-static/resources/view/argon-config.js:155
 msgid "Bing"
@@ -176,6 +183,14 @@ msgid "Detailed"
 msgstr "詳細"
 
 #: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "直鏈位址"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "影片直鏈位址"
+
+#: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download again"
 msgstr "重新下載"
 
@@ -190,6 +205,9 @@ msgstr "下載安裝套件"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download timeout"
 msgstr "下載逾時"
+
+msgid "Download video again"
+msgstr "重新下載影片"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Downloading the update..."
@@ -261,8 +279,8 @@ msgid "Hide advanced settings"
 msgstr "收合進階設定"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "How much the wallpaper service reports to the system log."
-msgstr "桌布服務寫入系統記錄的詳細程度。"
+msgid "How much the service reports to the system log."
+msgstr "服務向系統日誌報告的詳細程度。"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Installation failed. See the installation log for details."
@@ -292,6 +310,10 @@ msgstr "需要 JavaScript！"
 #: htdocs/luci-static/resources/view/argon-config.js:254
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "數值越大越模糊（建議：清晰 1 或模糊程度 10）"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "路由器會下載並保留的最大影片片段。輸入位元組數，例如 16777216，或帶 K、M、G 後綴的尺寸，例如 16M。留空則使用預設的 16MB。"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Last checked: %s"
@@ -334,6 +356,14 @@ msgstr "登入面板模糊程度"
 msgid "Login panel opacity"
 msgstr "登入面板透明度"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Manual refresh"
+msgstr "手動重新整理"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
 #: htdocs/luci-static/resources/view/argon-config.js:313
 msgid "Modified date"
 msgstr "修改時間"
@@ -341,6 +371,10 @@ msgstr "修改時間"
 #: ucode/template/themes/argon/login_background.ut:73
 msgid "Mute background video"
 msgstr "將背景影片靜音"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
 
 #: ucode/template/themes/argon/header.ut:43
 msgid "Navigation"
@@ -362,6 +396,9 @@ msgstr "未設定密碼！"
 msgid "No release notes were published."
 msgstr "此版本未提供更新日誌。"
 
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "還沒有存儲影片。保存設置後會下載一段。"
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "None"
 msgstr "無"
@@ -381,39 +418,6 @@ msgstr "可用空間不足，無法安裝更新。"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Online video"
 msgstr "線上影片"
-
-msgid "Required when using Pexels, for pictures or for the video. One key covers both."
-msgstr "使用 Pexels 時需要，圖片與影片共用一把 key。"
-
-msgid "A video from an online source, used as the background instead of the picture."
-msgstr "一段來自網路來源的線上影片，作為背景使用，取代圖片。"
-
-msgid "Video refreshed: %s"
-msgstr "影片已更新：%s"
-
-msgid "Video: %s"
-msgstr "影片：%s"
-
-msgid "Download video again"
-msgstr "重新下載影片"
-
-msgid "Another video"
-msgstr "換一個影片"
-
-msgid "Video"
-msgstr "影片"
-
-msgid "Refreshed: %s"
-msgstr "已更新：%s"
-
-msgid "No video is stored yet. Save the settings to download one."
-msgstr "還沒有存儲影片。保存設置後會下載一段。"
-
-msgid "Background type"
-msgstr "背景類型"
-
-msgid "What the login page shows behind its panel: nothing, a picture, or a video."
-msgstr "登入頁面板背後顯示什麼：無、圖片、或影片。"
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -447,6 +451,14 @@ msgstr "Pexels API 存取金鑰"
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Pixabay API 存取金鑰"
 
 #: ucode/template/themes/argon/login_background.ut
 msgid "Play background video"
@@ -484,6 +496,9 @@ msgstr "已接收位元組"
 msgid "Refresh cooldown"
 msgstr "更新冷卻時間"
 
+msgid "Refreshed: %s"
+msgstr "已更新：%s"
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Release information has changed or expired. Check for updates again."
 msgstr "版本資訊已變更或過期。請重新檢查更新。"
@@ -495,6 +510,13 @@ msgstr "更新日誌"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "重新載入頁面"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "使用 Pexels 時需要，圖片與影片共用一把 key。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "使用 Pixabay 影片時需要。在官網免費註冊即可取得。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -525,16 +547,16 @@ msgid "Saving theme mode…"
 msgstr "正在儲存佈景主題模式…"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds a wallpaper download may take."
-msgstr "桌布下載允許的秒數。"
+msgid "Seconds a download may take."
+msgstr "下載可能需要的秒數。"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds between two manual wallpaper refreshes."
-msgstr "兩次手動更新之間的秒數。"
+msgid "Seconds between two manual refreshes."
+msgstr "兩次手動重新整理之間的秒數。"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Settings for the wallpaper service that rarely need changing."
-msgstr "桌布服務中很少需要更動的設定。"
+msgid "Settings for the background that rarely need changing."
+msgstr "很少需要改動的背景設定。"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Show advanced settings"
@@ -551,6 +573,22 @@ msgstr "跳至主要內容"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Source: %s"
 msgstr "來源：%s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s could not be refreshed."
+msgstr "%s無法重新整理。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s service did not answer."
+msgstr "%s服務未回應。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s was updated."
+msgstr "%s已更新。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "單一影片檔案的位址。由路由器負責下載，瀏覽器不會直接存取該來源。"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "The built-in wallpaper is in use."
@@ -572,6 +610,10 @@ msgstr "本機安裝版本高於最新穩定版。"
 msgid "The refresh is taking longer than usual."
 msgstr "本次更新耗時比平常長。"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "大小限制必須在 1M 到 512M 之間。"
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
 msgstr "將使用系統套件管理器更新佈景主題，並保留目前的 Argon 設定。"
@@ -579,18 +621,6 @@ msgstr "將使用系統套件管理器更新佈景主題，並保留目前的 Ar
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The update was interrupted. Check the installed version before trying again."
 msgstr "更新已中斷。重試前請檢查已安裝的版本。"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper could not be refreshed."
-msgstr "桌布更新失敗。"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper service did not answer."
-msgstr "桌布服務沒有回應。"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper was updated."
-msgstr "桌布已更新。"
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -619,6 +649,10 @@ msgstr "路由器未設定密碼。請設定 root 密碼以保護 Web 介面。"
 msgid "This source needs an API access key. Save it first."
 msgstr "此來源需要 API 存取金鑰，請先儲存。"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "該影片來源需要 API 存取金鑰，請先儲存金鑰。"
+
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
 msgstr "展開或收合導覽"
@@ -631,9 +665,9 @@ msgstr "已傳輸位元組"
 msgid "Try again after %s."
 msgstr "請在 %s 後重試。"
 
-#: htdocs/luci-static/resources/view/argon-config.js:171
-msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
-msgstr "關閉此項也會隱藏管理頁壁紙，並還原管理頁的預設外觀。"
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Turning this off also hides the admin page background and restores the default admin appearance."
+msgstr "關閉此項會同時隱藏管理頁背景並還原預設的管理頁外觀。"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Unable to check for updates. Check the router's network connection and try again."
@@ -724,9 +758,22 @@ msgstr "使用者名稱"
 msgid "Verifying the package..."
 msgstr "正在驗證安裝套件..."
 
+msgid "Video"
+msgstr "影片"
+
+msgid "Video refreshed: %s"
+msgstr "影片已更新：%s"
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video search"
 msgstr "影片搜尋"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "影片大小上限"
+
+msgid "Video: %s"
+msgstr "影片：%s"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "View release"
@@ -755,6 +802,9 @@ msgstr "桌布寬度"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Warnings and errors"
 msgstr "警告與錯誤"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "登入頁面板背後顯示什麼：無、圖片、或影片。"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "What the online video should show."
@@ -792,64 +842,16 @@ msgstr "[深色模式] 主色彩"
 msgid "[Dark mode] Transparency"
 msgstr "[深色模式] 透明度"
 
-#: htdocs/luci-static/resources/view/argon-config.js:47
-msgid "valid HEX color value"
-msgstr "有效的十六進制顏色值"
-
-# patch: add by sun.wang begin
-
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay"
-msgstr "Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Mixkit"
-msgstr "Mixkit"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "NASA"
-msgstr "NASA"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct URL"
-msgstr "直鏈位址"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct video URL"
-msgstr "影片直鏈位址"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay API access key"
-msgstr "Pixabay API 存取金鑰"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
-msgstr "使用 Pixabay 影片時需要。在官網免費註冊即可取得。"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The address of one video file. The router downloads it, so the browser never asks the source."
-msgstr "單一影片檔案的位址。由路由器負責下載，瀏覽器不會直接存取該來源。"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "This video source needs an API access key. Save it first."
-msgstr "該影片來源需要 API 存取金鑰，請先儲存金鑰。"
+msgid "a byte count or a size with a K, M or G suffix"
+msgstr "位元組數或帶 K、M、G 後綴的尺寸"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "unknown"
 msgstr "未知"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Video size limit"
-msgstr "影片體積上限"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
-msgstr "路由器會下載並保留的影片最大體積。可填寫位元組數，例如 16777216，或帶 K、M、G 後綴的體積，例如 16M。留空則使用預設的 16MB。"
+#: htdocs/luci-static/resources/view/argon-config.js:47
+msgid "valid HEX color value"
+msgstr "有效的十六進制顏色值"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "a byte count or a size with a K, M or G suffix"
-msgstr "位元組數，或帶 K、M、G 後綴的體積"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The size limit must be between 1M and 512M."
-msgstr "體積上限必須在 1M 到 512M 之間。"

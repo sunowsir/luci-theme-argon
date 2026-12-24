@@ -10,6 +10,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+# patch: add by sun.wang begin
+
 #: htdocs/luci-static/resources/view/argon-config.js:245
 msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
 msgstr "0 — прозрачно, 1 — непрозрачно (рекомендуется: чёрный полупрозрачный, предустановка: 0.5)."
@@ -26,17 +28,20 @@ msgstr "HEX-цвет (по умолчанию: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "HEX-цвет (по умолчанию: #5e72e4)."
 
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Видео из онлайн-источника, используется в качестве фона вместо изображения."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Действие"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Admin page background"
+msgstr "Фон страницы администрирования"
+
 #: htdocs/luci-static/resources/view/argon-config.js:170
 msgid "Admin page glass effect"
 msgstr "Эффект матового стекла страниц администрирования"
-
-#: htdocs/luci-static/resources/view/argon-config.js:166
-msgid "Admin page wallpaper"
-msgstr "Обои страниц администрирования"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Advanced settings"
@@ -49,6 +54,9 @@ msgstr "Другое обновление ещё выполняется."
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Выполняется другое обновление. Повторите попытку позже."
+
+msgid "Another video"
+msgstr "Другое видео"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Another wallpaper"
@@ -66,10 +74,6 @@ msgstr "Настройки Argon"
 msgid "Argon theme configuration"
 msgstr "Конфигурация темы Argon"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Ask the router for another wallpaper, or download the current one again."
-msgstr "Попросить роутер другие обои или заново загрузить текущие."
-
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Автоматически"
@@ -85,6 +89,9 @@ msgstr "Автоматически создавать тёмные цвета н
 #: htdocs/luci-static/resources/view/argon-config.js:343
 msgid "Background file list"
 msgstr "Список файлов фона"
+
+msgid "Background type"
+msgstr "Тип фона"
 
 #: htdocs/luci-static/resources/view/argon-config.js:155
 msgid "Bing"
@@ -174,6 +181,14 @@ msgid "Detailed"
 msgstr "Подробный"
 
 #: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "Прямая ссылка"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "Прямой URL видео"
+
+#: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download again"
 msgstr "Загрузить заново"
 
@@ -188,6 +203,9 @@ msgstr "Скачать пакет"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download timeout"
 msgstr "Тайм-аут загрузки"
+
+msgid "Download video again"
+msgstr "Скачать видео снова"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Downloading the update..."
@@ -259,8 +277,8 @@ msgid "Hide advanced settings"
 msgstr "Скрыть дополнительные настройки"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "How much the wallpaper service reports to the system log."
-msgstr "Насколько подробно служба обоев пишет в системный журнал."
+msgid "How much the service reports to the system log."
+msgstr "Сколько служба пишет в системный журнал."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Installation failed. See the installation log for details."
@@ -290,6 +308,10 @@ msgstr "Требуется JavaScript!"
 #: htdocs/luci-static/resources/view/argon-config.js:254
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Выше цифра, сильнее размыто (от чёткого: 1 к размытому: 10)."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "Самый крупный фрагмент, который роутер скачает и сохранит. Введите число байт, например 16777216, или размер с суффиксом K, M или G, например 16M. Оставьте пустым, чтобы использовать значение по умолчанию 16MB."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Last checked: %s"
@@ -332,6 +354,14 @@ msgstr "Размытие панели входа"
 msgid "Login panel opacity"
 msgstr "Непрозрачность панели входа"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Manual refresh"
+msgstr "Обновить вручную"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
 #: htdocs/luci-static/resources/view/argon-config.js:313
 msgid "Modified date"
 msgstr "Дата изменения"
@@ -339,6 +369,10 @@ msgstr "Дата изменения"
 #: ucode/template/themes/argon/login_background.ut:73
 msgid "Mute background video"
 msgstr "Отключить звук фонового видео"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
 
 #: ucode/template/themes/argon/header.ut:43
 msgid "Navigation"
@@ -360,6 +394,9 @@ msgstr "Пароль не установлен!"
 msgid "No release notes were published."
 msgstr "Примечания к этому выпуску не опубликованы."
 
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Пока нет ни одного сохранённого видео. Сохраните настройки, чтобы скачать видео."
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "None"
 msgstr "Нет"
@@ -379,39 +416,6 @@ msgstr "Недостаточно свободного места для уста
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Online video"
 msgstr "Видео из сети"
-
-msgid "Required when using Pexels, for pictures or for the video. One key covers both."
-msgstr "Требуется при использовании Pexels, для изображений или для видео. Один ключ покрывает оба."
-
-msgid "A video from an online source, used as the background instead of the picture."
-msgstr "Видео из онлайн-источника, используется в качестве фона вместо изображения."
-
-msgid "Video refreshed: %s"
-msgstr "Видео обновлено: %s"
-
-msgid "Video: %s"
-msgstr "Видео: %s"
-
-msgid "Download video again"
-msgstr "Скачать видео снова"
-
-msgid "Another video"
-msgstr "Другое видео"
-
-msgid "Video"
-msgstr "Видео"
-
-msgid "Refreshed: %s"
-msgstr "Обновлено: %s"
-
-msgid "No video is stored yet. Save the settings to download one."
-msgstr "Пока нет ни одного сохранённого видео. Сохраните настройки, чтобы скачать видео."
-
-msgid "Background type"
-msgstr "Тип фона"
-
-msgid "What the login page shows behind its panel: nothing, a picture, or a video."
-msgstr "Что страница входа показывает за своей панелью: ничего, изображение или видео."
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -445,6 +449,14 @@ msgstr "Ключ доступа к API Pexels"
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Ключ API Pixabay"
 
 #: ucode/template/themes/argon/login_background.ut
 msgid "Play background video"
@@ -482,6 +494,9 @@ msgstr "Принято байт"
 msgid "Refresh cooldown"
 msgstr "Интервал обновления"
 
+msgid "Refreshed: %s"
+msgstr "Обновлено: %s"
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Release information has changed or expired. Check for updates again."
 msgstr "Сведения о выпуске изменились или устарели. Проверьте обновления ещё раз."
@@ -493,6 +508,13 @@ msgstr "Примечания к выпуску"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "Перезагрузить страницу"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Требуется при использовании Pexels, для изображений или для видео. Один ключ покрывает оба."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Нужен при использовании видео Pixabay. Бесплатный ключ выдаётся после регистрации на сайте."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -523,16 +545,16 @@ msgid "Saving theme mode…"
 msgstr "Сохранение режима темы…"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds a wallpaper download may take."
-msgstr "Сколько секунд может длиться загрузка обоев."
+msgid "Seconds a download may take."
+msgstr "Сколько секунд может занять загрузка."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds between two manual wallpaper refreshes."
-msgstr "Секунд между двумя ручными обновлениями."
+msgid "Seconds between two manual refreshes."
+msgstr "Сколько секунд между двумя обновлениями вручную."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Settings for the wallpaper service that rarely need changing."
-msgstr "Настройки службы обоев, которые редко требуют изменений."
+msgid "Settings for the background that rarely need changing."
+msgstr "Настройки фона, которые редко требуют изменения."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Show advanced settings"
@@ -549,6 +571,22 @@ msgstr "Перейти к содержимому"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Source: %s"
 msgstr "Источник: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s could not be refreshed."
+msgstr "Не удалось обновить %s."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s service did not answer."
+msgstr "Служба %s не отреагировала."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s was updated."
+msgstr "%s был обновлён."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "Адрес одного видеофайла. Роутер скачивает его сам, браузер к источнику не обращается."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "The built-in wallpaper is in use."
@@ -570,6 +608,10 @@ msgstr "Установленная версия новее последнего 
 msgid "The refresh is taking longer than usual."
 msgstr "Обновление занимает больше времени, чем обычно."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "Ограничение размера должно быть между 1M и 512M."
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
 msgstr "Тема будет обновлена системным менеджером пакетов. Ваши настройки Argon будут сохранены."
@@ -577,18 +619,6 @@ msgstr "Тема будет обновлена системным менедже
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The update was interrupted. Check the installed version before trying again."
 msgstr "Обновление прервано. Перед повторной попыткой проверьте установленную версию."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper could not be refreshed."
-msgstr "Не удалось обновить обои."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper service did not answer."
-msgstr "Служба обоев не ответила."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper was updated."
-msgstr "Обои обновлены."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -617,6 +647,10 @@ msgstr "Пароль пользователя root не установлен. У
 msgid "This source needs an API access key. Save it first."
 msgstr "Для этого источника нужен ключ доступа к API. Сначала сохраните его."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "Этому источнику видео нужен ключ API. Сначала сохраните его."
+
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
 msgstr "Показать или скрыть навигацию"
@@ -629,9 +663,9 @@ msgstr "Передано байт"
 msgid "Try again after %s."
 msgstr "Повторите попытку после %s."
 
-#: htdocs/luci-static/resources/view/argon-config.js:171
-msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
-msgstr "Отключение этой опции также скрывает обои страниц администрирования и восстанавливает стандартный вид администрирования."
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Turning this off also hides the admin page background and restores the default admin appearance."
+msgstr "Отключение этого параметра также скрывает фон страницы администрирования и возвращает вид по умолчанию."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Unable to check for updates. Check the router's network connection and try again."
@@ -722,9 +756,22 @@ msgstr "Имя пользователя"
 msgid "Verifying the package..."
 msgstr "Проверка пакета..."
 
+msgid "Video"
+msgstr "Видео"
+
+msgid "Video refreshed: %s"
+msgstr "Видео обновлено: %s"
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video search"
 msgstr "Поиск видео"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "Ограничение размера видео"
+
+msgid "Video: %s"
+msgstr "Видео: %s"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "View release"
@@ -753,6 +800,9 @@ msgstr "Ширина обоев"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Warnings and errors"
 msgstr "Предупреждения и ошибки"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Что страница входа показывает за своей панелью: ничего, изображение или видео."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "What the online video should show."
@@ -790,64 +840,16 @@ msgstr "[Тёмная тема] Основной цвет"
 msgid "[Dark mode] Transparency"
 msgstr "[Тёмная тема] Прозрачность"
 
-#: htdocs/luci-static/resources/view/argon-config.js:47
-msgid "valid HEX color value"
-msgstr "корректное значение HEX-цвета"
-
-# patch: add by sun.wang begin
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay"
-msgstr "Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Mixkit"
-msgstr "Mixkit"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "NASA"
-msgstr "NASA"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct URL"
-msgstr "Прямая ссылка"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct video URL"
-msgstr "Прямой URL видео"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay API access key"
-msgstr "Ключ API Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
-msgstr "Нужен при использовании видео Pixabay. Бесплатный ключ выдаётся после регистрации на сайте."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The address of one video file. The router downloads it, so the browser never asks the source."
-msgstr "Адрес одного видеофайла. Роутер скачивает его сам, браузер к источнику не обращается."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "This video source needs an API access key. Save it first."
-msgstr "Этому источнику видео нужен ключ API. Сначала сохраните его."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "unknown"
-msgstr "неизвестно"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Video size limit"
-msgstr "Ограничение размера видео"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
-msgstr "Наибольший ролик, который маршрутизатор загрузит и сохранит. Укажите число байт, например 16777216, или размер с суффиксом K, M или G, например 16M. Оставьте поле пустым, чтобы использовать стандартные 16MB."
-
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "a byte count or a size with a K, M or G suffix"
 msgstr "число байт или размер с суффиксом K, M или G"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "The size limit must be between 1M and 512M."
-msgstr "Ограничение размера должно быть от 1M до 512M."
+msgid "unknown"
+msgstr "неизвестно"
+
+
+#: htdocs/luci-static/resources/view/argon-config.js:47
+msgid "valid HEX color value"
+msgstr "корректное значение HEX-цвета"
+

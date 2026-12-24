@@ -276,11 +276,11 @@ test('each API key field follows only the source that needs it', async () => {
 		// video mode with a Pexels video: the shared key shows through the video
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'pexels', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: true, pixabay_api_key: false,
-				video_query: true, video_url: false, main_glass: false }],
+				video_query: true, video_url: false, main_glass: true }],
 		// video mode without a Pexels video: nothing is asked for
 		[{ bg_type: 'video', online_wallpaper: 'unsplash', video_source: 'none', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
-				video_query: false, video_url: false, main_glass: false }],
+				video_query: false, video_url: false, main_glass: true }],
 		// no background at all
 		[{ bg_type: 'none', online_wallpaper: 'unsplash', video_source: 'pexels', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
@@ -294,18 +294,18 @@ test('each API key field follows only the source that needs it', async () => {
 		// Pixabay keeps a key of its own, asked only while it fills the video
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'pixabay', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: true,
-				video_query: true, video_url: false, main_glass: false }],
+				video_query: true, video_url: false, main_glass: true }],
 		// the two sources that search without a key still ask for a search word
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'mixkit', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
-				video_query: true, video_url: false, main_glass: false }],
+				video_query: true, video_url: false, main_glass: true }],
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'nasa', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
-				video_query: true, video_url: false, main_glass: false }],
+				video_query: true, video_url: false, main_glass: true }],
 		// a direct address replaces the search: no provider is asked at all
 		[{ bg_type: 'video', online_wallpaper: 'picsum', video_source: 'custom', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
-				video_query: false, video_url: true, main_glass: false }],
+				video_query: false, video_url: true, main_glass: true }],
 		// a video source chosen while pictures are in use asks for nothing:
 		// both facts have to hold before any video field appears
 		[{ bg_type: 'wallpaper', online_wallpaper: 'picsum', video_source: 'pixabay', main_background: '1' },
@@ -514,5 +514,43 @@ test('the video size limit takes a unit suffix and refuses sizes outside the ran
 	assert.match(limit.validate('global', '513M'), /between 1M and 512M/);
 	assert.match(limit.validate('global', 'sixteen'), /Expecting/);
 	assert.match(limit.validate('global', '16 G'), /Expecting/);
+});
+/* patch: add by sun.wang end */
+
+/* patch: add by sun.wang begin */
+test('the background type hides the settings that serve one', async () => {
+	const state = fixture();
+	await state.render();
+	// The fold, and every row behind it, answer to the background type: a
+	// page with no background has no wallpaper or video setting left to show.
+	const rows = ['_advanced_toggle', 'get_timeout', 'reso_x', 'reso_y',
+		'refresh_cooldown', 'log_level', 'wallpaper_delivery', 'max_video_bytes',
+		'_wallpaper_refresh', 'online_wallpaper', 'video_source',
+		'main_background', 'main_glass'];
+	const cases = [
+		['none', { _advanced_toggle: false, get_timeout: false, reso_x: false,
+			reso_y: false, refresh_cooldown: false, log_level: false,
+			wallpaper_delivery: false, max_video_bytes: false,
+			_wallpaper_refresh: false, online_wallpaper: false,
+			video_source: false, main_background: false, main_glass: false }],
+		['wallpaper', { _advanced_toggle: true, get_timeout: true, reso_x: true,
+			reso_y: true, refresh_cooldown: true, log_level: true,
+			wallpaper_delivery: true, max_video_bytes: false,
+			_wallpaper_refresh: true, online_wallpaper: true,
+			video_source: false, main_background: true, main_glass: true }],
+		['video', { _advanced_toggle: true, get_timeout: true, reso_x: false,
+			reso_y: false, refresh_cooldown: true, log_level: true,
+			wallpaper_delivery: false, max_video_bytes: true,
+			_wallpaper_refresh: true, online_wallpaper: false,
+			video_source: true, main_background: true, main_glass: true }],
+	];
+	for (const [bg_type, want] of cases)
+		for (const name of rows)
+			assert.equal(isShown(state.button(name).dependency, {
+				bg_type, online_wallpaper: 'bing', video_source: 'pexels', main_background: '1'
+			}), want[name], `${name} with bg_type ${bg_type}`);
+	// The video list opens on the theme's own media, not on the absence of one,
+	// which is the way the picture source already words the same choice.
+	assert.equal(state.button('video_source').choices.none, 'Built-in');
 });
 /* patch: add by sun.wang end */

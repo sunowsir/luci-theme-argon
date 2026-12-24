@@ -10,6 +10,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+# patch: add by sun.wang begin
+
 #: htdocs/luci-static/resources/view/argon-config.js:245
 msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
 msgstr "0 trong suốt - 1 không trong suốt (đề xuất: màu đen bán trong suốt: 0.5)."
@@ -26,17 +28,20 @@ msgstr "Mã màu HEX (mặc định: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "Mã màu HEX (mặc định: #5e72e4)."
 
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Video từ nguồn trực tuyến, được dùng làm nền thay cho ảnh."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "Thao tác"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Admin page background"
+msgstr "Hình nền trang quản trị"
+
 #: htdocs/luci-static/resources/view/argon-config.js:170
 msgid "Admin page glass effect"
 msgstr "Hiệu ứng kính trang quản trị"
-
-#: htdocs/luci-static/resources/view/argon-config.js:166
-msgid "Admin page wallpaper"
-msgstr "Hình nền trang quản trị"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Advanced settings"
@@ -49,6 +54,9 @@ msgstr "Một lần làm mới khác vẫn đang chạy."
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Một bản cập nhật khác đang chạy. Vui lòng thử lại sau."
+
+msgid "Another video"
+msgstr "Video khác"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Another wallpaper"
@@ -66,10 +74,6 @@ msgstr "Cấu hình Argon"
 msgid "Argon theme configuration"
 msgstr "Cấu hình giao diện Argon"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Ask the router for another wallpaper, or download the current one again."
-msgstr "Yêu cầu bộ định tuyến một hình nền khác, hoặc tải lại hình nền hiện tại."
-
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Thự động"
@@ -85,6 +89,9 @@ msgstr "Tự động tạo màu tối từ màu chính hoặc chọn màu tối 
 #: htdocs/luci-static/resources/view/argon-config.js:343
 msgid "Background file list"
 msgstr "Danh sách tệp nền"
+
+msgid "Background type"
+msgstr "Loại nền"
 
 #: htdocs/luci-static/resources/view/argon-config.js:155
 msgid "Bing"
@@ -174,6 +181,14 @@ msgid "Detailed"
 msgstr "Chi tiết"
 
 #: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "URL trực tiếp"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "URL video trực tiếp"
+
+#: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download again"
 msgstr "Tải lại"
 
@@ -188,6 +203,9 @@ msgstr "Tải gói"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download timeout"
 msgstr "Thời gian chờ tải xuống"
+
+msgid "Download video again"
+msgstr "Tải video lại"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Downloading the update..."
@@ -259,8 +277,8 @@ msgid "Hide advanced settings"
 msgstr "Ẩn cài đặt nâng cao"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "How much the wallpaper service reports to the system log."
-msgstr "Mức độ dịch vụ hình nền ghi vào nhật ký hệ thống."
+msgid "How much the service reports to the system log."
+msgstr "Mức độ dịch vụ ghi vào nhật ký hệ thống."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Installation failed. See the installation log for details."
@@ -290,6 +308,10 @@ msgstr "Yêu cầu JavaScript!"
 #: htdocs/luci-static/resources/view/argon-config.js:254
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Giá trị càng lớn thì càng mờ (đề xuất: rõ nét: 1 hoặc làm mờ: 10)."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "Video lớn nhất mà bộ định tuyến sẽ tải xuống và giữ lại. Nhập số byte như 16777216, hoặc kích thước có hậu tố K, M hoặc G như 16M. Để trống để dùng giá trị mặc định 16MB."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Last checked: %s"
@@ -332,6 +354,14 @@ msgstr "Độ nhòe của bảng đăng nhập"
 msgid "Login panel opacity"
 msgstr "Độ đục của bảng đăng nhập"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Manual refresh"
+msgstr "Làm mới thủ công"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
 #: htdocs/luci-static/resources/view/argon-config.js:313
 msgid "Modified date"
 msgstr "Ngày sửa đổi"
@@ -339,6 +369,10 @@ msgstr "Ngày sửa đổi"
 #: ucode/template/themes/argon/login_background.ut:73
 msgid "Mute background video"
 msgstr "Tắt tiếng video nền"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
 
 #: ucode/template/themes/argon/header.ut:43
 msgid "Navigation"
@@ -360,6 +394,9 @@ msgstr "Chưa được cài đặt mật khẩu!"
 msgid "No release notes were published."
 msgstr "Không có ghi chú cho bản phát hành này."
 
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Chưa có video nào được lưu. Hãy lưu cấu hình để tải về một video."
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "None"
 msgstr "Không có"
@@ -379,39 +416,6 @@ msgstr "Không đủ dung lượng trống để cài đặt bản cập nhật.
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Online video"
 msgstr "Video trực tuyến"
-
-msgid "Required when using Pexels, for pictures or for the video. One key covers both."
-msgstr "Cần khi dùng Pexels, cho ảnh hoặc video. Một chìa khóa bao trùm cả hai."
-
-msgid "A video from an online source, used as the background instead of the picture."
-msgstr "Video từ nguồn trực tuyến, được dùng làm nền thay cho ảnh."
-
-msgid "Video refreshed: %s"
-msgstr "Đã làm mới video: %s"
-
-msgid "Video: %s"
-msgstr "Video: %s"
-
-msgid "Download video again"
-msgstr "Tải video lại"
-
-msgid "Another video"
-msgstr "Video khác"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Refreshed: %s"
-msgstr "Đã làm mới: %s"
-
-msgid "No video is stored yet. Save the settings to download one."
-msgstr "Chưa có video nào được lưu. Hãy lưu cấu hình để tải về một video."
-
-msgid "Background type"
-msgstr "Loại nền"
-
-msgid "What the login page shows behind its panel: nothing, a picture, or a video."
-msgstr "Điều mà trang đăng nhập hiển thị phía sau bảng của nó: không gì, một hình ảnh hoặc một video."
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -445,6 +449,14 @@ msgstr "Khóa truy cập API Pexels"
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Khóa API Pixabay"
 
 #: ucode/template/themes/argon/login_background.ut
 msgid "Play background video"
@@ -482,6 +494,9 @@ msgstr "Số byte đã nhận"
 msgid "Refresh cooldown"
 msgstr "Khoảng nghỉ giữa các lần làm mới"
 
+msgid "Refreshed: %s"
+msgstr "Đã làm mới: %s"
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Release information has changed or expired. Check for updates again."
 msgstr "Thông tin phiên bản đã thay đổi hoặc hết hạn. Hãy kiểm tra cập nhật lại."
@@ -493,6 +508,13 @@ msgstr "Ghi chú phát hành"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "Tải lại trang"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Cần khi dùng Pexels, cho ảnh hoặc video. Một chìa khóa bao trùm cả hai."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Cần khi dùng video Pixabay. Khóa miễn phí, đăng ký trên trang là có."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -523,16 +545,16 @@ msgid "Saving theme mode…"
 msgstr "Đang lưu chế độ giao diện…"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds a wallpaper download may take."
-msgstr "Số giây tối đa cho một lần tải hình nền xuống."
+msgid "Seconds a download may take."
+msgstr "Số giây một lần tải xuống có thể mất."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds between two manual wallpaper refreshes."
+msgid "Seconds between two manual refreshes."
 msgstr "Số giây giữa hai lần làm mới thủ công."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Settings for the wallpaper service that rarely need changing."
-msgstr "Các cài đặt của dịch vụ hình nền ít khi cần thay đổi."
+msgid "Settings for the background that rarely need changing."
+msgstr "Cài đặt hình nền hiếm khi cần thay đổi."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Show advanced settings"
@@ -549,6 +571,22 @@ msgstr "Chuyển đến nội dung"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Source: %s"
 msgstr "Nguồn: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s could not be refreshed."
+msgstr "Không thể làm mới %s."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s service did not answer."
+msgstr "Dịch vụ %s không phản hồi."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s was updated."
+msgstr "Đã cập nhật %s."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "Địa chỉ của một tệp video. Bộ định tuyến tự tải về, trình duyệt không hỏi thẳng nguồn."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "The built-in wallpaper is in use."
@@ -570,6 +608,10 @@ msgstr "Phiên bản đã cài đặt mới hơn bản ổn định mới nhất
 msgid "The refresh is taking longer than usual."
 msgstr "Quá trình làm mới lâu hơn bình thường."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "Giới hạn kích thước phải nằm trong khoảng từ 1M đến 512M."
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
 msgstr "Giao diện sẽ được cập nhật bằng trình quản lý gói hệ thống. Cấu hình Argon của bạn sẽ được giữ lại."
@@ -577,18 +619,6 @@ msgstr "Giao diện sẽ được cập nhật bằng trình quản lý gói h�
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The update was interrupted. Check the installed version before trying again."
 msgstr "Cập nhật đã bị gián đoạn. Hãy kiểm tra phiên bản đã cài trước khi thử lại."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper could not be refreshed."
-msgstr "Không thể làm mới hình nền."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper service did not answer."
-msgstr "Dịch vụ hình nền không phản hồi."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper was updated."
-msgstr "Hình nền đã được cập nhật."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -617,6 +647,10 @@ msgstr "Không có mật khẩu nào được đặt trên thiết bị. Vui lò
 msgid "This source needs an API access key. Save it first."
 msgstr "Nguồn này cần khóa truy cập API. Hãy lưu trước."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "Nguồn video này cần khóa API. Hãy lưu trước."
+
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
 msgstr "Hiện hoặc ẩn menu điều hướng"
@@ -629,9 +663,9 @@ msgstr "Số byte đã gửi"
 msgid "Try again after %s."
 msgstr "Thử lại sau %s."
 
-#: htdocs/luci-static/resources/view/argon-config.js:171
-msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
-msgstr "Tắt tùy chọn này cũng sẽ ẩn hình nền trang quản trị và khôi phục giao diện quản trị mặc định."
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Turning this off also hides the admin page background and restores the default admin appearance."
+msgstr "Tắt tùy chọn này cũng ẩn hình nền trang quản trị và khôi phục giao diện quản trị mặc định."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Unable to check for updates. Check the router's network connection and try again."
@@ -722,9 +756,22 @@ msgstr "Tên người dùng"
 msgid "Verifying the package..."
 msgstr "Đang xác minh gói..."
 
+msgid "Video"
+msgstr "Video"
+
+msgid "Video refreshed: %s"
+msgstr "Đã làm mới video: %s"
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video search"
 msgstr "Tìm kiếm video"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "Giới hạn kích thước video"
+
+msgid "Video: %s"
+msgstr "Video: %s"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "View release"
@@ -753,6 +800,9 @@ msgstr "Chiều rộng hình nền"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Warnings and errors"
 msgstr "Cảnh báo và lỗi"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Điều mà trang đăng nhập hiển thị phía sau bảng của nó: không gì, một hình ảnh hoặc một video."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "What the online video should show."
@@ -790,64 +840,16 @@ msgstr "[Chế độ tối] Màu chủ đạo"
 msgid "[Dark mode] Transparency"
 msgstr "[Chế độ tối] Độ trong suốt"
 
-#: htdocs/luci-static/resources/view/argon-config.js:47
-msgid "valid HEX color value"
-msgstr "mã màu HEX hợp lệ"
-
-# patch: add by sun.wang begin
-
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay"
-msgstr "Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Mixkit"
-msgstr "Mixkit"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "NASA"
-msgstr "NASA"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct URL"
-msgstr "URL trực tiếp"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct video URL"
-msgstr "URL video trực tiếp"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay API access key"
-msgstr "Khóa API Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
-msgstr "Cần khi dùng video Pixabay. Khóa miễn phí, đăng ký trên trang là có."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The address of one video file. The router downloads it, so the browser never asks the source."
-msgstr "Địa chỉ của một tệp video. Bộ định tuyến tự tải về, trình duyệt không hỏi thẳng nguồn."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "This video source needs an API access key. Save it first."
-msgstr "Nguồn video này cần khóa API. Hãy lưu trước."
+msgid "a byte count or a size with a K, M or G suffix"
+msgstr "số byte hoặc kích thước có hậu tố K, M hoặc G"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "unknown"
 msgstr "không rõ"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Video size limit"
-msgstr "Giới hạn dung lượng video"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
-msgstr "Đoạn clip lớn nhất mà bộ định tuyến sẽ tải xuống và lưu lại. Nhập số byte như 16777216, hoặc kích thước có hậu tố K, M, G như 16M. Để trống để dùng 16MB mặc định."
+#: htdocs/luci-static/resources/view/argon-config.js:47
+msgid "valid HEX color value"
+msgstr "mã màu HEX hợp lệ"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "a byte count or a size with a K, M or G suffix"
-msgstr "số byte hoặc kích thước có hậu tố K, M, G"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The size limit must be between 1M and 512M."
-msgstr "Giới hạn kích thước phải từ 1M đến 512M."

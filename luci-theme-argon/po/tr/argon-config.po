@@ -10,6 +10,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+# patch: add by sun.wang begin
+
 #: htdocs/luci-static/resources/view/argon-config.js:245
 msgid "0 transparent - 1 opaque (suggest: black translucent preset: 0.5)."
 msgstr "0 saydam - 1 opak (öneri: yarı saydam siyah: 0.5)."
@@ -26,17 +28,20 @@ msgstr "HEX renk kodu (varsayılan: #483d8b)."
 msgid "A HEX color (default: #5e72e4)."
 msgstr "HEX renk kodu (varsayılan: #5e72e4)."
 
+msgid "A video from an online source, used as the background instead of the picture."
+msgstr "Bir çevrimiçi kaynaktan video, resmin yerine arka plan olarak kullanılır."
+
 #: htdocs/luci-static/resources/view/argon-config.js:315
 msgid "Action"
 msgstr "İşlem"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Admin page background"
+msgstr "Yönetim sayfası arka planı"
+
 #: htdocs/luci-static/resources/view/argon-config.js:170
 msgid "Admin page glass effect"
 msgstr "Yönetim sayfası cam efekti"
-
-#: htdocs/luci-static/resources/view/argon-config.js:166
-msgid "Admin page wallpaper"
-msgstr "Yönetim sayfası duvar kâğıdı"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Advanced settings"
@@ -49,6 +54,9 @@ msgstr "Başka bir yenileme hâlâ sürüyor."
 #: htdocs/luci-static/resources/argon/branding.js:62
 msgid "Another update is running. Please try again."
 msgstr "Başka bir güncelleme sürüyor. Lütfen daha sonra tekrar deneyin."
+
+msgid "Another video"
+msgstr "Başka video"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Another wallpaper"
@@ -66,10 +74,6 @@ msgstr "Argon Ayarları"
 msgid "Argon theme configuration"
 msgstr "Argon teması ayarları"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Ask the router for another wallpaper, or download the current one again."
-msgstr "Yönlendiriciden başka bir duvar kağıdı isteyin ya da mevcut olanı yeniden indirin."
-
 #: htdocs/luci-static/resources/view/argon-config.js:209
 msgid "Automatic"
 msgstr "Otomatik"
@@ -85,6 +89,9 @@ msgstr "Ana renkten koyu renkleri otomatik olarak oluşturun veya özel bir koyu
 #: htdocs/luci-static/resources/view/argon-config.js:343
 msgid "Background file list"
 msgstr "Arka plan dosyaları listesi"
+
+msgid "Background type"
+msgstr "Arka plan türü"
 
 #: htdocs/luci-static/resources/view/argon-config.js:155
 msgid "Bing"
@@ -174,6 +181,14 @@ msgid "Detailed"
 msgstr "Ayrıntılı"
 
 #: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct URL"
+msgstr "Doğrudan URL"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Direct video URL"
+msgstr "Doğrudan video URL’si"
+
+#: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download again"
 msgstr "Yeniden indir"
 
@@ -188,6 +203,9 @@ msgstr "Paketi indir"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Download timeout"
 msgstr "İndirme zaman aşımı"
+
+msgid "Download video again"
+msgstr "Videoyu yeniden indir"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Downloading the update..."
@@ -259,8 +277,8 @@ msgid "Hide advanced settings"
 msgstr "Gelişmiş ayarları gizle"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "How much the wallpaper service reports to the system log."
-msgstr "Duvar kağıdı servisinin sistem günlüğüne ne kadar ayrıntılı yazdığı."
+msgid "How much the service reports to the system log."
+msgstr "Hizmetin sistem günlüğüne bildirdiği ayrıntı düzeyi."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Installation failed. See the installation log for details."
@@ -290,6 +308,10 @@ msgstr "JavaScript gerekli!"
 #: htdocs/luci-static/resources/view/argon-config.js:254
 msgid "Larger value will more blurred (suggest: clear: 1 or blur preset: 10)."
 msgstr "Daha yüksek değer daha fazla bulanıklık sağlar (öneri: net: 1 veya bulanık: 10)."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "Yönlendiricinin indireceği ve saklayacağı en büyük klip. 16777216 gibi bir bayt sayısına veya 16M gibi K, M veya G sonekiyle bir boyuta yazın. Varsayılan 16MB değerini kullanmak için boş bırakın."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Last checked: %s"
@@ -332,6 +354,14 @@ msgstr "Giriş paneli bulanıklığı"
 msgid "Login panel opacity"
 msgstr "Giriş paneli opaklığı"
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Manual refresh"
+msgstr "Manuel yenileme"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Mixkit"
+msgstr "Mixkit"
+
 #: htdocs/luci-static/resources/view/argon-config.js:313
 msgid "Modified date"
 msgstr "Değiştirilme tarihi"
@@ -339,6 +369,10 @@ msgstr "Değiştirilme tarihi"
 #: ucode/template/themes/argon/login_background.ut:73
 msgid "Mute background video"
 msgstr "Arka plan videosunu sessize al"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "NASA"
+msgstr "NASA"
 
 #: ucode/template/themes/argon/header.ut:43
 msgid "Navigation"
@@ -360,6 +394,9 @@ msgstr "Şifre belirlenmedi!"
 msgid "No release notes were published."
 msgstr "Bu sürüm için sürüm notları yayımlanmadı."
 
+msgid "No video is stored yet. Save the settings to download one."
+msgstr "Henüz kayıtlı bir video yok. İndirmek için ayarları kaydedin."
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "None"
 msgstr "Yok"
@@ -379,39 +416,6 @@ msgstr "Güncellemeyi kurmak için yeterli boş alan yok."
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Online video"
 msgstr "Çevrimiçi video"
-
-msgid "Required when using Pexels, for pictures or for the video. One key covers both."
-msgstr "Pexels kullanılıyorsa gereklidir, resimler veya video için. Tek anahtar her ikisini kapsar."
-
-msgid "A video from an online source, used as the background instead of the picture."
-msgstr "Bir çevrimiçi kaynaktan video, resmin yerine arka plan olarak kullanılır."
-
-msgid "Video refreshed: %s"
-msgstr "Video güncellendi: %s"
-
-msgid "Video: %s"
-msgstr "Video: %s"
-
-msgid "Download video again"
-msgstr "Videoyu yeniden indir"
-
-msgid "Another video"
-msgstr "Başka video"
-
-msgid "Video"
-msgstr "Video"
-
-msgid "Refreshed: %s"
-msgstr "Güncellendi: %s"
-
-msgid "No video is stored yet. Save the settings to download one."
-msgstr "Henüz kayıtlı bir video yok. İndirmek için ayarları kaydedin."
-
-msgid "Background type"
-msgstr "Arka plan türü"
-
-msgid "What the login page shows behind its panel: nothing, a picture, or a video."
-msgstr "Giriş sayfasının panelinin arkasında gösterilen şey: hiçbir şey, bir resim veya bir video."
 
 #: htdocs/luci-static/resources/argon/branding.js:104
 msgid "PNG images, 16–1024 pixels per side, up to 1 MiB. Browser icons must be square."
@@ -445,6 +449,14 @@ msgstr "Pexels API erişim anahtarı"
 msgid "Picsum"
 msgstr "Picsum"
 # patch: modify by sun.wang end
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay"
+msgstr "Pixabay"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Pixabay API access key"
+msgstr "Pixabay API erişim anahtarı"
 
 #: ucode/template/themes/argon/login_background.ut
 msgid "Play background video"
@@ -482,6 +494,9 @@ msgstr "Alınan baytlar"
 msgid "Refresh cooldown"
 msgstr "Yenileme aralığı"
 
+msgid "Refreshed: %s"
+msgstr "Güncellendi: %s"
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Release information has changed or expired. Check for updates again."
 msgstr "Sürüm bilgileri değişti veya süresi doldu. Güncellemeleri yeniden denetleyin."
@@ -493,6 +508,13 @@ msgstr "Sürüm notları"
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Reload page"
 msgstr "Sayfayı yeniden yükle"
+
+msgid "Required when using Pexels, for pictures or for the video. One key covers both."
+msgstr "Pexels kullanılıyorsa gereklidir, resimler veya video için. Tek anahtar her ikisini kapsar."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
+msgstr "Pixabay videoları kullanılırken gerekir. Sitede kayıtle alınan ücretsiz bir anahtar."
 
 #: htdocs/luci-static/resources/view/argon-config.js:162
 msgid "Required when using Unsplash wallpapers."
@@ -523,16 +545,16 @@ msgid "Saving theme mode…"
 msgstr "Tema modu kaydediliyor…"
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds a wallpaper download may take."
-msgstr "Bir duvar kağıdı indirmesinin alabileceği saniye sayısı."
+msgid "Seconds a download may take."
+msgstr "Bir indirmenin sürebileceği saniye."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Seconds between two manual wallpaper refreshes."
-msgstr "İki elle yenileme arasındaki saniye sayısı."
+msgid "Seconds between two manual refreshes."
+msgstr "İki manuel yenileme arasındaki saniye."
 
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Settings for the wallpaper service that rarely need changing."
-msgstr "Nadiren değiştirilen duvar kağıdı servisi ayarları."
+msgid "Settings for the background that rarely need changing."
+msgstr "Nadiren değiştirilmesi gereken arka plan ayarları."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Show advanced settings"
@@ -549,6 +571,22 @@ msgstr "İçeriğe atla"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Source: %s"
 msgstr "Kaynak: %s"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s could not be refreshed."
+msgstr "%s yenilenemedi."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s service did not answer."
+msgstr "%s hizmetine yanıt alınamadı."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The %s was updated."
+msgstr "%s güncellendi."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The address of one video file. The router downloads it, so the browser never asks the source."
+msgstr "Bir video dosyasının adresi. Yönlendirici indirir, tarayıcı kaynağa hiç sormaz."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "The built-in wallpaper is in use."
@@ -570,6 +608,10 @@ msgstr "Yüklü sürüm, en son kararlı sürümden daha yeni."
 msgid "The refresh is taking longer than usual."
 msgstr "Yenileme normalden daha uzun sürüyor."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "Boyut sınırı 1M ile 512M arasında olmalıdır."
+
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The theme will be updated using the system package manager. Your Argon settings will be preserved."
 msgstr "Tema, sistemin paket yöneticisiyle güncellenecek. Argon ayarlarınız korunacak."
@@ -577,18 +619,6 @@ msgstr "Tema, sistemin paket yöneticisiyle güncellenecek. Argon ayarlarınız 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "The update was interrupted. Check the installed version before trying again."
 msgstr "Güncelleme kesintiye uğradı. Yeniden denemeden önce yüklü sürümü kontrol edin."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper could not be refreshed."
-msgstr "Duvar kağıdı yenilenemedi."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper service did not answer."
-msgstr "Duvar kağıdı servisi yanıt vermedi."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The wallpaper was updated."
-msgstr "Duvar kağıdı güncellendi."
 
 #: htdocs/luci-static/resources/view/argon-config.js:116
 msgid "Theme configuration"
@@ -617,6 +647,10 @@ msgstr "Bu yönlendirici için mevcut olarak ayarlanmış bir şifre bulunmuyor.
 msgid "This source needs an API access key. Save it first."
 msgstr "Bu kaynak bir API erişim anahtarı gerektirir. Önce kaydedin."
 
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "This video source needs an API access key. Save it first."
+msgstr "Bu video kaynağı bir API erişim anahtarı istiyor. Önce kaydedin."
+
 #: ucode/template/themes/argon/header.ut:52
 msgid "Toggle navigation"
 msgstr "Gezinmeyi göster veya gizle"
@@ -629,9 +663,9 @@ msgstr "İletilen baytlar"
 msgid "Try again after %s."
 msgstr "%s sonrasında yeniden deneyin."
 
-#: htdocs/luci-static/resources/view/argon-config.js:171
-msgid "Turning this off also hides the admin wallpaper and restores the default admin appearance."
-msgstr "Bunu kapatmak, yönetim sayfası duvar kağıdını da gizler ve varsayılan yönetim görünümüne döner."
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Turning this off also hides the admin page background and restores the default admin appearance."
+msgstr "Bu kapatıldığında yönetim sayfası arka planı da gizlenir ve varsayılan yönetim görünümü geri gelir."
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "Unable to check for updates. Check the router's network connection and try again."
@@ -722,9 +756,22 @@ msgstr "Kullanıcı adı"
 msgid "Verifying the package..."
 msgstr "Paket doğrulanıyor..."
 
+msgid "Video"
+msgstr "Video"
+
+msgid "Video refreshed: %s"
+msgstr "Video güncellendi: %s"
+
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Video search"
 msgstr "Video araması"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "Video boyutu sınırı"
+
+msgid "Video: %s"
+msgstr "Video: %s"
 
 #: htdocs/luci-static/resources/argon/updates.js
 msgid "View release"
@@ -753,6 +800,9 @@ msgstr "Duvar kağıdı genişliği"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "Warnings and errors"
 msgstr "Uyarılar ve hatalar"
+
+msgid "What the login page shows behind its panel: nothing, a picture, or a video."
+msgstr "Giriş sayfasının panelinin arkasında gösterilen şey: hiçbir şey, bir resim veya bir video."
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "What the online video should show."
@@ -790,64 +840,16 @@ msgstr "[Koyu mod] Ana renk"
 msgid "[Dark mode] Transparency"
 msgstr "[Koyu mod] Saydamlık"
 
-#: htdocs/luci-static/resources/view/argon-config.js:47
-msgid "valid HEX color value"
-msgstr "geçerli bir HEX renk değeri"
-
-# patch: add by sun.wang begin
-
 #: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay"
-msgstr "Pixabay"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Mixkit"
-msgstr "Mixkit"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "NASA"
-msgstr "NASA"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct URL"
-msgstr "Doğrudan URL"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Direct video URL"
-msgstr "Doğrudan video URL’si"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Pixabay API access key"
-msgstr "Pixabay API erişim anahtarı"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Required when using Pixabay videos. A free key, obtained by registering on the site."
-msgstr "Pixabay videoları kullanılırken gerekir. Sitede kayıtle alınan ücretsiz bir anahtar."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The address of one video file. The router downloads it, so the browser never asks the source."
-msgstr "Bir video dosyasının adresi. Yönlendirici indirir, tarayıcı kaynağa hiç sormaz."
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "This video source needs an API access key. Save it first."
-msgstr "Bu video kaynağı bir API erişim anahtarı istiyor. Önce kaydedin."
+msgid "a byte count or a size with a K, M or G suffix"
+msgstr "bir bayt sayısı veya K, M veya G sonekiyle bir boyut"
 
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "unknown"
 msgstr "bilinmeyen"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Video size limit"
-msgstr "Video boyutu sınırı"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
-msgstr "Yönlendiricinin indirip saklayacağı en büyük klibin boyutu. 16777216 gibi bir bayt sayısı ya da 16M gibi K, M, G sonekli bir boyut girin. Varsayılan 16MB için boş bırakın."
+#: htdocs/luci-static/resources/view/argon-config.js:47
+msgid "valid HEX color value"
+msgstr "geçerli bir HEX renk değeri"
 
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "a byte count or a size with a K, M or G suffix"
-msgstr "bir bayt sayısı ya da K, M, G sonekli bir boyut"
-
-#: htdocs/luci-static/resources/view/argon-config.js
-msgid "The size limit must be between 1M and 512M."
-msgstr "Boyut sınırı 1M ile 512M arasında olmalıdır."

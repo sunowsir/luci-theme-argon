@@ -103,6 +103,16 @@ function wallpaperRefresh() {
 		return select ? select.value : 'none';
 	}
 
+	// patch: add by sun.wang begin
+	// The refresh line reports the background that is actually on screen, so
+	// it calls the thing by the name of the mode in use: a video in video
+	// mode, a picture in picture mode.  The word keeps the status line in
+	// step with the "another video / another wallpaper" buttons above it.
+	function bgWord() {
+		return selectedBgType() == 'video' ? _('Video') : _('Wallpaper');
+	}
+	// patch: add by sun.wang end
+
 	function refreshButtons() {
 		if (selectedBgType() == 'video') {
 			next.textContent = _('Another video');
@@ -284,7 +294,7 @@ function wallpaperRefresh() {
 			}
 
 			if (state.state === 'done') {
-				status.textContent = _('The wallpaper was updated.');
+				status.textContent = _('The %s was updated.').format(bgWord());
 				// patch: add by sun.wang begin
 				// In video mode the answer is a video, so the player is the
 				// thing to refresh; the picture line of the reply belongs to
@@ -304,13 +314,13 @@ function wallpaperRefresh() {
 				return;
 			}
 
-			status.textContent = _('The wallpaper could not be refreshed.');
+			status.textContent = _('The %s could not be refreshed.').format(bgWord());
 			updateAvailability();
 		}).catch(function() {
 			stopPolling();
 			busy = false;
 			setEnabled(true);
-			status.textContent = _('The wallpaper service did not answer.');
+			status.textContent = _('The %s service did not answer.').format(bgWord());
 		});
 	}
 
@@ -335,7 +345,7 @@ function wallpaperRefresh() {
 			if (result.result !== 0) {
 				busy = false;
 				setEnabled(true);
-				status.textContent = _('The wallpaper could not be refreshed.');
+				status.textContent = _('The %s could not be refreshed.').format(bgWord());
 				return;
 			}
 
@@ -347,7 +357,7 @@ function wallpaperRefresh() {
 			// line that follows it.
 			busy = false;
 			setEnabled(true);
-			status.textContent = _('The wallpaper service did not answer.');
+			status.textContent = _('The %s service did not answer.').format(bgWord());
 			// patch: modify by sun.wang end
 		});
 	}
@@ -644,7 +654,12 @@ return view.extend({
 
 		o = s.option(form.ListValue, 'video_source', _('Online video'),
 			_('A video from an online source, used as the background instead of the picture.'));
-		o.value('none', _('None'));
+		// patch: modify by sun.wang begin
+		// The first choice is not "no video": it is the theme's own media,
+		// the same built-in background the picture source offers. Naming it
+		// the way the wallpaper list does keeps the two sources symmetrical.
+		o.value('none', _('Built-in'));
+		// patch: modify by sun.wang end
 		// patch: modify by sun.wang begin
 		// Five providers answer for a video now. Mixkit and NASA need no key
 		// at all, Pixabay keeps a key of its own, and a direct URL is left for
@@ -696,20 +711,27 @@ return view.extend({
 		o.retain = true;
 		// patch: add by sun.wang end
 
-		o = s.option(form.Flag, 'main_background', _('Admin page wallpaper'));
+		o = s.option(form.Flag, 'main_background', _('Admin page background'));
 		// patch: add by sun.wang begin
+		// The admin page repeats whatever fills the login page, a picture or
+		// a clip alike, so the switch stays reachable in both of those modes
+		// and only in them.  The name of the field cannot say "wallpaper",
+		// because the page behind it may be a clip.
 		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
 		o.retain = true;
 		// patch: add by sun.wang end
 		o.default = '0';
 		o.rmempty = false;
 
 		o = s.option(form.Flag, 'main_glass', _('Admin page glass effect'),
-			_('Turning this off also hides the admin wallpaper and restores the default admin appearance.'));
+			_('Turning this off also hides the admin page background and restores the default admin appearance.'));
 		// patch: add by sun.wang begin
-		// The glass rides on the admin wallpaper, so it shows only while the
-		// page is filled by a picture and that picture is on the admin page.
+		// The glass rides on the admin background, so it shows only while the
+		// page is filled and that fill is turned on for the admin page.  Each
+		// caller is a pair of facts; the pairs themselves are alternatives.
 		o.depends({ bg_type: 'wallpaper', main_background: '1' });
+		o.depends({ bg_type: 'video', main_background: '1' });
 		// patch: add by sun.wang end
 		o.default = '1';
 		o.rmempty = false;
@@ -744,12 +766,18 @@ return view.extend({
 
 		/* patch: add by sun.wang begin */
 		o = s.option(form.ListValue, 'log_level', _('Log level'),
-			_('How much the wallpaper service reports to the system log.'));
+			_('How much the service reports to the system log.'));
 		o.value('quiet', _('Quiet'));
 		o.value('error', _('Errors only'));
 		o.value('warn', _('Warnings and errors'));
 		o.value('info', _('Normal'));
 		o.value('debug', _('Detailed'));
+		// patch: add by sun.wang begin
+		// The log describes a service that only has work to do while some
+		// background is being fetched.
+		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
+		// patch: add by sun.wang end
 		o.default = 'info';
 		o.rmempty = true;
 		/* patch: add by sun.wang end */
@@ -757,8 +785,14 @@ return view.extend({
 		/* patch: add by sun.wang begin */
 		// The buttons report their own progress, so they carry no value of
 		// their own and take no part in the form.
-		o = s.option(form.Button, '_wallpaper_refresh', _('Wallpaper'),
-			_('Ask the router for another wallpaper, or download the current one again.'));
+		o = s.option(form.Button, '_wallpaper_refresh', _('Manual refresh'),
+			'');
+		// patch: add by sun.wang begin
+		// A pair of buttons would otherwise stand at the head of the row
+		// with nothing to introduce it.  The title names the act, not the
+		// picture or the clip, so it stays true whichever mode leads the
+		// page.
+		// patch: add by sun.wang end
 		// patch: add by sun.wang begin
 		// The buttons serve whichever background leads the page, so they show
 		// in picture mode and in video mode alike.
@@ -871,7 +905,14 @@ return view.extend({
 		// stay where the page put them, so the form keeps saving the way it
 		// always did; only the folding is added on top.
 		o = s.option(form.Button, '_advanced_toggle', _('Advanced settings'),
-			_('Settings for the wallpaper service that rarely need changing.'));
+			_('Settings for the background that rarely need changing.'));
+		// patch: add by sun.wang begin
+		// With no background there is nothing left for these settings to
+		// serve, so the fold itself goes away instead of opening onto rows
+		// that can no longer change anything the page shows.
+		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
+		// patch: add by sun.wang end
 		o.renderWidget = function(section_id, option_index, cfgvalue) {
 			var button = E('button', {
 				'class': 'cbi-button cbi-button-neutral argon-advanced-toggle',
@@ -923,29 +964,50 @@ return view.extend({
 		}
 
 		o = s.option(form.Value, 'get_timeout', _('Download timeout'),
-			_('Seconds a wallpaper download may take.'));
+			_('Seconds a download may take.'));
 		o.placeholder = '20';
 		o.datatype = 'range(1,600)';
 		o.rmempty = true;
+		// patch: add by sun.wang begin
+		// Both a picture and a clip are fetched over the network, so the
+		// timeout stays reachable in either mode and disappears in neither.
+		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
+		// patch: add by sun.wang end
 		markAdvanced(o);
 
 		o = s.option(form.Value, 'reso_x', _('Wallpaper width'));
 		o.placeholder = '2560';
 		o.datatype = 'range(16,7680)';
 		o.rmempty = true;
+		// patch: add by sun.wang begin
+		// The requested size belongs to the picture sources alone; a clip
+		// arrives at whatever size its provider offers.
+		o.depends('bg_type', 'wallpaper');
+		// patch: add by sun.wang end
 		markAdvanced(o);
 
 		o = s.option(form.Value, 'reso_y', _('Wallpaper height'));
 		o.placeholder = '1440';
 		o.datatype = 'range(16,7680)';
 		o.rmempty = true;
+		// patch: add by sun.wang begin
+		// The height of a requested picture follows the same rule as its width.
+		o.depends('bg_type', 'wallpaper');
+		// patch: add by sun.wang end
 		markAdvanced(o);
 
 		o = s.option(form.Value, 'refresh_cooldown', _('Refresh cooldown'),
-			_('Seconds between two manual wallpaper refreshes.'));
+			_('Seconds between two manual refreshes.'));
 		o.placeholder = '20';
 		o.datatype = 'range(1,3600)';
 		o.rmempty = true;
+		// patch: add by sun.wang begin
+		// The refresh button above serves whichever background leads the
+		// page, so its cooldown stays reachable in both modes.
+		o.depends('bg_type', 'wallpaper');
+		o.depends('bg_type', 'video');
+		// patch: add by sun.wang end
 		markAdvanced(o);
 
 		// patch: add by sun.wang begin
