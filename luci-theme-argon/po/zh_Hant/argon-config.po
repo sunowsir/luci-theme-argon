@@ -837,3 +837,19 @@ msgstr "該影片來源需要 API 存取金鑰，請先儲存金鑰。"
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "unknown"
 msgstr "未知"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "影片體積上限"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "路由器會下載並保留的影片最大體積。可填寫位元組數，例如 16777216，或帶 K、M、G 後綴的體積，例如 16M。留空則使用預設的 16MB。"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "a byte count or a size with a K, M or G suffix"
+msgstr "位元組數，或帶 K、M、G 後綴的體積"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "體積上限必須在 1M 到 512M 之間。"

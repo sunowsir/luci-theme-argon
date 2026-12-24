@@ -55,6 +55,9 @@ case "$*" in
 	*video_query) printf '%s\\n' "$VIDEO_QUERY" ;;
 	*video_url) printf '%s\\n' "$VIDEO_URL" ;;
 	*pixabay_api_key) printf '%s\\n' "$PIXABAY_KEY" ;;
+	# The byte ceiling for a video is handed over the same way, and may
+	# arrive with a K, M or G suffix instead of a plain count.
+	*max_video_bytes) printf '%s\\n' "$MAX_VIDEO_BYTES" ;;
 	*video_refresh) printf '3600\\n' ;;
 	# patch: add by sun.wang end
 	# patch: modify by sun.wang begin
@@ -309,13 +312,14 @@ json_cleanup() { json_fields=''; }
 		videoCache, videoMime,
 		// The video slot is driven by its own settings, so the environment has
 		// to carry them separately from the picture slot.
-		video(source, { query = 'earth', url = '', key = '', pexelsKey = '', payload = '', method = 'get_video_url' } = {}) {
+		video(source, { query = 'earth', url = '', key = '', pexelsKey = '', payload = '', maxBytes = '', method = 'get_video_url' } = {}) {
 			return JSON.parse(execFileSync('sh', [script, 'call', method], {
 				input: '{}\n', encoding: 'utf8', timeout: 5000,
 				env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH,
 					REQUESTS: requests, COUNTER: counter, PICSUM_URL: PICSUM_URL,
 					BG_TYPE: 'video', VIDEO_SOURCE: source, VIDEO_QUERY: query,
 					VIDEO_URL: url, PIXABAY_KEY: key, PEXELS_KEY: pexelsKey,
+					MAX_VIDEO_BYTES: maxBytes,
 					FETCH_MODE: '', FETCH_PAYLOAD: payload }
 			}));
 		}
@@ -616,6 +620,21 @@ test('Mixkit takes the largest clip size that still fits', async t => {
 	const requests = f.requests().join('\n');
 	assert.ok(requests.includes('12345-1080.mp4'), '1080p was never asked for');
 	assert.ok(requests.includes('12345-720.mp4'), 'the size that fits was not stored');
+});
+
+test('a ceiling written with a suffix is the ceiling the picker obeys', async t => {
+	const f = fixture(t);
+	// 5M sits below Mixkit's 720p fixture (6.7 MB) and above its 480p one
+	// (4.1 MB), so a suffix has to be read as a size rather than dropped
+	// back to the default.
+	f.video('mixkit', { query: 'nature', maxBytes: '5M' });
+	assert.ok(await waitVideo(f.videoCache), 'the 5M ceiling stored no video');
+	const asked = f.requests().join('\n');
+	const countOf = needle => asked.split(needle).length - 1;
+	// Probed once, never fetched: too big for the ceiling.
+	assert.equal(countOf('12345-720.mp4'), 1, 'a clip above the ceiling was stored anyway');
+	// Probed and then fetched: the largest one that still fits.
+	assert.ok(countOf('12345-480.mp4') >= 2, 'the largest clip inside the ceiling was not stored');
 });
 
 test('Pixabay without its key answers with no video instead of an error', t => {

@@ -231,6 +231,7 @@ test('successful upload reloads; cancellation does not remove another upload', a
 test('integrated defaults keep local wallpapers and expose a masked Unsplash key', async () => {
  const state = fixture();
  await state.render();
+ assert.equal(state.button('bg_type').default, 'wallpaper');
  assert.equal(state.button('online_wallpaper').default, 'none');
  assert.equal(state.button('unsplash_api_key').password, true);
  assert.equal(state.button('unsplash_api_key').retain, true);
@@ -310,7 +311,7 @@ test('each API key field follows only the source that needs it', async () => {
 		[{ bg_type: 'wallpaper', online_wallpaper: 'picsum', video_source: 'pixabay', main_background: '1' },
 			{ unsplash_api_key: false, pexels_api_key: false, pixabay_api_key: false,
 				video_query: false, video_url: false, main_glass: true }],
-		/* patch: add by sun.wang end */
+/* patch: add by sun.wang end */
 	];
 	for (const [values, want] of cases)
 		for (const name of fields)
@@ -492,5 +493,26 @@ test('asking for another wallpaper gives the picture a fresh address', async () 
 	widget.children[0].children[0].dispatchEvent(new Event('click'));
 	await settled();
 	assert.match(image.src, /^\/luci-static\/argon\/img\/bg\.jpg\?t=\d+$/);
+});
+
+test('the video size limit takes a unit suffix and refuses sizes outside the range', async () => {
+	const state = fixture();
+	await state.render();
+	const limit = state.button('max_video_bytes');
+
+	// An integer range datatype would reject every written unit, so the field
+	// deliberately carries no datatype and validates the text itself.
+	assert.equal(limit.datatype, undefined);
+	assert.equal(limit.validate('global', ''), true);
+	assert.equal(limit.validate('global', '  '), true);
+	assert.equal(limit.validate('global', '33554432'), true);
+	assert.equal(limit.validate('global', '16M'), true);
+	assert.equal(limit.validate('global', '16mb'), true);
+	assert.equal(limit.validate('global', '1M'), true);
+	assert.equal(limit.validate('global', '512M'), true);
+	assert.match(limit.validate('global', '512K'), /between 1M and 512M/);
+	assert.match(limit.validate('global', '513M'), /between 1M and 512M/);
+	assert.match(limit.validate('global', 'sixteen'), /Expecting/);
+	assert.match(limit.validate('global', '16 G'), /Expecting/);
 });
 /* patch: add by sun.wang end */

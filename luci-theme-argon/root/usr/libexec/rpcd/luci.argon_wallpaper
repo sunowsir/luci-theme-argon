@@ -148,10 +148,40 @@ VIDEO_CACHE='/var/run/argon_video.url'
 VIDEO_LOCK='/var/lock/argon_video.lock'
 VIDEO_MIME_CACHE='/var/run/argon_video.mime'
 VIDEO_SIG="${VIDEO_CACHE}.sig"
-MAX_VIDEO_BYTES="$(setting max_video_bytes)"
+# A size may be written as a plain byte count or with a K, M or G suffix,
+# so the same answer can be given in the unit the operator thinks in. The
+# digits and the letters are pulled apart with sed rather than shell
+# pattern tricks, which busybox handles differently from a full sh.
+size_to_bytes() {
+	local v="$1" num unit
+	case "$v" in
+	''|*[!0-9KkBbMmGg]*) return 1 ;;
+	esac
+	num="$(printf '%s' "$v" | sed 's/[^0-9]*//g')"
+	unit="$(printf '%s' "$v" | sed 's/[0-9]*//g')"
+	# A trailing b of "16MB" only names the unit; the scale is the letter
+	# before it.
+	unit="${unit%[Bb]}"
+	[ -n "$num" ] || return 1
+	[ "$num" -ge 1 ] 2>/dev/null || return 1
+	case "$unit" in
+	''|[Bb]) ;;
+	[Kk]) num=$(( num * 1024 )) ;;
+	[Mm]) num=$(( num * 1048576 )) ;;
+	[Gg]) num=$(( num * 1073741824 )) ;;
+	*) return 1 ;;
+	esac
+	printf '%s' "$num"
+}
+
+MAX_VIDEO_BYTES="$(size_to_bytes "$(setting max_video_bytes)")"
 case "$MAX_VIDEO_BYTES" in
 ''|*[!0-9]*) MAX_VIDEO_BYTES='16777216' ;;
 esac
+# A ceiling below a megabyte can never hold a clip, and one above half a
+# gigabyte would fill the overlay before the next refresh.
+[ "$MAX_VIDEO_BYTES" -ge 1048576 ] || MAX_VIDEO_BYTES='16777216'
+[ "$MAX_VIDEO_BYTES" -le 536870912 ] || MAX_VIDEO_BYTES='536870912'
 # patch: modify by sun.wang end
 CACHE="/var/run/argon_${WEB_PIC_SRC}.url"
 WRLOCK="/var/lock/argon_${WEB_PIC_SRC}.lock"

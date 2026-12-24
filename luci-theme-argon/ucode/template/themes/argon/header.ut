@@ -26,7 +26,14 @@
 	const page_path = length(ctx.path) > length(ctx.request_path) ? ctx.path : ctx.request_path;
 	const cfg = cursor();
 	const has_config = access('/etc/config/argon');
-	const wallpaper = has_config && cfg.get_first('argon', 'global', 'main_background') == '1'
+	// patch: add by sun.wang begin
+	// A page set to no background keeps no layer of its own, and the body
+	// class that makes the panes translucent would have nothing to show
+	// through. Installations predating the field always had a picture.
+	const bgType = cfg.get_first('argon', 'global', 'bg_type') ?? 'wallpaper';
+	// patch: add by sun.wang end
+	const wallpaper = has_config && bgType != 'none'
+		&& cfg.get_first('argon', 'global', 'main_background') == '1'
 		&& cfg.get_first('argon', 'global', 'main_glass') != '0';
 	include('themes/' + theme + '/head', { hostname: hostname, is_login: false });
 %}

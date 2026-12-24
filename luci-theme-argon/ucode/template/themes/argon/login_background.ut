@@ -28,6 +28,13 @@
 	}
 	// patch: modify by sun.wang end
 
+	// patch: add by sun.wang begin
+	// One field decides what the background layer holds: nothing, a picture,
+	// or a video. A missing value comes from an installation that predates the
+	// field, and those always had a picture, so it keeps behaving as one.
+	const bgType = cfg.get_first('argon', 'global', 'bg_type') ?? 'wallpaper';
+	// patch: add by sun.wang end
+
 	//Fetch Local Background Media
 
 	const imageTypes = " jpg jpeg png gif webp ";
@@ -60,6 +67,13 @@
 	}
 
 	function onlineBackground() {
+		// patch: add by sun.wang begin
+		// The picture fills the slot only when the type asks for a picture. A
+		// source kept behind by the form's retain must not leak into a page set
+		// to nothing, and must not fight the video for the same slot.
+		if (bgType != 'wallpaper')
+			return null;
+		// patch: add by sun.wang end
 		if (!fs.access('/etc/config/argon'))
 			return null;
 		const source = cfg.get_first('argon', 'global', 'online_wallpaper') ??
@@ -92,7 +106,6 @@
 		// The video shows only when the background type is video, so a
 		// picture left behind in the config does not fight the video for
 		// the same slot.
-		const bgType = cfg.get_first('argon', 'global', 'bg_type') ?? 'none';
 		if (bgType != 'video')
 			return null;
 		const source = cfg.get_first('argon', 'global', 'video_source') ?? 'none';
@@ -114,15 +127,26 @@
 		return { url, mime };
 	}
 
-	const localBackground = selectLocalBackground(media + '/background/');
-	const onlineVideo = onlineVideoBackground();
-	// An online video leads the page, and the picture steps aside for it.
-	const online = onlineVideo ? null : onlineBackground();
-	// The video that leads: the online one when it is set. Otherwise the
-	// online picture leads and a local video stays only a fallback, which is
-	// how the page behaved before.
-	const video = onlineVideo ?? (online ? null : (localBackground.mime ? localBackground : null));
+	// patch: add by sun.wang begin
+	// A page set to none holds nothing at all: no media is scanned for it and
+	// no layer is emitted, so the theme's own background colour shows.
+	let localBackground = null;
+	let onlineVideo = null;
+	let online = null;
+	let video = null;
+	if (bgType != 'none') {
+		localBackground = selectLocalBackground(media + '/background/');
+		onlineVideo = onlineVideoBackground();
+		// An online video leads the page, and the picture steps aside for it.
+		online = onlineVideo ? null : onlineBackground();
+		// The video that leads: the online one when it is set. Otherwise the
+		// online picture leads and a local video stays only a fallback, which is
+		// how the page behaved before.
+		video = onlineVideo ?? (online ? null : (localBackground.mime ? localBackground : null));
+	}
+	// patch: add by sun.wang end
 %}
+{% if (bgType != 'none'): %}
 <div class="argon-background-layer">
 	{% if (online || onlineVideo): %}
 	<template id="argon-local-background">
@@ -212,3 +236,4 @@
 	<!-- Image Background End -->
 	{% endif %}
 </div>
+{% endif %}

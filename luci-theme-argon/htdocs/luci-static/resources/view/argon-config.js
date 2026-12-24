@@ -515,6 +515,34 @@ var ColorValue = form.Value.extend({
 	}
 });
 
+// patch: add by sun.wang begin
+// A byte limit can be typed as a plain number or with a unit suffix, so the
+// page validates it here instead of relying on an integer range datatype.
+var sizeScale = { '': 1, k: 1024, m: 1048576, g: 1073741824 };
+
+function parseSize(value) {
+	var match = String(value).trim().match(/^([0-9]{1,12})([kmgt]?)b?$/i);
+	return match ? parseInt(match[1], 10) * sizeScale[match[2].toLowerCase()] : null;
+}
+
+var SizeValue = form.Value.extend({
+	validate: function(section_id, value) {
+		var bytes;
+
+		if (value == null || String(value).trim() === '')
+			return true;
+
+		bytes = parseSize(value);
+
+		if (bytes === null)
+			return _('Expecting: %s').format(_('a byte count or a size with a K, M or G suffix'));
+
+		return bytes >= 1048576 && bytes <= 536870912 ||
+			_('The size limit must be between 1M and 512M.');
+	}
+});
+// patch: add by sun.wang end
+
 return view.extend({
 	load: function() {
 		return Promise.all([
@@ -592,7 +620,7 @@ return view.extend({
 		o.value('none', _('None'));
 		o.value('wallpaper', _('Wallpaper'));
 		o.value('video', _('Video'));
-		o.default = 'none';
+		o.default = 'wallpaper';
 		o.rmempty = false;
 		o.retain = true;
 
@@ -919,6 +947,18 @@ return view.extend({
 		o.datatype = 'range(1,3600)';
 		o.rmempty = true;
 		markAdvanced(o);
+
+		// patch: add by sun.wang begin
+		// The ceiling is a script default today, which leaves an operator with
+		// a search that only offers big files no way out but SSH.
+		o = s.option(SizeValue, 'max_video_bytes', _('Video size limit'),
+			_('Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB.'));
+		o.placeholder = '16M';
+		o.depends('bg_type', 'video');
+		o.retain = true;
+		o.rmempty = true;
+		markAdvanced(o);
+		// patch: add by sun.wang end
 
 		o = s.option(form.ListValue, 'wallpaper_delivery', _('Wallpaper delivery'),
 			_('Where the picture comes from: the router stores it and serves it, or the browser fetches it from the source.'));

@@ -396,3 +396,27 @@ test('custom head icons replace every default candidate and restore as a group',
 		assert.equal(render({ logo: 'custom.png' }), defaults);
 	} finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('the background type gates the layer and every source behind it', () => {
+	const gate = fs.readFileSync(path.join(root, 'ucode/template/themes/argon/login_background.ut'), 'utf8');
+	const header = fs.readFileSync(path.join(root, 'ucode/template/themes/argon/header.ut'), 'utf8');
+
+	// One shared reading of the field, defaulting to the picture an older
+	// installation always had.
+	assert.match(gate, /const bgType = cfg\.get_first\('argon', 'global', 'bg_type'\) \?\? 'wallpaper';/);
+	assert.equal((gate.match(/const bgType = /g) ?? []).length, 1);
+
+	// The layer itself is emitted only when the page asked for a background.
+	assert.match(gate, /\{% if \(bgType != 'none'\): %\}\s*<div class="argon-background-layer">/);
+
+	// A source kept behind by the form's retain cannot fill a slot the type
+	// did not choose, in either direction.
+	assert.match(gate, /function onlineBackground\(\) \{[\s\S]*?if \(bgType != 'wallpaper'\)\s*\n\s*return null;/);
+	assert.match(gate, /function onlineVideoBackground\(\) \{[\s\S]*?if \(bgType != 'video'\)\s*\n\s*return null;/);
+
+	// Nothing is even scanned for a page that has no background.
+	assert.match(gate, /if \(bgType != 'none'\) \{\s*\n\s*localBackground = selectLocalBackground/);
+
+	// The admin page keeps its translucent panes only with a layer behind them.
+	assert.match(header, /const wallpaper = has_config && bgType != 'none'/);
+});

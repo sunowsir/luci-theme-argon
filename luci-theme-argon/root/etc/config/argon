@@ -10,6 +10,9 @@ config global
 	option transparency_dark '0.5'
 	option mode 'normal'
 	option online_wallpaper 'none'
+	# patch: add by sun.wang begin
+	option bg_type 'wallpaper'
+	# patch: add by sun.wang end
 	# patch: modify by sun.wang begin
 	option main_background '1'
 	# patch: modify by sun.wang end

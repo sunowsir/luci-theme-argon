@@ -835,3 +835,19 @@ msgstr "Cette source vidéo exige une clé d’accès API. Enregistrez-la d’ab
 #: htdocs/luci-static/resources/view/argon-config.js
 msgid "unknown"
 msgstr "inconnu"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Video size limit"
+msgstr "Limite de taille de la vidéo"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "Largest clip the router will download and keep. Enter a byte count such as 16777216, or a size with a K, M or G suffix such as 16M. Leave empty to use the default 16MB."
+msgstr "Le clip le plus volumineux que le routeur télécharge et conserve. Saisissez un nombre d’octets comme 16777216, ou une taille avec un suffixe K, M ou G comme 16M. Laissez vide pour utiliser les 16 Mo par défaut."
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "a byte count or a size with a K, M or G suffix"
+msgstr "un nombre d’octets ou une taille avec un suffixe K, M ou G"
+
+#: htdocs/luci-static/resources/view/argon-config.js
+msgid "The size limit must be between 1M and 512M."
+msgstr "La limite de taille doit être comprise entre 1M et 512M."
